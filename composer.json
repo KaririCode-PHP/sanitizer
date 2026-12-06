@@ -30,7 +30,7 @@
     "require": {
         "php": "^8.4",
         "kariricode/contract": "^2.12",
-        "kariricode/exception": "^2.0.2"
+        "kariricode/exception": "^2.0.3"
     },
     "suggest": {
         "kariricode/property-inspector": "Implements the kariricode/contract PropertyInspector and PropertyChangeApplier that AttributeSanitizer reads #[Sanitize] attributes and writes sanitized copies with (^3.0)"

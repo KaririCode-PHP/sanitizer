@@ -17,7 +17,7 @@ upgrade notes below before updating from either.
 **Breaking**
 
 - PHP 8.4. Requires `kariricode/contract` ^2.12 and `kariricode/exception`
-  ^2.0.2; `kariricode/property-inspector` ^3.0 is a suggestion for
+  ^2.0.3; `kariricode/property-inspector` ^3.0 is a suggestion for
   attribute sanitization, no longer a requirement (ADR-003).
 - `SanitizationRule::getName()` is `name()` (ADR-001).
 - `SanitizationContext`: the properties `$field`, `$data` and
