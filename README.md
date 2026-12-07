@@ -1,9 +1,13 @@
 # KaririCode Sanitizer
 
 [![CI](https://github.com/KaririCode-PHP/sanitizer/actions/workflows/ci.yml/badge.svg)](https://github.com/KaririCode-PHP/sanitizer/actions/workflows/ci.yml)
-![PHP 8.4+](https://img.shields.io/badge/PHP-8.4%2B-777BB4)
-![ARFA 1.3 level 1](https://img.shields.io/badge/ARFA-1.3%20level%201-blue)
-![License MIT](https://img.shields.io/badge/license-MIT-green)
+[![Packagist](https://img.shields.io/packagist/v/kariricode/sanitizer)](https://packagist.org/packages/kariricode/sanitizer)
+[![PHP](https://img.shields.io/badge/PHP-%5E8.4-777BB4)](composer.json)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![ARFA](https://img.shields.io/badge/ARFA-1.3%20level%201-blue)](#conformance)
+[![ASVS](https://img.shields.io/badge/ASVS-5.0%20level%202-blue)](SECURITY.md)
+
+Sanitizes data with 33 rules, Brazilian documents included, per field or through attributes, recording every change.
 
 Rule-based data sanitization for PHP 8.4: 33 built-in rules — strings,
 HTML, numbers, types, dates, filters and Brazilian document formats,
@@ -12,9 +16,28 @@ readonly DTOs by `#[Sanitize]` attributes. Rules run in order, every
 change is recorded, nested fields stay nested, and a value a rule cannot
 use passes untouched for the validator to judge; a rule written down
 wrongly is the application's mistake and throws a coded exception.
-Part of the KaririCode Framework; Spec V4.3.3, ARFA 1.3 level 1.
 
-## 1. Features
+## Contents
+
+- [Features](#features)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Rule maps](#rule-maps)
+- [The rules](#the-rules)
+- [Attributes](#attributes)
+- [Results](#results)
+- [Integrations](#integrations)
+- [Errors](#errors)
+- [Conformance](#conformance)
+- [Development](#development)
+- [Documentation](#documentation)
+- [Security](#security)
+- [Contributing](#contributing)
+- [Changelog](#changelog)
+- [License](#license)
+
+## Features
 
 - **33 rules** in seven groups: string, HTML, numeric, type, date,
   filter, Brazilian (SPEC-002).
@@ -43,16 +66,18 @@ Part of the KaririCode Framework; Spec V4.3.3, ARFA 1.3 level 1.
 - **No dependencies** beyond kariricode/contract and
   kariricode/exception.
 
-## 2. Installation
+## Requirements
+
+PHP 8.4 or later.
+
+## Installation
 
 ```bash
 composer require kariricode/sanitizer
 composer require kariricode/property-inspector   # only for #[Sanitize] on objects
 ```
 
-PHP 8.4 or later.
-
-## 3. Quick Start
+## Usage
 
 ```php
 <?php
@@ -106,7 +131,7 @@ The encoded script in `bio` is decoded and removed with its content;
 `$result->modifiedFields()` lists the six fields that changed, and
 `$result->modificationsFor('name')` the two steps of `name`.
 
-## 4. Rule Maps
+## Rule maps
 
 A rule map lists, per field, the rule definitions to apply in order:
 
@@ -144,7 +169,7 @@ final readonly class CollapseDashesRule implements SanitizationRule
 $engine->registry->register('collapse_dashes', new CollapseDashesRule());
 ```
 
-## 5. The Rules
+## The rules
 
 | Group | Aliases |
 |---|---|
@@ -171,7 +196,7 @@ parameters and output. Points worth knowing:
   not check digits — validate with kariricode/validator.
 - `email_filter` keeps ASCII only, as FILTER_SANITIZE_EMAIL does.
 
-## 6. Attributes
+## Attributes
 
 ```php
 use KaririCode\PropertyInspector\Core\ReflectionChangeApplier;
@@ -205,7 +230,7 @@ Only properties whose value changed are written into the copy; when
 nothing changed, `$sanitized->object` is the original instance. The
 copy is built without running the constructor, so validate the copy.
 
-## 7. Results
+## Results
 
 `SanitizationResult` holds `original`, `sanitized` and `modifications`:
 `get('address.cep')`, `wasModified()`, `isFieldModified()`,
@@ -218,19 +243,7 @@ $engine = new SanitizerEngine(configuration: new SanitizerConfiguration(trackMod
 Without tracking, values are sanitized the same and no
 `FieldModification` is kept — useful for bulk imports of large values.
 
-## 8. Exceptions
-
-Input never makes a rule throw. Exceptions are for mistakes in the
-rules and for the processor's input type; every exception implements
-`SanitizerException` and carries a code from SAN 3300–3399:
-
-| Code | Exception | Family | Meaning |
-|---|---|---|---|
-| 3301–3306 | InvalidRuleException | Configuration | duplicate or unknown alias, malformed definition, missing or invalid parameter, named attribute arguments |
-| 3320 | ConfigurationException | Configuration | a container binding of the wrong type |
-| 3340 | UnsupportedInputException | Validation | the processor received something other than an array |
-
-## 9. Integrations
+## Integrations
 
 ```php
 use KaririCode\ProcessorPipeline\Pipeline\Pipeline;
@@ -260,14 +273,28 @@ receives a `SanitizationStartedEvent` (field paths) and a
 `SanitizationCompletedEvent` (result, duration in ms); the result holds
 the input, so redact it before logging.
 
-## 10. Security
+## Errors
 
-Sanitizing is not validating: clean first, then validate the clean
-value, and encode at output for the context you write into. See
-[SECURITY.md](SECURITY.md) for the threat model and the ASVS 5.0
-mapping.
+Input never makes a rule throw. Exceptions are for mistakes in the
+rules and for the processor's input type; every exception implements
+`SanitizerException` and carries a code from SAN 3300–3399:
 
-## 11. Architecture and Quality
+| Code | Exception | Family | Meaning |
+|---|---|---|---|
+| 3301–3306 | InvalidRuleException | Configuration | duplicate or unknown alias, malformed definition, missing or invalid parameter, named attribute arguments |
+| 3320 | ConfigurationException | Configuration | a container binding of the wrong type |
+| 3340 | UnsupportedInputException | Validation | the processor received something other than an array |
+
+## Conformance
+
+| Standard | Declared in `composer.json` |
+|---|---|
+| KaririCode Specification | V4.3.3 |
+| ARFA | 1.3, level 1 |
+| OWASP ASVS | 5.0, level 2 |
+| Error codes | SAN 3300–3399 |
+
+### Quality gates
 
 | Gate | Result |
 |---|---|
@@ -280,6 +307,51 @@ The gates run through KaririCode Devkit (`kcode`); see
 [CONTRIBUTING.md](CONTRIBUTING.md). Design decisions are in
 [docs/adr](docs/adr), the specification in [docs/spec](docs/spec).
 
-## 12. License
+## Development
 
-MIT — see [LICENSE](LICENSE).
+The tools come from
+[KaririCode Devkit](https://github.com/KaririCode-PHP/devkit) (`kcode`); nothing
+is in `require-dev`.
+
+```bash
+composer install   # the runtime dependencies
+kcode init         # the toolchain pinned in devkit.php, into .kcode/
+composer check     # every gate: style, static analysis, complexity, tests, mutation
+composer test      # the test suites
+composer mutation  # mutation testing
+composer security  # Composer audit and the secret scan
+composer sbom      # CycloneDX SBOM
+```
+
+## Documentation
+
+- [SPEC-001: KaririCode\Sanitizer 2.0 — The Engine](docs/spec/SPEC-001-sanitization-engine.md)
+- [SPEC-002: KaririCode\Sanitizer 2.0 — Rule Reference](docs/spec/SPEC-002-rule-reference.md)
+- [Architecture decision records](docs/adr) (8)
+- [QD-V433-COMPLIANCE: kariricode/sanitizer 2.0.0](docs/quality/QD-V433-COMPLIANCE.md)
+- [KaririCode\Sanitizer — Documentation](docs/README.md)
+
+## Security
+
+Sanitizing is not validating: clean first, then validate the clean
+value, and encode at output for the context you write into. See
+[SECURITY.md](SECURITY.md) for the threat model and the ASVS 5.0
+mapping.
+
+Report a vulnerability privately, as [SECURITY.md](SECURITY.md) describes;
+please do not open a public issue.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the setup and the code rules.
+Questions and bug reports go to
+[GitHub issues](https://github.com/KaririCode-PHP/sanitizer/issues); pull
+requests must pass `composer check`.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
+
+## License
+
+[MIT](LICENSE) © KaririCode Framework
