@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Sanitizer\Rule\Date;
 
+use KaririCode\Sanitizer\Contract\DeclaresParameters;
 use KaririCode\Sanitizer\Contract\SanitizationContext;
 use KaririCode\Sanitizer\Contract\SanitizationRule;
 use KaririCode\Sanitizer\Core\DateValue;
@@ -30,7 +31,7 @@ use KaririCode\Sanitizer\Core\DateValue;
  *
  * References: ISO 8601-1:2019 (the default output); ADR-008; SPEC-002 §5.
  */
-final readonly class NormalizeDateRule implements SanitizationRule
+final readonly class NormalizeDateRule implements SanitizationRule, DeclaresParameters
 {
     #[\Override]
     public function sanitize(mixed $value, SanitizationContext $context): mixed
@@ -49,5 +50,11 @@ final readonly class NormalizeDateRule implements SanitizationRule
     public function name(): string
     {
         return 'date.normalize';
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return ['from', 'to'];
     }
 }

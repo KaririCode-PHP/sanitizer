@@ -19,7 +19,7 @@ sanitizer. The rules are specified in SPEC-002.
 src/
 ├── Attribute/      Sanitize
 ├── Configuration/  SanitizerConfiguration
-├── Contract/       SanitizationRule, SanitizationContext, RuleRegistry
+├── Contract/       SanitizationRule, DeclaresParameters, SanitizationContext, RuleRegistry
 ├── Core/           SanitizerEngine, RuleContext, InMemoryRuleRegistry, AttributeSanitizer, AttributeRules;
 │                   DataPath, NumericValue, DateValue, HtmlCharset (shared by rules)
 ├── Event/          SanitizationStartedEvent, SanitizationCompletedEvent
@@ -33,7 +33,8 @@ src/
 ```
 sanitize(data, fieldRules)
   ├── SanitizationStartedEvent ─► observer
-  ├── for each field: definitions → [rule, parameters] (InvalidRuleException when malformed)
+  ├── for each field: definitions → [rule, parameters] (InvalidRuleException when malformed
+  │     or when a parameter name is not one the rule declares)
   │     ├── the data lacks the field → skip (nothing is created)
   │     ├── value = DataPath::value(data, field)
   │     └── for each rule: value = sanitize(value, context(field, parameters))
@@ -55,6 +56,7 @@ record of changes (`string.trim`, `html.purify`, …). Invariants:
 | R-2 | A rule returns a value of a type it does not handle, or one it cannot convert without loss, unchanged; it never throws because of the input. |
 | R-3 | A rule reads its parameters before the value, through the typed readers, so a misconfiguration throws whatever the value. |
 | R-4 | When PHP gives up on an input (PCRE's backtracking limit), a rule returns the empty string, never the input. |
+| R-5 | A built-in rule declares the parameter names it reads (`DeclaresParameters::parameterNames()`), and the engine refuses any other name (SAN_3307). A custom rule opts in by implementing the interface; without it, its parameters are not checked (ADR-009). |
 
 ## 4. The Context and Field Paths
 
@@ -94,7 +96,10 @@ value is a list of definitions:
 | `[alias or rule]` | the same |
 | `[alias or rule, parameters]` | with parameters, a map of names to values |
 
-Every definition of the map is resolved before the data is read.
+Every definition of the map is resolved before the data is read. When
+the rule implements `DeclaresParameters`, each parameter name is checked
+against `parameterNames()` at that point, so a misspelled name throws
+even for a field the input lacks (ADR-009).
 
 | Code | Class | Family | Named constructors | Raised when |
 |---|---|---|---|---|
@@ -104,6 +109,7 @@ Every definition of the map is resolved before the data is read.
 | 3304 | InvalidRuleException | Configuration | missingParameter, missingBounds | a required parameter is absent |
 | 3305 | InvalidRuleException | Configuration | invalidParameter | a parameter has the wrong type or value |
 | 3306 | InvalidRuleException | Configuration | namedArguments | `#[Sanitize]` received named arguments |
+| 3307 | InvalidRuleException | Configuration | unknownParameter | a definition passes a parameter name the rule does not declare |
 | 3320 | ConfigurationException | Configuration | invalidBinding | a container binding has the wrong type |
 | 3340 | UnsupportedInputException | Validation | notAnArray | the processor received something other than an array |
 
@@ -177,7 +183,7 @@ original instance is returned and the applier is not called.
 |---|---|
 | src/Attribute | 1 |
 | src/Configuration | 1 |
-| src/Contract | 3 |
+| src/Contract | 4 |
 | src/Core | 9 |
 | src/Event | 2 |
 | src/Exception | 5 |
@@ -185,7 +191,7 @@ original instance is returned and the applier is not called.
 | src/Provider | 1 |
 | src/Result | 3 |
 | src/Rule | 33 |
-| tests/Unit | 8 |
+| tests/Unit | 9 |
 | tests/Integration | 1 |
 | tests/Conformance | 2 |
-| tests/Support | 5 |
+| tests/Support | 6 |

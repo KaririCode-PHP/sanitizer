@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Sanitizer\Rule\Type;
 
+use KaririCode\Sanitizer\Contract\DeclaresParameters;
 use KaririCode\Sanitizer\Contract\SanitizationContext;
 use KaririCode\Sanitizer\Contract\SanitizationRule;
 use Stringable;
@@ -29,7 +30,7 @@ use Stringable;
  *
  * References: PHP Stringable; SPEC-002 §4.
  */
-final readonly class ToStringRule implements SanitizationRule
+final readonly class ToStringRule implements SanitizationRule, DeclaresParameters
 {
     #[\Override]
     public function sanitize(mixed $value, SanitizationContext $context): mixed
@@ -41,5 +42,11 @@ final readonly class ToStringRule implements SanitizationRule
     public function name(): string
     {
         return 'type.to_string';
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return [];
     }
 }

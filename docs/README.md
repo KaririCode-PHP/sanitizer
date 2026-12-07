@@ -28,6 +28,7 @@ kariricode/contract container ─► SanitizerServiceProvider: registry, engine,
 | [ADR-006](adr/ADR-006-observer-and-contract-integrations.md) | The observer, the contract Processor, Sanitizer and ServiceProvider |
 | [ADR-007](adr/ADR-007-toolchain-through-kcode.md) | Quality gates through KaririCode Devkit |
 | [ADR-008](adr/ADR-008-lossless-conversions-and-formats.md) | Lossless conversions, strict dates, Unicode-aware filters, the alphanumeric CNPJ |
+| [ADR-009](adr/ADR-009-declared-parameter-names.md) | Rules declare the parameter names they read; the engine refuses any other |
 | [SPEC-001](spec/SPEC-001-sanitization-engine.md) | The engine: rules, context, definitions, results, attributes, configuration |
 | [SPEC-002](spec/SPEC-002-rule-reference.md) | The 33 rules |
 | [QD-V433-COMPLIANCE](quality/QD-V433-COMPLIANCE.md) | Quality record against Spec V4.3.3 |

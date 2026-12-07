@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Sanitizer\Rule\Html;
 
+use KaririCode\Sanitizer\Contract\DeclaresParameters;
 use KaririCode\Sanitizer\Contract\SanitizationContext;
 use KaririCode\Sanitizer\Contract\SanitizationRule;
 
@@ -27,7 +28,7 @@ use KaririCode\Sanitizer\Contract\SanitizationRule;
  *
  * References: RFC 3986 §2.1; PHP urlencode(), rawurlencode(); SPEC-002 §2.
  */
-final readonly class UrlEncodeRule implements SanitizationRule
+final readonly class UrlEncodeRule implements SanitizationRule, DeclaresParameters
 {
     #[\Override]
     public function sanitize(mixed $value, SanitizationContext $context): mixed
@@ -45,5 +46,11 @@ final readonly class UrlEncodeRule implements SanitizationRule
     public function name(): string
     {
         return 'html.url_encode';
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return ['raw'];
     }
 }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Sanitizer\Rule\Html;
 
+use KaririCode\Sanitizer\Contract\DeclaresParameters;
 use KaririCode\Sanitizer\Contract\SanitizationContext;
 use KaririCode\Sanitizer\Contract\SanitizationRule;
 use KaririCode\Sanitizer\Core\HtmlCharset;
@@ -31,7 +32,7 @@ use KaririCode\Sanitizer\Core\HtmlCharset;
  *
  * References: PHP htmlspecialchars(); OWASP XSS Prevention Cheat Sheet, rule 1; ADR-005; SPEC-002 §2.
  */
-final readonly class HtmlEncodeRule implements SanitizationRule
+final readonly class HtmlEncodeRule implements SanitizationRule, DeclaresParameters
 {
     #[\Override]
     public function sanitize(mixed $value, SanitizationContext $context): mixed
@@ -47,5 +48,11 @@ final readonly class HtmlEncodeRule implements SanitizationRule
     public function name(): string
     {
         return 'html.encode';
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return ['flags', 'encoding', 'double_encode'];
     }
 }

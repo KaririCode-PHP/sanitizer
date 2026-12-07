@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Sanitizer\Rule\Brazilian;
 
+use KaririCode\Sanitizer\Contract\DeclaresParameters;
 use KaririCode\Sanitizer\Contract\SanitizationContext;
 use KaririCode\Sanitizer\Contract\SanitizationRule;
 
@@ -29,7 +30,7 @@ use KaririCode\Sanitizer\Contract\SanitizationRule;
  *
  * References: IN RFB nº 2.229/2024 (alphanumeric CNPJ); ADR-008; SPEC-002 §7.
  */
-final readonly class FormatCnpjRule implements SanitizationRule
+final readonly class FormatCnpjRule implements SanitizationRule, DeclaresParameters
 {
     #[\Override]
     public function sanitize(mixed $value, SanitizationContext $context): mixed
@@ -43,5 +44,11 @@ final readonly class FormatCnpjRule implements SanitizationRule
     public function name(): string
     {
         return 'brazilian.format_cnpj';
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return [];
     }
 }

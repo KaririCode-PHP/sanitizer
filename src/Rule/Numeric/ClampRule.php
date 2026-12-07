@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Sanitizer\Rule\Numeric;
 
+use KaririCode\Sanitizer\Contract\DeclaresParameters;
 use KaririCode\Sanitizer\Contract\SanitizationContext;
 use KaririCode\Sanitizer\Contract\SanitizationRule;
 use KaririCode\Sanitizer\Core\NumericValue;
@@ -30,7 +31,7 @@ use KaririCode\Sanitizer\Exception\InvalidRuleException;
  *
  * References: ADR-008; SPEC-002 §3.
  */
-final readonly class ClampRule implements SanitizationRule
+final readonly class ClampRule implements SanitizationRule, DeclaresParameters
 {
     #[\Override]
     public function sanitize(mixed $value, SanitizationContext $context): mixed
@@ -72,5 +73,11 @@ final readonly class ClampRule implements SanitizationRule
         }
 
         return [$min, $max];
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return ['min', 'max'];
     }
 }

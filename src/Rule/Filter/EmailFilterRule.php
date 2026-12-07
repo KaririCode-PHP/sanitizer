@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Sanitizer\Rule\Filter;
 
+use KaririCode\Sanitizer\Contract\DeclaresParameters;
 use KaririCode\Sanitizer\Contract\SanitizationContext;
 use KaririCode\Sanitizer\Contract\SanitizationRule;
 
@@ -30,7 +31,7 @@ use KaririCode\Sanitizer\Contract\SanitizationRule;
  *
  * References: PHP FILTER_SANITIZE_EMAIL; RFC 5321 §2.4; SPEC-002 §6.
  */
-final readonly class EmailFilterRule implements SanitizationRule
+final readonly class EmailFilterRule implements SanitizationRule, DeclaresParameters
 {
     #[\Override]
     public function sanitize(mixed $value, SanitizationContext $context): mixed
@@ -42,5 +43,11 @@ final readonly class EmailFilterRule implements SanitizationRule
     public function name(): string
     {
         return 'filter.email';
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return [];
     }
 }

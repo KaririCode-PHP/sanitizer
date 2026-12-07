@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Sanitizer\Rule\Filter;
 
+use KaririCode\Sanitizer\Contract\DeclaresParameters;
 use KaririCode\Sanitizer\Contract\SanitizationContext;
 use KaririCode\Sanitizer\Contract\SanitizationRule;
 
@@ -27,7 +28,7 @@ use KaririCode\Sanitizer\Contract\SanitizationRule;
  *
  * References: Unicode TR #18 (property L); SPEC-002 §6.
  */
-final readonly class AlphaOnlyRule implements SanitizationRule
+final readonly class AlphaOnlyRule implements SanitizationRule, DeclaresParameters
 {
     #[\Override]
     public function sanitize(mixed $value, SanitizationContext $context): mixed
@@ -39,5 +40,11 @@ final readonly class AlphaOnlyRule implements SanitizationRule
     public function name(): string
     {
         return 'filter.alpha_only';
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return [];
     }
 }

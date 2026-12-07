@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Sanitizer\Rule\String;
 
+use KaririCode\Sanitizer\Contract\DeclaresParameters;
 use KaririCode\Sanitizer\Contract\SanitizationContext;
 use KaririCode\Sanitizer\Contract\SanitizationRule;
 use KaririCode\Sanitizer\Exception\InvalidRuleException;
@@ -30,7 +31,7 @@ use KaririCode\Sanitizer\Exception\InvalidRuleException;
  *
  * References: SPEC-002 §1.
  */
-final readonly class TruncateRule implements SanitizationRule
+final readonly class TruncateRule implements SanitizationRule, DeclaresParameters
 {
     #[\Override]
     public function sanitize(mixed $value, SanitizationContext $context): mixed
@@ -54,5 +55,11 @@ final readonly class TruncateRule implements SanitizationRule
     public function name(): string
     {
         return 'string.truncate';
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return ['max', 'suffix'];
     }
 }

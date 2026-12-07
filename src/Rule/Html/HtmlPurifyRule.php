@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Sanitizer\Rule\Html;
 
+use KaririCode\Sanitizer\Contract\DeclaresParameters;
 use KaririCode\Sanitizer\Contract\SanitizationContext;
 use KaririCode\Sanitizer\Contract\SanitizationRule;
 use KaririCode\Sanitizer\Exception\InvalidRuleException;
@@ -34,7 +35,7 @@ use KaririCode\Sanitizer\Exception\InvalidRuleException;
  *
  * References: OWASP XSS Prevention Cheat Sheet; ADR-005; SPEC-002 §2.
  */
-final readonly class HtmlPurifyRule implements SanitizationRule
+final readonly class HtmlPurifyRule implements SanitizationRule, DeclaresParameters
 {
     #[\Override]
     public function sanitize(mixed $value, SanitizationContext $context): mixed
@@ -56,5 +57,11 @@ final readonly class HtmlPurifyRule implements SanitizationRule
     public function name(): string
     {
         return 'html.purify';
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return ['allowed'];
     }
 }

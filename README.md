@@ -57,9 +57,10 @@ wrongly is the application's mistake and throws a coded exception.
   encoded markup cannot come back as markup; `strip_tags` removes script
   and style content; conversions never lose information; Unicode
   direction overrides are removed (ADR-005, ADR-008).
-- **Strict parameters** — a missing length, a misspelled charset, a
-  pattern that does not compile throw `InvalidRuleException` with a SAN
-  code, whatever the input (ADR-004).
+- **Strict parameters** — a missing length, a misspelled parameter
+  name or charset, a pattern that does not compile throw
+  `InvalidRuleException` with a SAN code, whatever the input (ADR-004,
+  ADR-009).
 - **Integrations** — a kariricode/contract `Processor` and `Sanitizer`
   for pipelines, a `ServiceProvider` for containers, an observer that
   receives start and completion events (ADR-006).
@@ -144,30 +145,49 @@ A rule map lists, per field, the rule definitions to apply in order:
 
 Field names are dotted paths into nested arrays; a key that contains
 dots itself is matched first. Every definition is checked before the
-data is read, so a misspelled alias throws even for a field this input
-lacks.
+data is read, so a misspelled alias or parameter name throws even for a
+field this input lacks:
+
+```php
+$engine->sanitize(['bio' => '…'], ['bio' => [['truncate', ['maxLength' => 10]]]]);
+// InvalidRuleException: [SAN_3307] The rule "string.truncate" on field "bio"
+// has no parameter "maxLength"; it takes "max", "suffix".
+```
 
 Register your own rules under an alias:
 
 ```php
+use KaririCode\Sanitizer\Contract\DeclaresParameters;
 use KaririCode\Sanitizer\Contract\SanitizationContext;
 use KaririCode\Sanitizer\Contract\SanitizationRule;
 
-final readonly class CollapseDashesRule implements SanitizationRule
+final readonly class CollapseDashesRule implements SanitizationRule, DeclaresParameters
 {
     public function sanitize(mixed $value, SanitizationContext $context): mixed
     {
-        return is_string($value) ? preg_replace('/-{2,}/', '-', $value) ?? '' : $value;
+        $dash = $context->stringParameter('dash', '-');
+
+        return is_string($value) ? preg_replace('/-{2,}/', $dash, $value) ?? '' : $value;
     }
 
     public function name(): string
     {
         return 'app.collapse_dashes';
     }
+
+    public function parameterNames(): array
+    {
+        return ['dash'];
+    }
 }
 
 $engine->registry->register('collapse_dashes', new CollapseDashesRule());
 ```
+
+`DeclaresParameters` is optional: with it, the engine refuses any
+parameter name but `dash` in this rule's definitions, as it does for the
+built-in rules; without it, the rule receives whatever parameters the
+map gives.
 
 ## The rules
 

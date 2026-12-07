@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Sanitizer\Rule\Html;
 
+use KaririCode\Sanitizer\Contract\DeclaresParameters;
 use KaririCode\Sanitizer\Contract\SanitizationContext;
 use KaririCode\Sanitizer\Contract\SanitizationRule;
 use KaririCode\Sanitizer\Exception\InvalidRuleException;
@@ -33,7 +34,7 @@ use KaririCode\Sanitizer\Exception\InvalidRuleException;
  *
  * References: PHP strip_tags(); OWASP XSS Prevention Cheat Sheet; ADR-005; SPEC-002 §2.
  */
-final readonly class StripTagsRule implements SanitizationRule
+final readonly class StripTagsRule implements SanitizationRule, DeclaresParameters
 {
     #[\Override]
     public function sanitize(mixed $value, SanitizationContext $context): mixed
@@ -57,5 +58,11 @@ final readonly class StripTagsRule implements SanitizationRule
     public function name(): string
     {
         return 'html.strip_tags';
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return ['allowed'];
     }
 }

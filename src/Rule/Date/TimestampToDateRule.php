@@ -7,6 +7,7 @@ namespace KaririCode\Sanitizer\Rule\Date;
 use DateTimeImmutable;
 use DateTimeZone;
 use Exception;
+use KaririCode\Sanitizer\Contract\DeclaresParameters;
 use KaririCode\Sanitizer\Contract\SanitizationContext;
 use KaririCode\Sanitizer\Contract\SanitizationRule;
 use KaririCode\Sanitizer\Core\NumericValue;
@@ -35,7 +36,7 @@ use KaririCode\Sanitizer\Exception\InvalidRuleException;
  *
  * References: IANA time zone database; PHP DateTimeZone; ADR-008; SPEC-002 §5.
  */
-final readonly class TimestampToDateRule implements SanitizationRule
+final readonly class TimestampToDateRule implements SanitizationRule, DeclaresParameters
 {
     #[\Override]
     public function sanitize(mixed $value, SanitizationContext $context): mixed
@@ -76,5 +77,11 @@ final readonly class TimestampToDateRule implements SanitizationRule
         } catch (Exception) {
             throw InvalidRuleException::invalidParameter(field: $context->field, parameter: 'timezone', expected: 'a time zone identifier', given: var_export($timezone, true));
         }
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return ['format', 'timezone'];
     }
 }

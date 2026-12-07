@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Sanitizer\Rule\Numeric;
 
+use KaririCode\Sanitizer\Contract\DeclaresParameters;
 use KaririCode\Sanitizer\Contract\SanitizationContext;
 use KaririCode\Sanitizer\Contract\SanitizationRule;
 use KaririCode\Sanitizer\Core\NumericValue;
@@ -28,7 +29,7 @@ use KaririCode\Sanitizer\Core\NumericValue;
  *
  * References: SPEC-002 §3.
  */
-final readonly class ToFloatRule implements SanitizationRule
+final readonly class ToFloatRule implements SanitizationRule, DeclaresParameters
 {
     #[\Override]
     public function sanitize(mixed $value, SanitizationContext $context): mixed
@@ -42,5 +43,11 @@ final readonly class ToFloatRule implements SanitizationRule
     public function name(): string
     {
         return 'numeric.to_float';
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return [];
     }
 }

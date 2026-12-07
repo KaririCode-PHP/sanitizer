@@ -41,6 +41,7 @@ enum SanitizerCode: int implements ErrorCode
     case MissingRuleParameter = 3304;
     case InvalidRuleParameter = 3305;
     case NamedAttributeArguments = 3306;
+    case UnknownRuleParameter = 3307;
     case InvalidBinding = 3320;
     case UnsupportedInput = 3340;
 

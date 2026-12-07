@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Sanitizer\Rule\Numeric;
 
+use KaririCode\Sanitizer\Contract\DeclaresParameters;
 use KaririCode\Sanitizer\Contract\SanitizationContext;
 use KaririCode\Sanitizer\Contract\SanitizationRule;
 use KaririCode\Sanitizer\Core\NumericValue;
@@ -30,7 +31,7 @@ use KaririCode\Sanitizer\Core\NumericValue;
  *
  * References: ADR-008; SPEC-002 §3.
  */
-final readonly class ToIntRule implements SanitizationRule
+final readonly class ToIntRule implements SanitizationRule, DeclaresParameters
 {
     #[\Override]
     public function sanitize(mixed $value, SanitizationContext $context): mixed
@@ -48,5 +49,11 @@ final readonly class ToIntRule implements SanitizationRule
     public function name(): string
     {
         return 'numeric.to_int';
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return [];
     }
 }

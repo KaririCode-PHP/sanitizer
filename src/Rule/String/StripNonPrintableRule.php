@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Sanitizer\Rule\String;
 
+use KaririCode\Sanitizer\Contract\DeclaresParameters;
 use KaririCode\Sanitizer\Contract\SanitizationContext;
 use KaririCode\Sanitizer\Contract\SanitizationRule;
 
@@ -31,7 +32,7 @@ use KaririCode\Sanitizer\Contract\SanitizationRule;
  *
  * References: Unicode TR #9 (bidirectional controls); CVE-2021-42574 (Trojan Source); ADR-008; SPEC-002 §1.
  */
-final readonly class StripNonPrintableRule implements SanitizationRule
+final readonly class StripNonPrintableRule implements SanitizationRule, DeclaresParameters
 {
     #[\Override]
     public function sanitize(mixed $value, SanitizationContext $context): mixed
@@ -43,5 +44,11 @@ final readonly class StripNonPrintableRule implements SanitizationRule
     public function name(): string
     {
         return 'string.strip_non_printable';
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return [];
     }
 }

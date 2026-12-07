@@ -6,6 +6,7 @@ namespace KaririCode\Sanitizer\Tests\Unit\Core;
 
 use ArrayObject;
 use KaririCode\Sanitizer\Configuration\SanitizerConfiguration;
+use KaririCode\Sanitizer\Contract\DeclaresParameters;
 use KaririCode\Sanitizer\Contract\SanitizationContext;
 use KaririCode\Sanitizer\Contract\SanitizationRule;
 use KaririCode\Sanitizer\Core\InMemoryRuleRegistry;
@@ -16,6 +17,7 @@ use KaririCode\Sanitizer\Exception\InvalidRuleException;
 use KaririCode\Sanitizer\Exception\SanitizerCode;
 use KaririCode\Sanitizer\Result\FieldModification;
 use KaririCode\Sanitizer\Rule\Numeric\ClampRule;
+use KaririCode\Sanitizer\Rule\String\LowerCaseRule;
 use KaririCode\Sanitizer\Rule\String\TrimRule;
 use KaririCode\Sanitizer\Rule\String\UpperCaseRule;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -180,6 +182,57 @@ final class SanitizerEngineTest extends TestCase
         $this->expectExceptionObject(InvalidRuleException::missingParameter(field: 'code', parameter: 'length'));
 
         (new SanitizerEngine())->sanitize(['code' => '7'], ['code' => ['pad']]);
+    }
+
+    #[Test]
+    public function aParameterTheRuleDoesNotReadIsRefusedBeforeTheDataIsRead(): void
+    {
+        $engine = new SanitizerEngine();
+
+        try {
+            $engine->sanitize([], ['bio' => [['truncate', ['maxLength' => 10]]]]);
+            self::fail('A misspelled parameter was accepted.');
+        } catch (InvalidRuleException $exception) {
+            self::assertSame(SanitizerCode::UnknownRuleParameter, $exception->errorCode);
+            self::assertSame('[SAN_3307] The rule "string.truncate" on field "bio" has no parameter "maxLength"; it takes "max", "suffix".', $exception->getMessage());
+        }
+
+        try {
+            $engine->sanitize(['bio' => 'x'], ['bio' => [['truncate', ['max' => 5, 'sufix' => '~']]]]);
+            self::fail('A misspelled second parameter was accepted.');
+        } catch (InvalidRuleException $exception) {
+            self::assertSame('[SAN_3307] The rule "string.truncate" on field "bio" has no parameter "sufix"; it takes "max", "suffix".', $exception->getMessage());
+        }
+
+        $this->expectExceptionObject(InvalidRuleException::unknownParameter(field: 'name', rule: 'string.lower_case', parameter: 'locale', known: []));
+        $engine->sanitize(['name' => 'ANA'], ['name' => [[new LowerCaseRule(), ['locale' => 'pt_BR']]]]);
+    }
+
+    #[Test]
+    public function aCustomRuleThatDeclaresItsParametersIsCheckedToo(): void
+    {
+        $collapse = new readonly class implements SanitizationRule, DeclaresParameters {
+            public function sanitize(mixed $value, SanitizationContext $context): mixed
+            {
+                return is_string($value) ? str_replace('--', $context->stringParameter('separator', '-'), $value) : $value;
+            }
+
+            public function name(): string
+            {
+                return 'app.collapse_dashes';
+            }
+
+            public function parameterNames(): array
+            {
+                return ['separator'];
+            }
+        };
+        $engine = new SanitizerEngine();
+
+        self::assertSame(['slug' => 'a_b'], $engine->sanitize(['slug' => 'a--b'], ['slug' => [[$collapse, ['separator' => '_']]]])->sanitized);
+
+        $this->expectExceptionObject(InvalidRuleException::unknownParameter(field: 'slug', rule: 'app.collapse_dashes', parameter: 'sep', known: ['separator']));
+        $engine->sanitize(['slug' => 'a--b'], ['slug' => [[$collapse, ['sep' => '_']]]]);
     }
 
     #[Test]

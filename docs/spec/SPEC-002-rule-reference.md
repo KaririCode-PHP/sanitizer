@@ -6,9 +6,11 @@
 Every rule returns values of types it does not handle unchanged, and
 values it cannot convert without loss unchanged (R-2); reads its
 parameters before the value, so a missing parameter throws SAN_3304 and
-one of the wrong type or value SAN_3305 whatever the input (R-3); and
-returns the empty string when PCRE gives up on an input (R-4). "Name"
-is what `name()` returns and what a `FieldModification` records.
+one of the wrong type or value SAN_3305 whatever the input (R-3);
+returns the empty string when PCRE gives up on an input (R-4); and
+declares the names in its Parameters column, so any other name throws
+SAN_3307 while the rule map is resolved (R-5). "Name" is what `name()`
+returns and what a `FieldModification` records.
 Text rules count UTF-8 characters, not bytes.
 
 ## 1. String

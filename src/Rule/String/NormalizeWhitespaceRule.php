@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Sanitizer\Rule\String;
 
+use KaririCode\Sanitizer\Contract\DeclaresParameters;
 use KaririCode\Sanitizer\Contract\SanitizationContext;
 use KaririCode\Sanitizer\Contract\SanitizationRule;
 
@@ -28,7 +29,7 @@ use KaririCode\Sanitizer\Contract\SanitizationRule;
  *
  * References: Unicode White_Space property; SPEC-002 §1.
  */
-final readonly class NormalizeWhitespaceRule implements SanitizationRule
+final readonly class NormalizeWhitespaceRule implements SanitizationRule, DeclaresParameters
 {
     #[\Override]
     public function sanitize(mixed $value, SanitizationContext $context): mixed
@@ -40,5 +41,11 @@ final readonly class NormalizeWhitespaceRule implements SanitizationRule
     public function name(): string
     {
         return 'string.normalize_whitespace';
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return [];
     }
 }

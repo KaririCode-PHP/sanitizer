@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Sanitizer\Rule\Numeric;
 
+use KaririCode\Sanitizer\Contract\DeclaresParameters;
 use KaririCode\Sanitizer\Contract\SanitizationContext;
 use KaririCode\Sanitizer\Contract\SanitizationRule;
 use KaririCode\Sanitizer\Core\NumericValue;
@@ -33,7 +34,7 @@ use RoundingMode;
  *
  * References: PHP round() and RoundingMode; SPEC-002 §3.
  */
-final readonly class RoundRule implements SanitizationRule
+final readonly class RoundRule implements SanitizationRule, DeclaresParameters
 {
     #[\Override]
     public function sanitize(mixed $value, SanitizationContext $context): mixed
@@ -54,5 +55,11 @@ final readonly class RoundRule implements SanitizationRule
     public function name(): string
     {
         return 'numeric.round';
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return ['precision', 'mode'];
     }
 }

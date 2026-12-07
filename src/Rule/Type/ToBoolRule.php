@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Sanitizer\Rule\Type;
 
+use KaririCode\Sanitizer\Contract\DeclaresParameters;
 use KaririCode\Sanitizer\Contract\SanitizationContext;
 use KaririCode\Sanitizer\Contract\SanitizationRule;
 use KaririCode\Sanitizer\Core\NumericValue;
@@ -30,7 +31,7 @@ use KaririCode\Sanitizer\Core\NumericValue;
  *
  * References: SPEC-002 §4.
  */
-final readonly class ToBoolRule implements SanitizationRule
+final readonly class ToBoolRule implements SanitizationRule, DeclaresParameters
 {
     #[\Override]
     public function sanitize(mixed $value, SanitizationContext $context): mixed
@@ -52,5 +53,11 @@ final readonly class ToBoolRule implements SanitizationRule
     public function name(): string
     {
         return 'type.to_bool';
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return [];
     }
 }

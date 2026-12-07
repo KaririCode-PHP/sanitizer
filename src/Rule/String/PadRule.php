@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Sanitizer\Rule\String;
 
+use KaririCode\Sanitizer\Contract\DeclaresParameters;
 use KaririCode\Sanitizer\Contract\SanitizationContext;
 use KaririCode\Sanitizer\Contract\SanitizationRule;
 use KaririCode\Sanitizer\Exception\InvalidRuleException;
@@ -29,7 +30,7 @@ use KaririCode\Sanitizer\Exception\InvalidRuleException;
  *
  * References: PHP mb_str_pad(); SPEC-002 §1.
  */
-final readonly class PadRule implements SanitizationRule
+final readonly class PadRule implements SanitizationRule, DeclaresParameters
 {
     #[\Override]
     public function sanitize(mixed $value, SanitizationContext $context): mixed
@@ -54,5 +55,11 @@ final readonly class PadRule implements SanitizationRule
     public function name(): string
     {
         return 'string.pad';
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return ['length', 'pad', 'side'];
     }
 }

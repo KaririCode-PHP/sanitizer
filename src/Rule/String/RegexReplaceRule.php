@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Sanitizer\Rule\String;
 
+use KaririCode\Sanitizer\Contract\DeclaresParameters;
 use KaririCode\Sanitizer\Contract\SanitizationContext;
 use KaririCode\Sanitizer\Contract\SanitizationRule;
 use KaririCode\Sanitizer\Exception\InvalidRuleException;
@@ -32,7 +33,7 @@ use KaririCode\Sanitizer\Exception\InvalidRuleException;
  *
  * References: PHP PCRE; ADR-004; SPEC-002 §1.
  */
-final readonly class RegexReplaceRule implements SanitizationRule
+final readonly class RegexReplaceRule implements SanitizationRule, DeclaresParameters
 {
     #[\Override]
     public function sanitize(mixed $value, SanitizationContext $context): mixed
@@ -55,5 +56,11 @@ final readonly class RegexReplaceRule implements SanitizationRule
     public function name(): string
     {
         return 'string.regex_replace';
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return ['pattern', 'replacement'];
     }
 }

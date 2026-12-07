@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Sanitizer\Rule\Brazilian;
 
+use KaririCode\Sanitizer\Contract\DeclaresParameters;
 use KaririCode\Sanitizer\Contract\SanitizationContext;
 use KaririCode\Sanitizer\Contract\SanitizationRule;
 
@@ -28,7 +29,7 @@ use KaririCode\Sanitizer\Contract\SanitizationRule;
  *
  * References: Receita Federal do Brasil, CPF; SPEC-002 §7.
  */
-final readonly class FormatCpfRule implements SanitizationRule
+final readonly class FormatCpfRule implements SanitizationRule, DeclaresParameters
 {
     #[\Override]
     public function sanitize(mixed $value, SanitizationContext $context): mixed
@@ -42,5 +43,11 @@ final readonly class FormatCpfRule implements SanitizationRule
     public function name(): string
     {
         return 'brazilian.format_cpf';
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return [];
     }
 }

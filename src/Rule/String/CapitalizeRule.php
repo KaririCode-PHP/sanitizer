@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Sanitizer\Rule\String;
 
+use KaririCode\Sanitizer\Contract\DeclaresParameters;
 use KaririCode\Sanitizer\Contract\SanitizationContext;
 use KaririCode\Sanitizer\Contract\SanitizationRule;
 
@@ -28,7 +29,7 @@ use KaririCode\Sanitizer\Contract\SanitizationRule;
  *
  * References: Unicode case mapping; SPEC-002 §1.
  */
-final readonly class CapitalizeRule implements SanitizationRule
+final readonly class CapitalizeRule implements SanitizationRule, DeclaresParameters
 {
     #[\Override]
     public function sanitize(mixed $value, SanitizationContext $context): mixed
@@ -40,5 +41,11 @@ final readonly class CapitalizeRule implements SanitizationRule
     public function name(): string
     {
         return 'string.capitalize';
+    }
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return [];
     }
 }

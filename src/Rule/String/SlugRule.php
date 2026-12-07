@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Sanitizer\Rule\String;
 
+use KaririCode\Sanitizer\Contract\DeclaresParameters;
 use KaririCode\Sanitizer\Contract\SanitizationContext;
 use KaririCode\Sanitizer\Contract\SanitizationRule;
 
@@ -29,7 +30,7 @@ use KaririCode\Sanitizer\Contract\SanitizationRule;
  *
  * References: SPEC-002 §1.
  */
-final readonly class SlugRule implements SanitizationRule
+final readonly class SlugRule implements SanitizationRule, DeclaresParameters
 {
     #[\Override]
     public function sanitize(mixed $value, SanitizationContext $context): mixed
@@ -113,4 +114,10 @@ final readonly class SlugRule implements SanitizationRule
         'ż' => 'z',
         'ž' => 'z',
     ];
+
+    #[\Override]
+    public function parameterNames(): array
+    {
+        return ['separator'];
+    }
 }

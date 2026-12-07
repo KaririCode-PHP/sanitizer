@@ -110,6 +110,19 @@ final class AttributeSanitizerTest extends TestCase
     }
 
     #[Test]
+    public function aMisspelledParameterInAnAttributeIsRefused(): void
+    {
+        $post = new class {
+            #[Sanitize(['truncate', ['maxLength' => 10]])]
+            public string $bio = 'short';
+        };
+
+        $this->expectExceptionObject(InvalidRuleException::unknownParameter(field: 'bio', rule: 'string.truncate', parameter: 'maxLength', known: ['max', 'suffix']));
+
+        (new AttributeSanitizer(new SanitizerEngine(), new ReflectionInspector(), new ReflectionApplier()))->sanitize($post);
+    }
+
+    #[Test]
     public function sanitizeTakesPositionalRulesOnly(): void
     {
         self::assertSame(['trim', ['truncate', ['max' => 3]]], (new Sanitize('trim', ['truncate', ['max' => 3]]))->rules);
