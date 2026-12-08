@@ -1,6 +1,6 @@
-# SPEC-002: KaririCode\Sanitizer 2.0 — Rule Reference
+# SPEC-002: KaririCode\Sanitizer 2.1 — Rule Reference
 
-- **Version:** 2.0.0
+- **Version:** 2.1.0
 - **Rules:** 33, all registered by alias in `InMemoryRuleRegistry::withDefaults()`
 
 Every rule returns values of types it does not handle unchanged, and

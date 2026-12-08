@@ -345,10 +345,10 @@ composer sbom      # CycloneDX SBOM
 
 ## Documentation
 
-- [SPEC-001: KaririCode\Sanitizer 2.0 — The Engine](docs/spec/SPEC-001-sanitization-engine.md)
-- [SPEC-002: KaririCode\Sanitizer 2.0 — Rule Reference](docs/spec/SPEC-002-rule-reference.md)
+- [SPEC-001: KaririCode\Sanitizer 2.1 — The Engine](docs/spec/SPEC-001-sanitization-engine.md)
+- [SPEC-002: KaririCode\Sanitizer 2.1 — Rule Reference](docs/spec/SPEC-002-rule-reference.md)
 - [Architecture decision records](docs/adr) (8)
-- [QD-V433-COMPLIANCE: kariricode/sanitizer 2.0.0](docs/quality/QD-V433-COMPLIANCE.md)
+- [QD-V433-COMPLIANCE: kariricode/sanitizer 2.1.0](docs/quality/QD-V433-COMPLIANCE.md)
 - [KaririCode\Sanitizer — Documentation](docs/README.md)
 
 ## Security

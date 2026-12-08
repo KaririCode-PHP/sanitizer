@@ -14,7 +14,8 @@ vulnerabilities. The fix timeline is agreed per report.
 
 | Version | Status |
 |---|---|
-| 2.0.0 | Supported once tagged; QD-V433 PASS (`docs/quality/QD-V433-COMPLIANCE.md`) |
+| 2.1.0 | Supported; QD-V433 PASS (`docs/quality/QD-V433-COMPLIANCE.md`) |
+| 2.0.0 | Fixes ship in 2.1.x; upgrading changes only rule maps that name a parameter their rule does not read, which now throw SAN_3307 |
 | 1.2.3 and earlier | Not supported; `html_purify` in 1.x turns entity-encoded markup into markup (see CHANGELOG, Fixed) |
 
 ## Threat Model

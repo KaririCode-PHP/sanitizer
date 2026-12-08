@@ -6,6 +6,12 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.1.0] — 2026-12-08
+
+Upgrading changes only rule maps and `#[Sanitize]` attributes that
+name a parameter their rule does not read: they now throw SAN_3307,
+where 2.0.0 ignored the name.
+
 ### Added
 
 - `Contract\DeclaresParameters`: a rule lists the parameter names it
@@ -25,7 +31,7 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   relied on that silence now throws
   ([#16](https://github.com/KaririCode-PHP/sanitizer/issues/16)).
 
-## [2.0.0] — 2026-11-28
+## [2.0.0] — 2026-12-07
 
 A new line, built from the September 2026 component tarball (33 rules,
 ARFA 1.3; it labelled itself 3.1.0 and was never published) and brought

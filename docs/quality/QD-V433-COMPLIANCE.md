@@ -1,61 +1,69 @@
-# QD-V433-COMPLIANCE: kariricode/sanitizer 2.0.0
+# QD-V433-COMPLIANCE: kariricode/sanitizer 2.1.0
 
 - **Status: PASS** (automated gates)
-- **Date:** 2026-11-28
-- **Component:** kariricode/sanitizer 2.0.0; kariricode/contract ^2.12 (2.12.1 locked), kariricode/exception ^2.0.3 (2.0.3 locked); kariricode/property-inspector ^3.0 suggested
+- **Date:** 2026-12-08
+- **Component:** kariricode/sanitizer 2.1.0; kariricode/contract ^2.12 (2.12.2 locked), kariricode/exception ^2.0.3 (2.0.3 locked); kariricode/property-inspector ^3.0 suggested
 - **Standards:** KaririCode Spec V4.3.3 §29 (gates) and §32 (supply chain); ARFA 1.3 level 1 (Structural); OWASP ASVS 5.0 level 2
 - **Authors:** Walmir Silva <walmir.silva@kariricode.org>
 
 Every automated gate of §29.1 passes, locally (§1) and in CI: run
-[46985799786](https://github.com/KaririCode-PHP/sanitizer/actions/runs/46985799786)
+[47917624514](https://github.com/KaririCode-PHP/sanitizer/actions/runs/47917624514)
 passed the gates on PHP 8.4.28 and the suites on PHP 8.5.13 with the
 lowest dependencies (kariricode/contract 2.12.0, kariricode/exception
-2.0.2), at `9f3720f`, with KaririCode Devkit 1.3.1 (run 46157329758 had
-confirmed them with 1.2.2). The status turns FAIL if a gate fails. PASS covers
-the automated gates (G1, G4, G5, G6); G3 needs a second reviewer (§8). No score is assigned (E-006). This is the first quality
-record of the 2.x line: measured with this release's configurations,
-the September 2026 tarball had 38 PHPStan errors at level max and 108
-Psalm errors at level 1, with no mutation testing.
+2.0.3), at `fe032a7`, with KaririCode Devkit 1.3.1. The status turns
+FAIL if a gate fails. PASS covers the automated gates (G1, G4, G5, G6);
+G3 needs a second reviewer (§8). No score is assigned (E-006).
+
+2.1.0 makes one change to 2.0.0: parameter names a rule does not read
+are refused with SAN_3307 (ADR-009). The 2.0.0 record cited run
+46985799786 at `9f3720f`. That record, the first of the 2.x line,
+measured the September 2026 tarball with the 2.0.0 configurations: 38
+PHPStan errors at level max and 108 Psalm errors at level 1, with no
+mutation testing.
 
 ## 1. Gates (Spec V4.3.3 §29.1)
 
-Measured locally on 2026-11-28 (§2), and again on 2026-12-02 with
-KaririCode Devkit 1.3.1 and Infection 0.35.10 (ADR-007, amended). CI reported the same tests (351,
-3,921 assertions) and the same mutants (521: 519 detected — 518 killed and 1 errored here, 517 killed and 2 errored there — and the same 2 escaped).
+Measured locally on 2026-12-07 at `fe032a7` (§2); the security gate,
+the SBOM and line coverage again on 2026-12-08. CI reported the same
+tests (389, 4,225 assertions) and the same mutants (560: 558 detected —
+556 killed and 2 errored — and 2 escaped).
 
 | Gate | Command | Budget | Measured | Result |
 |---|---|---|---|---|
-| Tests | `composer test` | all pass, no warning, notice, deprecation or risky test | 351 tests: unit 318, integration 3 (a company contact form with a custom rule, a pipeline that sanitizes before it checks, a DTO cleaned into a copy), conformance 30 | pass |
+| Tests | `composer test` | all pass, no warning, notice, deprecation or risky test | 389 tests: unit 356, integration 3 (a company contact form with a custom rule, a pipeline that sanitizes before it checks, a DTO cleaned into a copy), conformance 30 | pass |
 | Conformance | `composer test-conformance` | all pass | 30 tests: `ArfaConformanceTest` 27 (25 rules and 2 documentation checks, §3), `CodeBlockRegistryTest` 3 | pass |
 | PHPStan | `composer phpstan` | level max on `src` and `tests`, strict and PHPUnit rules, cognitive complexity ≤ 15 | 0 errors | pass |
 | Psalm | `composer psalm` | level 1 on `src`, no baseline | 0 errors; `#[\Override]` required; `NoInterfaceProperties` suppressed in `psalm.xml` (tool limitation, ADR-007) | pass |
-| Coding standard | `composer cs-check` | PER-CS (E-045, E-046) | 0 of 75 files to fix | pass |
-| Complexity | `composer complexity`, `composer phpstan` | cyclomatic ≤ 10, nesting ≤ 3, parameters ≤ 4 per method of `src`; cognitive ≤ 15 (§13) | 158 methods; no accepted breach (empty baseline); two soft warnings: `RuleContext` has 12 public methods and `SanitizationContext` 11 (soft budget 10), the typed parameter readers | pass |
-| Mutation | `composer mutation` | MSI ≥ 80 and covered-code MSI ≥ 80 (§19.4) | 521 mutants: 518 killed, 1 errored, 2 escaped; MSI 99.62 %, covered-code MSI 99.62 %; mutation code coverage 100 % (§7) | pass |
+| Coding standard | `composer cs-check` | PER-CS (E-045, E-046) | 0 of 78 files to fix | pass |
+| Complexity | `composer complexity`, `composer phpstan` | cyclomatic ≤ 10, nesting ≤ 3, parameters ≤ 4 per method of `src`; cognitive ≤ 15 (§13) | 194 methods; no accepted breach (empty baseline); two soft warnings: `RuleContext` has 12 public methods and `SanitizationContext` 11 (soft budget 10), the typed parameter readers | pass |
+| Mutation | `composer mutation` | MSI ≥ 80 and covered-code MSI ≥ 80 (§19.4) | 560 mutants: 556 killed, 2 errored, 2 escaped; MSI 99.64 %, covered-code MSI 99.64 %; mutation code coverage 100 % (§7) | pass |
 | Security | `composer security` | valid manifest and lock, no advisory, no secret | manifest and lock valid; no advisories in the runtime lock or in `.kcode/composer.lock`; secret scan 0 findings (self-test ok) | pass |
 
-Line coverage of `src` by the unit and integration suites is 100 % (381
-of 381 statements; PCOV, `phpunit --coverage-clover`); §29.1 sets no
+Line coverage of `src` by the unit and integration suites is 100 % (425
+of 425 statements; PCOV, `phpunit --coverage-clover`); §29.1 sets no
 coverage budget, mutation testing is the gate (§7).
 
 `composer sbom` writes a CycloneDX 1.5 document with 2 runtime components
-(kariricode/contract 2.12.1, kariricode/exception 2.0.2).
+(kariricode/contract 2.12.2, kariricode/exception 2.0.3) and the 114
+components of the toolchain, with scope `excluded`.
 
-The README examples were run outside the repository: the quick start
-and the rule map as printed; attribute sanitization against
+The README examples were run outside the repository for 2.0.0: the
+quick start and the rule map as printed; attribute sanitization against
 kariricode/property-inspector 3.0.0 (`ReflectionPropertyInspector`,
 `ReflectionChangeApplier`, a readonly DTO); the pipeline against
-kariricode/processor-pipeline 2.0.0 and kariricode/validator 3.0.0.
+kariricode/processor-pipeline 2.0.0 and kariricode/validator 3.0.0. The
+examples 2.1.0 changes ran again on 2026-12-08: the SAN_3307 refusal
+under "Rule maps" and the custom rule that declares its parameters.
 
 ## 2. Environment and Metadata
 
 | Item | Value |
 |---|---|
-| Runtime | PHP 8.4.28 CLI, PCOV |
+| Runtime | PHP 8.4.21 CLI, PCOV, locally; in CI PHP 8.4.28 for the gates and 8.5.13 for the suites |
 | Toolchain | KaririCode Devkit 1.3.1 with the root configs (ADR-007): PHPUnit 11.5.56, PHPStan 2.3.7 with phpstan-strict-rules 2.1.2 and phpstan-phpunit 2.1.4, Psalm 6.19.1, PHP-CS-Fixer 3.95.27, Infection 0.35.10, tomasvotruba/cognitive-complexity 1.2.0; `kcode complexity`, `kcode secret:scan` and `kcode sbom` from the devkit, no copies in `tools/` |
-| Lock | `composer.lock` resolved from Packagist with a clean Composer home; no path repository |
+| Lock | `composer.lock` resolved from Packagist: kariricode/contract 2.12.2, kariricode/exception 2.0.3; no path repository |
 | `extra.kariricode` (gate G4, errata E-044) | `arfa` 1.3 level 1, `asvs` 5.0 level 2, `spec` 4.3.3, `error-code-range` SAN 3300–3399 |
-| Error codes | `SanitizerCode`, 8 codes in 3301–3340, prefix SAN; the installed kariricode/exception 2.0.3, the lowest version allowed, lists the block as claimed, with its codes (§8) |
+| Error codes | `SanitizerCode`, 9 codes in 3301–3340, prefix SAN; the installed kariricode/exception 2.0.3, the lowest version allowed, lists the block as claimed, with its sub-ranges: 3307 falls in rule definitions and the registry, 3300–3319 (§8) |
 
 ## 3. Conformance Rules (§29.2)
 
@@ -76,7 +84,7 @@ kariricode/processor-pipeline 2.0.0 and kariricode/validator 3.0.0.
 | Public methods are not bare getters (no parameter) or setters (one parameter) | §18 |
 | Regular expressions anchor the end with `\z`, never `$` | §24 |
 | Call sites with three or more arguments name them (the printf family and calls of a callable the application supplies are exempt) | §30 |
-| Contracts are interfaces (3) | §5, §31 |
+| Contracts are interfaces (4) | §5, §31 |
 | Enums are pure unless an external contract reads the value (`SanitizerCode`), with the justification written down | E-003 |
 | Every directory is a namespace segment | PSR-4 |
 | Error codes are unique and inside the reserved block | §8 |
@@ -89,7 +97,7 @@ kariricode/processor-pipeline 2.0.0 and kariricode/validator 3.0.0.
 | `composer.json` exposes the eight quality gates | §29.1 |
 | Supply chain is pinned: lock committed, CI actions by commit SHA | §32 |
 
-Two further tests check the documentation: 8 ADRs with the seven
+Two further tests check the documentation: 9 ADRs with the seven
 canonical sections, this record's status line, the SECURITY.md sections
 and the CHANGELOG headings; and that the README, SECURITY.md,
 CONTRIBUTING.md, the ADRs, the SPECs, this record and the sources cite
@@ -104,7 +112,7 @@ and the documented sub-ranges.
 
 Every exception implements the marker `SanitizerException`, which
 declares `$errorCode` (ADR-004): `InvalidRuleException` (Configuration;
-3301–3306), `ConfigurationException` (Configuration; 3320) and
+3301–3307), `ConfigurationException` (Configuration; 3320) and
 `UnsupportedInputException` (Validation; 3340). `getCode()` is the
 `SanitizerCode` number; messages start with `[SAN_<code>]` and quote
 identifiers. Rules never throw because of the input; `sanitize()`
@@ -119,7 +127,7 @@ processor for input that is not an array.
 | Script and style content removed (V1.3.1, residual risk in SECURITY.md) | `TextRulesTest` (`strip_tags:`, `html_purify:` cases) |
 | Controls, zero-width and bidirectional characters removed (V1.3.3) | `TextRulesTest` (`strip_non_printable:` cases) |
 | Conversions without loss; strict dates (V2.2.1) | `ValueRulesTest` |
-| Misconfiguration throws instead of disabling a rule (V2.2.1) | the `misconfiguredRulesThrow` tests, `SanitizerEngineTest::malformedDefinitionsAreRefused`, `definitionsAreCheckedEvenForFieldsTheDataLacks`, `RuleContextTest` |
+| Misconfiguration throws instead of disabling a rule (V2.2.1) | the `misconfiguredRulesThrow` tests, `SanitizerEngineTest::malformedDefinitionsAreRefused`, `definitionsAreCheckedEvenForFieldsTheDataLacks`, `aParameterTheRuleDoesNotReadIsRefusedBeforeTheDataIsRead`, `RuleContextTest`, `DeclaredParametersTest` |
 | Input PCRE cannot process fails closed (V1.3.12) | `TextRulesTest` (`regex_replace: input PCRE cannot read`) |
 | Messages without values (V16.5.1) | `ExceptionsTest` |
 | Originals never modified; no static state (V15.4) | `AttributeSanitizerTest`, the conformance rule on static state |
@@ -136,6 +144,8 @@ supply-chain controls.
 | `html_purify` | decode, remove script and style elements, strip, trim; `allowed` refused | the earlier order produced markup from entities (ADR-005) |
 | Values a rule cannot use | returned unchanged, never coerced with loss | sanitizing is not validating (ADR-004, ADR-008) |
 | Misconfiguration | thrown, with SAN codes, whatever the input | a rule that silently does nothing is a security defect (ADR-004) |
+| Parameter names | refused when the rule declares the names it reads (`DeclaresParameters`, all 33 built-in rules); a custom rule that declares none is not checked | a misspelled name fell back to the default without a word (ADR-009) |
+| Version | 2.1.0, a minor release | only rule maps that never did what they said change: they throw SAN_3307 (ADR-009) |
 | Absent fields | not created | a validator downstream must still see "missing" (ADR-002) |
 | Attributes | into copies through the kariricode/contract Inspection ports, property-inspector suggested | readonly DTOs, property-inspector ADR-006 and ADR-009 (ADR-003) |
 | CNPJ letters | all 26, upper case | IN RFB nº 2.229/2024, as kariricode/validator ADR-008 |
@@ -155,8 +165,9 @@ mutant, a 5 s time-out.
 | 1 | first measurement, after the rework | 526 | 23 | 95.63 % | 95.63 % |
 | 2 | tests for multiparameter definitions, repeated fields in `modifiedFields()`, accented capitals, multibyte strings within `max`, double encoding by default, lower-case charsets in `html_decode`, quotes in `html_purify`, integers on float bounds; `(string)` casts of `preg_replace()` replaced by `?? ''`; integrality read with `fmod()`; `email_filter` without the redundant `trim()` and `mb_strtolower()`; `timestamp_to_date` through `createFromTimestamp()`; the charset check shared by `html_encode` and `html_decode` | 521 | 2 | 99.62 % | 99.62 % |
 | 3 | toolchain: KaririCode Devkit 1.3.1, Infection 0.35.10 (one mutant now errored instead of killed); no change to `src` | 521 | 2 | 99.62 % | 99.62 % |
+| 4 | ADR-009: the 33 rules declare their parameter names and the engine refuses the others (SAN_3307), with tests for both | 560 | 2 | 99.64 % | 99.64 % |
 
-Run 3 is this record's. The escaped mutants are equivalent:
+Run 4 is this record's. The escaped mutants are equivalent:
 
 | File | Escaped | Why equivalent |
 |---|---|---|
@@ -168,5 +179,5 @@ Run 3 is this record's. The escaped mutants are equivalent:
 |---|---|---|
 | 1 | G3: independent review for P0 findings | a second reviewer signs off |
 | 2 | Closed 2026-12-06: kariricode/exception 2.0.3 lists SAN 3300–3399 as claimed, with its codes; `composer.json` requires ^2.0.3, the lock holds 2.0.3, and `CodeBlockRegistryTest` requires the claim (the runs cited above used 2.0.2) | closed |
-| 3 | Release v2.0.0; Packagist is auto-updated and serves 1.2.3 until then | the maintainer tags the release |
+| 3 | Closed 2026-12-07: v2.0.0 released; Packagist serves it | closed |
 | 4 | Escaped mutants (§7) | each is killed by a test or stays documented as equivalent |
