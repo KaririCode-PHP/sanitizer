@@ -30,6 +30,8 @@ use KaririCode\Sanitizer\Exception\InvalidRuleException;
  *     ['quantity' => [['clamp', ['min' => 1, 'max' => 99]]]]
  *
  * References: ADR-008; SPEC-002 §3.
+ *
+ * @api
  */
 final readonly class ClampRule implements SanitizationRule, DeclaresParameters
 {

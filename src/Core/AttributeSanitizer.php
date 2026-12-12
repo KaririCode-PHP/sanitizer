@@ -35,6 +35,8 @@ use KaririCode\Sanitizer\Result\SanitizedObject;
  *     $clean = $sanitizer->sanitize($signUp)->object;
  *
  * References: kariricode/property-inspector ADR-006, ADR-008 and ADR-009; ADR-003.
+ *
+ * @api
  */
 final readonly class AttributeSanitizer
 {

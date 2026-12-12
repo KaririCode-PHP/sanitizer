@@ -29,6 +29,8 @@ use KaririCode\Sanitizer\Contract\SanitizationRule;
  *     ['cnpj' => ['format_cnpj']]; // '12abc34501de35' → '12.ABC.345/01DE-35'
  *
  * References: IN RFB nº 2.229/2024 (alphanumeric CNPJ); ADR-008; SPEC-002 §7.
+ *
+ * @internal
  */
 final readonly class FormatCnpjRule implements SanitizationRule, DeclaresParameters
 {

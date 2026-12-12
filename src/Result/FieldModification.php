@@ -27,6 +27,8 @@ namespace KaririCode\Sanitizer\Result;
  *     $change->before;   // ' ana@example.com '
  *
  * References: ADR-002; SPEC-001 §6.
+ *
+ * @api
  */
 final readonly class FieldModification
 {

@@ -25,6 +25,8 @@ namespace KaririCode\Sanitizer\Configuration;
  *     new SanitizerEngine(configuration: new SanitizerConfiguration(trackModifications: false));
  *
  * References: ADR-002; SPEC-001 §8.
+ *
+ * @api
  */
 final readonly class SanitizerConfiguration
 {

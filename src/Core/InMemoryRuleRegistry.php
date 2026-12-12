@@ -62,6 +62,8 @@ use KaririCode\Sanitizer\Rule\Type\ToStringRule;
  *     $registry->register('collapse_dashes', new CollapseDashesRule());
  *
  * References: ADR-001; SPEC-002.
+ *
+ * @api
  */
 final class InMemoryRuleRegistry implements RuleRegistry
 {

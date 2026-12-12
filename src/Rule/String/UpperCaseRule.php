@@ -26,6 +26,8 @@ use KaririCode\Sanitizer\Contract\SanitizationRule;
  *     ['state' => ['upper_case']]
  *
  * References: Unicode case mapping; SPEC-002 §1.
+ *
+ * @internal
  */
 final readonly class UpperCaseRule implements SanitizationRule, DeclaresParameters
 {

@@ -29,6 +29,8 @@ use KaririCode\Sanitizer\Exception\InvalidRuleException;
  *     HtmlCharset::of($context); // 'UTF-8', or the 'encoding' given
  *
  * References: PHP htmlspecialchars(), supported charsets; ADR-005; SPEC-002 §2.
+ *
+ * @api
  */
 final class HtmlCharset
 {

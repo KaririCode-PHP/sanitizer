@@ -27,6 +27,8 @@ use KaririCode\Sanitizer\Contract\SanitizationRule;
  *     ['username' => ['alphanumeric_only']]
  *
  * References: Unicode TR #18 (properties L and N); SPEC-002 §6.
+ *
+ * @internal
  */
 final readonly class AlphanumericOnlyRule implements SanitizationRule, DeclaresParameters
 {

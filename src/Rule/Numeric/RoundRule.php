@@ -33,6 +33,8 @@ use RoundingMode;
  *     ['price' => [['round', ['precision' => 2, 'mode' => 'ceil']]]]
  *
  * References: PHP round() and RoundingMode; SPEC-002 §3.
+ *
+ * @internal
  */
 final readonly class RoundRule implements SanitizationRule, DeclaresParameters
 {

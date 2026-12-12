@@ -29,6 +29,8 @@ use Stringable;
  *     ['zip' => ['to_string']]
  *
  * References: PHP Stringable; SPEC-002 §4.
+ *
+ * @internal
  */
 final readonly class ToStringRule implements SanitizationRule, DeclaresParameters
 {

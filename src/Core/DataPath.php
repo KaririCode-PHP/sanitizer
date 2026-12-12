@@ -27,6 +27,8 @@ namespace KaririCode\Sanitizer\Core;
  *     DataPath::with(['address' => ['city' => ' Crato ']], 'address.city', 'Crato');
  *
  * References: SPEC-001 §4.
+ *
+ * @api
  */
 final class DataPath
 {

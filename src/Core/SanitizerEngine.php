@@ -47,6 +47,8 @@ use KaririCode\Sanitizer\Result\SanitizationResult;
  *     $result->sanitized; // ['email' => 'ana@example.com', 'bio' => 'Hi']
  *
  * References: ADR-001; ADR-002; ADR-006; ADR-009; SPEC-001.
+ *
+ * @api
  */
 final readonly class SanitizerEngine
 {

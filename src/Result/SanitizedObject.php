@@ -27,6 +27,8 @@ namespace KaririCode\Sanitizer\Result;
  *     $sanitized->result->modifiedFields(); // ['email', 'name']
  *
  * References: ADR-003.
+ *
+ * @api
  */
 final readonly class SanitizedObject
 {

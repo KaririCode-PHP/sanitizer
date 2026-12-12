@@ -27,6 +27,8 @@ use KaririCode\Sanitizer\Contract\SanitizationRule;
  *     ['name' => ['alpha_only']]
  *
  * References: Unicode TR #18 (property L); SPEC-002 §6.
+ *
+ * @internal
  */
 final readonly class AlphaOnlyRule implements SanitizationRule, DeclaresParameters
 {

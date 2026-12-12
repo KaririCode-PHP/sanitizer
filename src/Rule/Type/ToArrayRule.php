@@ -27,6 +27,8 @@ use KaririCode\Sanitizer\Contract\SanitizationRule;
  *     ['tags' => ['to_array']]
  *
  * References: SPEC-002 §4.
+ *
+ * @internal
  */
 final readonly class ToArrayRule implements SanitizationRule, DeclaresParameters
 {

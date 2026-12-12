@@ -31,6 +31,8 @@ use KaririCode\Sanitizer\Core\HtmlCharset;
  *     ['title' => ['html_decode', 'strip_tags']]
  *
  * References: PHP html_entity_decode(); ADR-005; SPEC-002 §2.
+ *
+ * @internal
  */
 final readonly class HtmlDecodeRule implements SanitizationRule, DeclaresParameters
 {

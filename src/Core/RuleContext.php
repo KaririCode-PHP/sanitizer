@@ -30,6 +30,8 @@ use KaririCode\Sanitizer\Exception\InvalidRuleException;
  *     $context->intParameter('max'); // 160
  *
  * References: ADR-001; SPEC-001 §4.
+ *
+ * @api
  */
 final readonly class RuleContext implements SanitizationContext
 {

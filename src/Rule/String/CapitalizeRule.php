@@ -28,6 +28,8 @@ use KaririCode\Sanitizer\Contract\SanitizationRule;
  *     ['name' => ['trim', 'capitalize']]
  *
  * References: Unicode case mapping; SPEC-002 §1.
+ *
+ * @internal
  */
 final readonly class CapitalizeRule implements SanitizationRule, DeclaresParameters
 {

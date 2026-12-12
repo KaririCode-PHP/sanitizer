@@ -29,6 +29,8 @@ use DateTimeImmutable;
  *     DateValue::parse('31/02/2026', 'd/m/Y'); // null
  *
  * References: PHP manual, DateTimeImmutable::createFromFormat(); ADR-008; SPEC-002 §5.
+ *
+ * @api
  */
 final class DateValue
 {

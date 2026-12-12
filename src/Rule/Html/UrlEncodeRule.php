@@ -27,6 +27,8 @@ use KaririCode\Sanitizer\Contract\SanitizationRule;
  *     ['q' => ['url_encode'], 'segment' => [['url_encode', ['raw' => true]]]]
  *
  * References: RFC 3986 §2.1; PHP urlencode(), rawurlencode(); SPEC-002 §2.
+ *
+ * @internal
  */
 final readonly class UrlEncodeRule implements SanitizationRule, DeclaresParameters
 {

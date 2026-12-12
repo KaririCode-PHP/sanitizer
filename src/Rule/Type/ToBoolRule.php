@@ -30,6 +30,8 @@ use KaririCode\Sanitizer\Core\NumericValue;
  *     ['newsletter' => ['to_bool']]
  *
  * References: SPEC-002 §4.
+ *
+ * @internal
  */
 final readonly class ToBoolRule implements SanitizationRule, DeclaresParameters
 {

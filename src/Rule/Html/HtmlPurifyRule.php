@@ -34,6 +34,8 @@ use KaririCode\Sanitizer\Exception\InvalidRuleException;
  *     ['bio' => ['html_purify']]; // '<p>Hi &lt;b&gt;you&lt;/b&gt;</p>' → 'Hi you'
  *
  * References: OWASP XSS Prevention Cheat Sheet; ADR-005; SPEC-002 §2.
+ *
+ * @api
  */
 final readonly class HtmlPurifyRule implements SanitizationRule, DeclaresParameters
 {

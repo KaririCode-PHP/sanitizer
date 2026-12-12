@@ -26,6 +26,8 @@ use KaririCode\Sanitizer\Contract\SanitizationRule;
  *     ['email' => ['lower_case']]
  *
  * References: Unicode case mapping; SPEC-002 §1.
+ *
+ * @internal
  */
 final readonly class LowerCaseRule implements SanitizationRule, DeclaresParameters
 {

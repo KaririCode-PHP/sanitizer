@@ -28,6 +28,8 @@ use KaririCode\Sanitizer\Contract\SanitizationRule;
  *     ['email' => ['trim'], 'code' => [['trim', ['characters' => '0']]]]
  *
  * References: PHP trim(); SPEC-002 §1.
+ *
+ * @internal
  */
 final readonly class TrimRule implements SanitizationRule, DeclaresParameters
 {

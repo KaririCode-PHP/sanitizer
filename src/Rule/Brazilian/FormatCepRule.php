@@ -27,6 +27,8 @@ use KaririCode\Sanitizer\Contract\SanitizationRule;
  *     ['cep' => ['format_cep']]
  *
  * References: Correios, CEP; SPEC-002 §7.
+ *
+ * @internal
  */
 final readonly class FormatCepRule implements SanitizationRule, DeclaresParameters
 {

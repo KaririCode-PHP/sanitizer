@@ -31,6 +31,8 @@ use KaririCode\Sanitizer\Core\HtmlCharset;
  *     ['comment' => ['html_encode']]
  *
  * References: PHP htmlspecialchars(); OWASP XSS Prevention Cheat Sheet, rule 1; ADR-005; SPEC-002 §2.
+ *
+ * @internal
  */
 final readonly class HtmlEncodeRule implements SanitizationRule, DeclaresParameters
 {

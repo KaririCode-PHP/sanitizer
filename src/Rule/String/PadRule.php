@@ -29,6 +29,8 @@ use KaririCode\Sanitizer\Exception\InvalidRuleException;
  *     ['code' => [['pad', ['length' => 6, 'pad' => '0', 'side' => 'left']]]]
  *
  * References: PHP mb_str_pad(); SPEC-002 §1.
+ *
+ * @internal
  */
 final readonly class PadRule implements SanitizationRule, DeclaresParameters
 {
