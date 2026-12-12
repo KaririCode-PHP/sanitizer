@@ -87,7 +87,7 @@ declare(strict_types=1);
 
 use KaririCode\Sanitizer\Core\SanitizerEngine;
 
-require __DIR__ . '/vendor/autoload.php';
+require 'vendor/autoload.php';
 
 $engine = new SanitizerEngine();
 
@@ -149,6 +149,7 @@ data is read, so a misspelled alias or parameter name throws even for a
 field this input lacks:
 
 ```php
+// illustrative — shows the exception a misspelled parameter throws
 $engine->sanitize(['bio' => '…'], ['bio' => [['truncate', ['maxLength' => 10]]]]);
 // InvalidRuleException: [SAN_3307] The rule "string.truncate" on field "bio"
 // has no parameter "maxLength"; it takes "max", "suffix".
@@ -219,6 +220,7 @@ parameters and output. Points worth knowing:
 ## Attributes
 
 ```php
+// illustrative — needs kariricode/property-inspector, the suggested implementation of the Inspection ports
 use KaririCode\PropertyInspector\Core\ReflectionChangeApplier;
 use KaririCode\PropertyInspector\Core\ReflectionPropertyInspector;
 use KaririCode\Sanitizer\Attribute\Sanitize;
@@ -257,6 +259,9 @@ copy is built without running the constructor, so validate the copy.
 `modifiedFields()`, `modificationsFor()`, `modificationCount()`.
 
 ```php
+use KaririCode\Sanitizer\Configuration\SanitizerConfiguration;
+use KaririCode\Sanitizer\Core\SanitizerEngine;
+
 $engine = new SanitizerEngine(configuration: new SanitizerConfiguration(trackModifications: false));
 ```
 
@@ -266,6 +271,7 @@ Without tracking, values are sanitized the same and no
 ## Integrations
 
 ```php
+// illustrative — needs kariricode/processor-pipeline and the other processors of the pipeline
 use KaririCode\ProcessorPipeline\Pipeline\Pipeline;
 use KaririCode\Validator\Integration\ValidationProcessor;
 
