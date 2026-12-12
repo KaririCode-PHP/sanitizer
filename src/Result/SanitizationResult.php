@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Sanitizer\Result;
 
+use KaririCode\Contract\Result\SanitizationResult as SanitizationResultContract;
 use KaririCode\Sanitizer\Core\DataPath;
 
 // ── Result: SanitizationResult ───────────────────────────────────────
@@ -29,11 +30,12 @@ use KaririCode\Sanitizer\Core\DataPath;
  *     $result->get('email');           // 'ana@example.com'
  *     $result->modificationsFor('email'); // trim, then lower_case
  *
- * References: ADR-002; SPEC-001 §6.
+ * References: ADR-002; SPEC-001 §6; kariricode/contract ADR-010 (it is
+ * the contract's SanitizationResult, read through `$sanitized`).
  *
  * @api
  */
-final readonly class SanitizationResult
+final readonly class SanitizationResult implements SanitizationResultContract
 {
     /**
      * @param array<array-key, mixed> $original

@@ -259,6 +259,8 @@ copy is built without running the constructor, so validate the copy.
 `SanitizationResult` holds `original`, `sanitized` and `modifications`:
 `get('address.cep')`, `wasModified()`, `isFieldModified()`,
 `modifiedFields()`, `modificationsFor()`, `modificationCount()`.
+It implements the kariricode/contract `Result\SanitizationResult` (contract 2.13), so
+a consumer reads `$sanitized` without depending on this package.
 
 ```php
 use KaririCode\Sanitizer\Configuration\SanitizerConfiguration;

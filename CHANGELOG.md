@@ -6,6 +6,20 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.2.0] — 2026-12-12
+
+Implements the result contract of kariricode/contract 2.13.0 (its
+ADR-010). Nothing is removed or renamed.
+
+### Added
+
+- `SanitizationResult` implements `KaririCode\Contract\Result\SanitizationResult`, whose
+  `$sanitized` it already holds.
+
+### Changed
+
+- Requires kariricode/contract ^2.13.
+
 ## [2.1.0] — 2026-12-08
 
 Upgrading changes only rule maps and `#[Sanitize]` attributes that

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Sanitizer\Tests\Unit\Result;
 
+use KaririCode\Contract\Result\SanitizationResult as SanitizationResultContract;
 use KaririCode\Sanitizer\Result\FieldModification;
 use KaririCode\Sanitizer\Result\SanitizationResult;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -18,6 +19,15 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(FieldModification::class)]
 final class SanitizationResultTest extends TestCase
 {
+    #[Test]
+    public function itIsTheContractResultAConsumerReads(): void
+    {
+        $read = static fn(SanitizationResultContract $result): array => $result->sanitized;
+
+        self::assertContains(SanitizationResultContract::class, class_implements(SanitizationResult::class));
+        self::assertSame(['name' => 'Ana'], $read(new SanitizationResult(original: ['name' => ' Ana '], sanitized: ['name' => 'Ana'])));
+    }
+
     #[Test]
     public function anUnchangedResultReportsNoChange(): void
     {
