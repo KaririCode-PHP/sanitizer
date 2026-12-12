@@ -30,6 +30,8 @@ use KaririCode\Sanitizer\Exception\InvalidRuleException;
  *     ['bio' => [['truncate', ['max' => 160, 'suffix' => '…']]]]
  *
  * References: SPEC-002 §1.
+ *
+ * @internal
  */
 final readonly class TruncateRule implements SanitizationRule, DeclaresParameters
 {

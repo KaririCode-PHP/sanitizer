@@ -30,6 +30,8 @@ use KaririCode\Sanitizer\Attribute\Sanitize;
  *     $engine->sanitize($rules->values(), $rules->fieldRules());
  *
  * References: kariricode/contract ADR-007 (Inspection); ADR-003.
+ *
+ * @api
  */
 final class AttributeRules implements PropertyAttributeHandler
 {

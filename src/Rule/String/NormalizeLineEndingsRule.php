@@ -26,6 +26,8 @@ use KaririCode\Sanitizer\Contract\SanitizationRule;
  *     ['message' => ['normalize_line_endings']]
  *
  * References: SPEC-002 §1.
+ *
+ * @internal
  */
 final readonly class NormalizeLineEndingsRule implements SanitizationRule, DeclaresParameters
 {

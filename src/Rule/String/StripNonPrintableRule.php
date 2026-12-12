@@ -31,6 +31,8 @@ use KaririCode\Sanitizer\Contract\SanitizationRule;
  *     ['comment' => ['strip_non_printable']]
  *
  * References: Unicode TR #9 (bidirectional controls); CVE-2021-42574 (Trojan Source); ADR-008; SPEC-002 §1.
+ *
+ * @internal
  */
 final readonly class StripNonPrintableRule implements SanitizationRule, DeclaresParameters
 {

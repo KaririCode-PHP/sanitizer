@@ -40,6 +40,8 @@ use KaririCode\Sanitizer\Exception\ConfigurationException;
  *     $engine = $container->get(SanitizerEngine::class);
  *
  * References: kariricode/contract DI\ServiceProvider; ADR-006.
+ *
+ * @api
  */
 final readonly class SanitizerServiceProvider implements ServiceProvider
 {

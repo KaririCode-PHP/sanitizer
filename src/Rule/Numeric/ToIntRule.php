@@ -30,6 +30,8 @@ use KaririCode\Sanitizer\Core\NumericValue;
  *     ['quantity' => ['trim', 'to_int']]
  *
  * References: ADR-008; SPEC-002 §3.
+ *
+ * @internal
  */
 final readonly class ToIntRule implements SanitizationRule, DeclaresParameters
 {

@@ -37,6 +37,8 @@ namespace KaririCode\Sanitizer\Contract;
  *     }
  *
  * References: ADR-001; SPEC-001 §3.
+ *
+ * @api
  */
 interface SanitizationRule
 {

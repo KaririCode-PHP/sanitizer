@@ -30,6 +30,8 @@ use KaririCode\Exception\ConfigurationException as ConfigurationBase;
  *     throw InvalidRuleException::unknownAlias('trimm');
  *
  * References: ADR-004; SPEC-001 §5.
+ *
+ * @api
  */
 final class InvalidRuleException extends ConfigurationBase implements SanitizerException
 {

@@ -37,6 +37,8 @@ namespace KaririCode\Sanitizer\Contract;
  *     }
  *
  * References: ADR-009; SPEC-001 §3, §5.
+ *
+ * @api
  */
 interface DeclaresParameters
 {

@@ -28,6 +28,8 @@ use KaririCode\Sanitizer\Exception\InvalidRuleException;
  *     ['phone' => [['replace', ['search' => ' ', 'replace' => '']]]]
  *
  * References: PHP str_replace(); SPEC-002 §1.
+ *
+ * @internal
  */
 final readonly class ReplaceRule implements SanitizationRule, DeclaresParameters
 {

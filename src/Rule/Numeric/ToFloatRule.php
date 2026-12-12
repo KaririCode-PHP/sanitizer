@@ -28,6 +28,8 @@ use KaririCode\Sanitizer\Core\NumericValue;
  *     ['price' => ['to_float']]
  *
  * References: SPEC-002 §3.
+ *
+ * @internal
  */
 final readonly class ToFloatRule implements SanitizationRule, DeclaresParameters
 {

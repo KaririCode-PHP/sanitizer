@@ -30,6 +30,8 @@ use KaririCode\Sanitizer\Core\DateValue;
  *     ['birthday' => [['normalize_date', ['from' => 'd/m/Y', 'to' => 'Y-m-d']]]]
  *
  * References: ISO 8601-1:2019 (the default output); ADR-008; SPEC-002 §5.
+ *
+ * @internal
  */
 final readonly class NormalizeDateRule implements SanitizationRule, DeclaresParameters
 {

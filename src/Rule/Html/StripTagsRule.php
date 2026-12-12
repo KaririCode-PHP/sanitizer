@@ -33,6 +33,8 @@ use KaririCode\Sanitizer\Exception\InvalidRuleException;
  *     ['title' => ['strip_tags'], 'note' => [['strip_tags', ['allowed' => ['b', 'i']]]]]
  *
  * References: PHP strip_tags(); OWASP XSS Prevention Cheat Sheet; ADR-005; SPEC-002 §2.
+ *
+ * @internal
  */
 final readonly class StripTagsRule implements SanitizationRule, DeclaresParameters
 {

@@ -28,6 +28,8 @@ use KaririCode\Sanitizer\Contract\SanitizationRule;
  *     ['cpf' => ['format_cpf']]
  *
  * References: Receita Federal do Brasil, CPF; SPEC-002 §7.
+ *
+ * @internal
  */
 final readonly class FormatCpfRule implements SanitizationRule, DeclaresParameters
 {

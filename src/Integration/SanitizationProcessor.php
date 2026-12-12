@@ -30,6 +30,8 @@ use KaririCode\Sanitizer\Exception\UnsupportedInputException;
  *     $pipeline->addProcessor(new SanitizationProcessor($engine, ['email' => ['trim', 'lower_case']]));
  *
  * References: kariricode/contract Processor and Sanitizer; ADR-006.
+ *
+ * @api
  */
 final readonly class SanitizationProcessor implements Processor, Sanitizer
 {

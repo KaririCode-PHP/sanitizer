@@ -28,6 +28,8 @@ namespace KaririCode\Sanitizer\Contract;
  *     $raw = $context->boolParameter('raw', false);
  *
  * References: ADR-001; SPEC-001 §4.
+ *
+ * @api
  */
 interface SanitizationContext
 {

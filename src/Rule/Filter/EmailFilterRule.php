@@ -30,6 +30,8 @@ use KaririCode\Sanitizer\Contract\SanitizationRule;
  *     ['email' => ['email_filter']]
  *
  * References: PHP FILTER_SANITIZE_EMAIL; RFC 5321 §2.4; SPEC-002 §6.
+ *
+ * @internal
  */
 final readonly class EmailFilterRule implements SanitizationRule, DeclaresParameters
 {

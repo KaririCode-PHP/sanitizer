@@ -30,6 +30,8 @@ use KaririCode\Sanitizer\Core\DataPath;
  *     $result->modificationsFor('email'); // trim, then lower_case
  *
  * References: ADR-002; SPEC-001 §6.
+ *
+ * @api
  */
 final readonly class SanitizationResult
 {

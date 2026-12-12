@@ -29,6 +29,8 @@ use KaririCode\Sanitizer\Contract\SanitizationRule;
  *     ['slug' => ['slug']]; // 'São Paulo, Brasil!' → 'sao-paulo-brasil'
  *
  * References: SPEC-002 §1.
+ *
+ * @internal
  */
 final readonly class SlugRule implements SanitizationRule, DeclaresParameters
 {

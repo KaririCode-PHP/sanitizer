@@ -27,6 +27,8 @@ use KaririCode\Sanitizer\Contract\SanitizationRule;
  *     ['phone' => ['digits_only']]
  *
  * References: SPEC-002 §6.
+ *
+ * @internal
  */
 final readonly class DigitsOnlyRule implements SanitizationRule, DeclaresParameters
 {

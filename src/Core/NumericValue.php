@@ -26,6 +26,8 @@ namespace KaririCode\Sanitizer\Core;
  *     NumericValue::of(true);  // null
  *
  * References: PHP manual, numeric strings; ADR-008; SPEC-002 §3.
+ *
+ * @api
  */
 final class NumericValue
 {

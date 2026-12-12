@@ -32,6 +32,8 @@ use KaririCode\Sanitizer\Exception\InvalidRuleException;
  *     ['handle' => [['regex_replace', ['pattern' => '/[^a-z0-9_]/i', 'replacement' => '']]]]
  *
  * References: PHP PCRE; ADR-004; SPEC-002 §1.
+ *
+ * @internal
  */
 final readonly class RegexReplaceRule implements SanitizationRule, DeclaresParameters
 {

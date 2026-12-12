@@ -32,6 +32,8 @@ use KaririCode\Exception\ErrorCode;
  *     $error->errorCode === SanitizerCode::UnknownRuleAlias; // [SAN_3302]
  *
  * References: ADR-004; kariricode/exception CODE-BLOCKS.md.
+ *
+ * @api
  */
 enum SanitizerCode: int implements ErrorCode
 {

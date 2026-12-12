@@ -28,6 +28,8 @@ use KaririCode\Sanitizer\Contract\SanitizationRule;
  *     ['name' => ['normalize_whitespace']]
  *
  * References: Unicode White_Space property; SPEC-002 §1.
+ *
+ * @internal
  */
 final readonly class NormalizeWhitespaceRule implements SanitizationRule, DeclaresParameters
 {

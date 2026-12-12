@@ -35,6 +35,8 @@ use KaririCode\Sanitizer\Exception\InvalidRuleException;
  *     ['created_at' => [['timestamp_to_date', ['timezone' => 'America/Fortaleza']]]]
  *
  * References: IANA time zone database; PHP DateTimeZone; ADR-008; SPEC-002 §5.
+ *
+ * @internal
  */
 final readonly class TimestampToDateRule implements SanitizationRule, DeclaresParameters
 {
