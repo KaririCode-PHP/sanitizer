@@ -28,6 +28,7 @@ wrongly is the application's mistake and throws a coded exception.
 - [Attributes](#attributes)
 - [Results](#results)
 - [Integrations](#integrations)
+- [Limits](#limits)
 - [Errors](#errors)
 - [Conformance](#conformance)
 - [Compatibility](#compatibility)
@@ -299,6 +300,13 @@ registry, the engine and the `AttributeSanitizer` (bind a
 receives a `SanitizationStartedEvent` (field paths) and a
 `SanitizationCompletedEvent` (result, duration in ms); the result holds
 the input, so redact it before logging.
+
+## Limits
+
+- `html_purify` turns HTML into text: it keeps no tag, so it is not a rich-text allow-list sanitizer; output meant to stay HTML needs one ([ADR-005](docs/adr/ADR-005-html-rules-and-xss.md)).
+- Rule definitions are resolved on every call; there is no compiled plan, so the cost grows with the number of rules ([ADR-001](docs/adr/ADR-001-rules-registry-and-definitions.md)).
+- A typo in the rules of a field that is rarely present breaks every call, not only the calls that carry the field ([ADR-001](docs/adr/ADR-001-rules-registry-and-definitions.md)).
+- Attributes need an implementation of the Inspection ports, such as kariricode/property-inspector ([ADR-003](docs/adr/ADR-003-attributes-through-the-inspection-ports.md)).
 
 ## Errors
 
