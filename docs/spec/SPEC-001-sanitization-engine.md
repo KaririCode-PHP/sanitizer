@@ -121,7 +121,7 @@ kariricode/exception and name types, never values.
 | Type | Content |
 |---|---|
 | `FieldModification` | `field`, `ruleName`, `before`, `after` |
-| `SanitizationResult` | `original`, `sanitized`, `modifications`; `get()`, `wasModified()`, `isFieldModified()`, `modifiedFields()`, `modificationsFor()`, `modificationCount()` |
+| `SanitizationResult` | `original`, `sanitized`, `modifications`; `get()`, `wasModified()`, `isFieldModified()`, `modifiedFields()`, `modificationsFor()`, `modificationCount()`; implements kariricode/contract `Result\SanitizationResult` |
 
 Invariants:
 
