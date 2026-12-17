@@ -7,7 +7,7 @@ namespace KaririCode\Sanitizer\Core;
 use KaririCode\Contract\Inspection\PropertyChangeApplier;
 use KaririCode\Contract\Inspection\PropertyInspector;
 use KaririCode\Sanitizer\Attribute\Sanitize;
-use KaririCode\Sanitizer\Result\SanitizedObject;
+use KaririCode\Sanitizer\Core\Result\SanitizedObject;
 
 // ── Core: AttributeSanitizer ─────────────────────────────────────────
 // Sanitizes an object by the #[Sanitize] attributes on its properties.

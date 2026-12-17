@@ -51,7 +51,7 @@ final class ArfaConformanceTest extends TestCase
     private const array OBJECT_PARAMETERS = [
         'KaririCode\Sanitizer\Core\AttributeRules::handleAttribute',
         'KaririCode\Sanitizer\Core\AttributeSanitizer::sanitize',
-        'KaririCode\Sanitizer\Result\SanitizedObject::__construct',
+        'KaririCode\Sanitizer\Core\Result\SanitizedObject::__construct',
     ];
 
     private const int MARKER_WIDTH = 72;
@@ -81,7 +81,7 @@ final class ArfaConformanceTest extends TestCase
         'Configuration/SanitizerConfiguration.php',
         'Core/RuleContext.php',
         'Event/SanitizationCompletedEvent.php', 'Event/SanitizationStartedEvent.php',
-        'Result/FieldModification.php', 'Result/SanitizationResult.php', 'Result/SanitizedObject.php',
+        'Core/Result/FieldModification.php', 'Core/Result/SanitizationResult.php', 'Core/Result/SanitizedObject.php',
     ];
 
     /** Where each kariricode/contract and kariricode/exception namespace may be imported (§31). */
@@ -91,7 +91,7 @@ final class ArfaConformanceTest extends TestCase
         'KaririCode\\Contract\\DI' => ['Provider/'],
         'KaririCode\\Contract\\Processor' => ['Integration/'],
         'KaririCode\\Contract\\Sanitizer' => ['Integration/'],
-        'KaririCode\\Contract\\Result' => ['Result/SanitizationResult.php'],
+        'KaririCode\\Contract\\Result' => ['Core/Result/SanitizationResult.php'],
     ];
 
     // ── Files ────────────────────────────────────────────────────────────
@@ -485,7 +485,7 @@ final class ArfaConformanceTest extends TestCase
         $rules = 0;
 
         foreach (self::sourceFiles() as $relative => $code) {
-            if (str_starts_with($relative, 'Rule/')) {
+            if (str_starts_with($relative, 'Core/Rule/')) {
                 ++$rules;
                 $type = self::reflect($relative);
                 self::assertTrue($type->isFinal() && $type->isReadOnly(), $relative);

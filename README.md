@@ -259,7 +259,7 @@ copy is built without running the constructor, so validate the copy.
 `SanitizationResult` holds `original`, `sanitized` and `modifications`:
 `get('address.cep')`, `wasModified()`, `isFieldModified()`,
 `modifiedFields()`, `modificationsFor()`, `modificationCount()`.
-It implements the kariricode/contract `Result\SanitizationResult` (contract 2.13), so
+It implements the kariricode/contract `Core\Result\SanitizationResult` (contract 2.13), so
 a consumer reads `$sanitized` without depending on this package.
 
 ```php
@@ -348,7 +348,7 @@ The gates run through KaririCode Devkit (`kcode`); see
 
 ## Compatibility
 
-The 29 public types tagged `@api` are covered: within 2.x, a release does not remove or rename a type, a public method, a public property, a constant or an enum case, and does not change a signature in a way that breaks a caller (KaririCode Specification 4.6 §32.3). The 31 types tagged `@internal` are implementation: other packages do not use them, and they may change in any release. Message texts, performance and cache or serialized formats are not part of the promise.
+The 29 public types tagged `@api` are covered: within 3.x, a release does not remove or rename a type, a public method, a public property, a constant or an enum case, and does not change a signature in a way that breaks a caller (KaririCode Specification 4.6 §32.3). The 31 types tagged `@internal` are implementation: other packages do not use them, and they may change in any release. Message texts, performance and cache or serialized formats are not part of the promise.
 
 ## Development
 
