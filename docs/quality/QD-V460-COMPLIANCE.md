@@ -1,8 +1,8 @@
 # QD-V460-COMPLIANCE: kariricode/sanitizer
 
 Quality record against KaririCode Specification 4.6.0 (§29.4), written from
-measured runs: the CI run of `main` at `9fc0f4fc0f817dda512927184af89afcf35924b1`
-(2026-12-16), [run 49962044330](https://github.com/KaririCode-PHP/sanitizer/actions/runs/49962044330), on PHP 8.4.28 with KaririCode Devkit
+measured runs: the CI run of `main` at `be0275bdb55e6b606259b2bb873e0ea6386a180c`
+(2026-12-17), [run 49969135986](https://github.com/KaririCode-PHP/sanitizer/actions/runs/49969135986), on PHP 8.4.28 with KaririCode Devkit
 1.8.0 (`kcode.phar`, SHA-256
 `ceb1ad0875cf3ddeea85d073d5339d8b768903a0b3b40a8b9b3ce059338d025d`) and the
 tools locked in `devkit.lock`. The component version is 3.0.0, released
@@ -20,7 +20,7 @@ from this revision.
 | Static analysis | `composer phpstan` | level max, 0 errors, no baseline | no errors | pass |
 | Type coverage | `composer psalm` | error level 1, 0 errors, no baseline | no errors | pass |
 | Complexity | `composer complexity` | §13 budgets | 194 methods within the §13 budgets of the Specification 4.6.0; 0 accepted breaches | pass |
-| Algorithmic cost | `kcode perf:audit` | 0 findings outside the baseline | 60 file(s) in 39 ms, 0 finding(s), 0 accepted by the baseline | pass |
+| Algorithmic cost | `kcode perf:audit` | 0 findings outside the baseline | 60 file(s) in 56 ms, 0 finding(s), 0 accepted by the baseline | pass |
 | Unit tests | `composer test` | every suite passes; failOn* set | 393 tests, 4247 assertions | pass |
 | Mutation | `composer mutation` | MSI and covered MSI ≥ 80% | covered-code MSI 99%, mutation code coverage 100%, 2 escaped | pass |
 | Security | `composer security` | no advisory; secret scan clean | no advisory, secret-scan: 0 finding(s) | pass |
@@ -31,7 +31,7 @@ PHPStan and Psalm run without a baseline, and the `perf:audit` baseline is empty
 
 ## Reproduction
 
-CI repeats every row above on each push to `main` ([run 49962044330](https://github.com/KaririCode-PHP/sanitizer/actions/runs/49962044330)).
+CI repeats every row above on each push to `main` ([run 49969135986](https://github.com/KaririCode-PHP/sanitizer/actions/runs/49969135986)).
 
 ## Not automated
 
