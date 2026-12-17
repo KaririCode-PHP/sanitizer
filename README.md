@@ -276,7 +276,7 @@ Without tracking, values are sanitized the same and no
 
 ```php
 // illustrative — needs kariricode/processor-pipeline and the other processors of the pipeline
-use KaririCode\ProcessorPipeline\Pipeline\Pipeline;
+use KaririCode\ProcessorPipeline\Core\Pipeline\Pipeline;
 use KaririCode\Validator\Integration\ValidationProcessor;
 
 // kariricode/processor-pipeline 2, or anything that takes a contract Processor:
