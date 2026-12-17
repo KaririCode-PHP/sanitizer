@@ -96,7 +96,7 @@
             "error-code-range": "SAN 3300–3399"
         },
         "branch-alias": {
-            "dev-main": "2.x-dev"
+            "dev-main": "3.x-dev"
         }
     }
 }
