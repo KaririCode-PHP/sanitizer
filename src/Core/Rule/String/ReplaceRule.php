@@ -40,7 +40,7 @@ final readonly class ReplaceRule implements SanitizationRule, DeclaresParameters
         $replace = $context->stringParameter('replace', '');
 
         if ($search === '') {
-            throw InvalidRuleException::invalidParameter(field: $context->field, parameter: 'search', expected: 'a non-empty string');
+            throw InvalidRuleException::searchEmpty($context->field);
         }
 
         return is_string($value) ? str_replace(search: $search, replace: $replace, subject: $value) : $value;

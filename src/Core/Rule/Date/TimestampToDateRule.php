@@ -70,15 +70,15 @@ final readonly class TimestampToDateRule implements SanitizationRule, DeclaresPa
     {
         $timezone = $context->stringParameter('timezone', 'UTC');
 
-        if ($timezone === '') {
-            throw InvalidRuleException::invalidParameter(field: $context->field, parameter: 'timezone', expected: 'a time zone identifier');
+        try {
+            if ($timezone !== '') {
+                return new DateTimeZone($timezone);
+            }
+        } catch (Exception) {
+            // A name DateTimeZone does not know fails like an empty one, below.
         }
 
-        try {
-            return new DateTimeZone($timezone);
-        } catch (Exception) {
-            throw InvalidRuleException::invalidParameter(field: $context->field, parameter: 'timezone', expected: 'a time zone identifier', given: var_export($timezone, true));
-        }
+        throw InvalidRuleException::timezoneInvalid($context->field);
     }
 
     #[\Override]

@@ -80,7 +80,7 @@ final class DataPath
                 return [false, null];
             }
 
-            /** @var mixed $current */
+            /** @var mixed $current Psalm reports MixedAssignment for any mixed value, even one narrowed next (E-077) */
             $current = $current[$segment];
         }
 
@@ -98,7 +98,7 @@ final class DataPath
         $segment = $segments[0];
         $rest = array_slice($segments, 1);
 
-        /** @var mixed $inner */
+        /** @var mixed $inner Psalm reports MixedAssignment for any mixed value, even one narrowed next (E-077) */
         $inner = $data[$segment] ?? null;
 
         return array_replace($data, [$segment => $rest === [] ? $value : self::put(data: is_array($inner) ? $inner : [], segments: $rest, value: $value)]);

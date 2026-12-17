@@ -43,11 +43,11 @@ final readonly class PadRule implements SanitizationRule, DeclaresParameters
             'right' => STR_PAD_RIGHT,
             'left' => STR_PAD_LEFT,
             'both' => STR_PAD_BOTH,
-            default => throw InvalidRuleException::invalidParameter(field: $context->field, parameter: 'side', expected: 'left, right or both'),
+            default => throw InvalidRuleException::padSideInvalid($context->field),
         };
 
         if ($pad === '') {
-            throw InvalidRuleException::invalidParameter(field: $context->field, parameter: 'pad', expected: 'a non-empty string');
+            throw InvalidRuleException::padEmpty($context->field);
         }
 
         return is_string($value) ? mb_str_pad(string: $value, length: $length, pad_string: $pad, pad_type: $side, encoding: 'UTF-8') : $value;

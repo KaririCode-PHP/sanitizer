@@ -43,7 +43,7 @@ final readonly class HtmlPurifyRule implements SanitizationRule, DeclaresParamet
     public function sanitize(mixed $value, SanitizationContext $context): mixed
     {
         if ($context->hasParameter('allowed')) {
-            throw InvalidRuleException::invalidParameter(field: $context->field, parameter: 'allowed', expected: 'absent: html_purify keeps no tag; use strip_tags to keep some');
+            throw InvalidRuleException::purifyKeepsNoTag($context->field);
         }
 
         if (!is_string($value)) {

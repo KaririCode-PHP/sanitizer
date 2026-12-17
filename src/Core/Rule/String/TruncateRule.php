@@ -43,7 +43,7 @@ final readonly class TruncateRule implements SanitizationRule, DeclaresParameter
         $room = $max - mb_strlen($suffix, 'UTF-8');
 
         if ($room < 0) {
-            throw InvalidRuleException::invalidParameter(field: $context->field, parameter: 'max', expected: 'at least the length of the suffix', given: (string) $max);
+            throw InvalidRuleException::maxBelowSuffix($context->field);
         }
 
         if (!is_string($value) || mb_strlen($value, 'UTF-8') <= $max) {

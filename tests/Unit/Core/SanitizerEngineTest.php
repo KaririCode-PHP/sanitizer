@@ -194,17 +194,17 @@ final class SanitizerEngineTest extends TestCase
             self::fail('A misspelled parameter was accepted.');
         } catch (InvalidRuleException $exception) {
             self::assertSame(SanitizerCode::UnknownRuleParameter, $exception->errorCode);
-            self::assertSame('[SAN_3307] The rule "string.truncate" on field "bio" has no parameter "maxLength"; it takes "max", "suffix".', $exception->getMessage());
+            self::assertSame('[SAN_3307] The rule "string.truncate" on field "bio" was given a parameter it does not take; it takes "max", "suffix".', $exception->getMessage());
         }
 
         try {
             $engine->sanitize(['bio' => 'x'], ['bio' => [['truncate', ['max' => 5, 'sufix' => '~']]]]);
             self::fail('A misspelled second parameter was accepted.');
         } catch (InvalidRuleException $exception) {
-            self::assertSame('[SAN_3307] The rule "string.truncate" on field "bio" has no parameter "sufix"; it takes "max", "suffix".', $exception->getMessage());
+            self::assertSame('[SAN_3307] The rule "string.truncate" on field "bio" was given a parameter it does not take; it takes "max", "suffix".', $exception->getMessage());
         }
 
-        $this->expectExceptionObject(InvalidRuleException::unknownParameter(field: 'name', rule: 'string.lower_case', parameter: 'locale', known: []));
+        $this->expectExceptionObject(InvalidRuleException::parameterNotTaken(field: 'name', ruleName: 'string.lower_case', known: []));
         $engine->sanitize(['name' => 'ANA'], ['name' => [[new LowerCaseRule(), ['locale' => 'pt_BR']]]]);
     }
 
@@ -231,7 +231,7 @@ final class SanitizerEngineTest extends TestCase
 
         self::assertSame(['slug' => 'a_b'], $engine->sanitize(['slug' => 'a--b'], ['slug' => [[$collapse, ['separator' => '_']]]])->sanitized);
 
-        $this->expectExceptionObject(InvalidRuleException::unknownParameter(field: 'slug', rule: 'app.collapse_dashes', parameter: 'sep', known: ['separator']));
+        $this->expectExceptionObject(InvalidRuleException::parameterNotTaken(field: 'slug', ruleName: 'app.collapse_dashes', known: ['separator']));
         $engine->sanitize(['slug' => 'a--b'], ['slug' => [[$collapse, ['sep' => '_']]]]);
     }
 

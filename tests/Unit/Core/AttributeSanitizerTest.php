@@ -117,7 +117,7 @@ final class AttributeSanitizerTest extends TestCase
             public string $bio = 'short';
         };
 
-        $this->expectExceptionObject(InvalidRuleException::unknownParameter(field: 'bio', rule: 'string.truncate', parameter: 'maxLength', known: ['max', 'suffix']));
+        $this->expectExceptionObject(InvalidRuleException::parameterNotTaken(field: 'bio', ruleName: 'string.truncate', known: ['max', 'suffix']));
 
         (new AttributeSanitizer(new SanitizerEngine(), new ReflectionInspector(), new ReflectionApplier()))->sanitize($post);
     }

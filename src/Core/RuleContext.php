@@ -72,46 +72,46 @@ final readonly class RuleContext implements SanitizationContext
     #[\Override]
     public function intParameter(string $name, ?int $default = null): int
     {
-        /** @var mixed $value */
+        /** @var mixed $value Psalm reports MixedAssignment for any mixed value, even one narrowed next (E-077) */
         $value = $this->required($name, $default);
 
-        return is_int($value) ? $value : throw $this->invalid(name: $name, expected: 'an integer', value: $value);
+        return is_int($value) ? $value : throw InvalidRuleException::parameterNotAnInteger(field: $this->field, parameter: $name, givenType: get_debug_type($value));
     }
 
     #[\Override]
     public function numberParameter(string $name, int|float|null $default = null): int|float
     {
-        /** @var mixed $value */
+        /** @var mixed $value Psalm reports MixedAssignment for any mixed value, even one narrowed next (E-077) */
         $value = $this->required($name, $default);
 
-        return is_int($value) || (is_float($value) && is_finite($value)) ? $value : throw $this->invalid(name: $name, expected: 'a finite number', value: $value);
+        return is_int($value) || (is_float($value) && is_finite($value)) ? $value : throw InvalidRuleException::parameterNotANumber(field: $this->field, parameter: $name, givenType: get_debug_type($value));
     }
 
     #[\Override]
     public function stringParameter(string $name, ?string $default = null): string
     {
-        /** @var mixed $value */
+        /** @var mixed $value Psalm reports MixedAssignment for any mixed value, even one narrowed next (E-077) */
         $value = $this->required($name, $default);
 
-        return is_string($value) ? $value : throw $this->invalid(name: $name, expected: 'a string', value: $value);
+        return is_string($value) ? $value : throw InvalidRuleException::parameterNotAString(field: $this->field, parameter: $name, givenType: get_debug_type($value));
     }
 
     #[\Override]
     public function boolParameter(string $name, ?bool $default = null): bool
     {
-        /** @var mixed $value */
+        /** @var mixed $value Psalm reports MixedAssignment for any mixed value, even one narrowed next (E-077) */
         $value = $this->required($name, $default);
 
-        return is_bool($value) ? $value : throw $this->invalid(name: $name, expected: 'a boolean', value: $value);
+        return is_bool($value) ? $value : throw InvalidRuleException::parameterNotABoolean(field: $this->field, parameter: $name, givenType: get_debug_type($value));
     }
 
     #[\Override]
     public function arrayParameter(string $name): array
     {
-        /** @var mixed $value */
+        /** @var mixed $value Psalm reports MixedAssignment for any mixed value, even one narrowed next (E-077) */
         $value = $this->required($name, null);
 
-        return is_array($value) ? $value : throw $this->invalid(name: $name, expected: 'an array', value: $value);
+        return is_array($value) ? $value : throw InvalidRuleException::parameterNotAnArray(field: $this->field, parameter: $name, givenType: get_debug_type($value));
     }
 
     #[\Override]
@@ -135,8 +135,4 @@ final readonly class RuleContext implements SanitizationContext
         return $default ?? throw InvalidRuleException::missingParameter(field: $this->field, parameter: $name);
     }
 
-    private function invalid(string $name, string $expected, mixed $value): InvalidRuleException
-    {
-        return InvalidRuleException::invalidParameter(field: $this->field, parameter: $name, expected: $expected, given: get_debug_type($value));
-    }
 }
