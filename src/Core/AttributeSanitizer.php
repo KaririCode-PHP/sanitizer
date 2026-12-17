@@ -54,9 +54,9 @@ final readonly class AttributeSanitizer
         $result = $this->engine->sanitize($values, $rules->fieldRules());
         $changes = [];
 
-        /** @var mixed $original */
+        /** @var mixed $original Psalm reports MixedAssignment for any mixed value, even one narrowed next (E-077) */
         foreach ($values as $property => $original) {
-            /** @var mixed $value */
+            /** @var mixed $value Psalm reports MixedAssignment for any mixed value, even one narrowed next (E-077) */
             $value = $result->get($property);
 
             if ($value !== $original) {

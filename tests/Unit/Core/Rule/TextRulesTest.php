@@ -185,7 +185,7 @@ final class TextRulesTest extends RuleTestCase
         $missing = SanitizerCode::MissingRuleParameter;
         yield 'trim characters not a string' => [$invalid, new TrimRule(), ['characters' => 1], 'must be a string, int given.'];
         yield 'slug separator not a string' => [$invalid, new SlugRule(), ['separator' => 1], 'must be a string, int given.'];
-        yield 'truncate max below the suffix' => [$invalid, new TruncateRule(), ['max' => 2], 'must be at least the length of the suffix, 2 given.'];
+        yield 'truncate max below the suffix' => [$invalid, new TruncateRule(), ['max' => 2], 'must be at least the length of the suffix.'];
         yield 'truncate max not an integer' => [$invalid, new TruncateRule(), ['max' => '5'], 'must be an integer, string given.'];
         yield 'pad without length' => [$missing, new PadRule(), [], 'needs the parameter "length".'];
         yield 'pad with an empty pad' => [$invalid, new PadRule(), ['length' => 5, 'pad' => ''], 'must be a non-empty string.'];
@@ -200,10 +200,10 @@ final class TextRulesTest extends RuleTestCase
         yield 'strip_tags allowed as a number' => [$invalid, new StripTagsRule(), ['allowed' => 5], 'must be a string or a list of tag names, int given.'];
         yield 'strip_tags allowed with a number' => [$invalid, new StripTagsRule(), ['allowed' => ['b', 1]], 'must be a string or a list of tag names, array given.'];
         yield 'strip_tags allowed as a map' => [$invalid, new StripTagsRule(), ['allowed' => ['b' => 'b']], 'must be a string or a list of tag names, array given.'];
-        yield 'html_encode with an unknown charset' => [$invalid, new HtmlEncodeRule(), ['encoding' => 'UTF-7'], "must be a charset htmlspecialchars() supports, 'UTF-7' given."];
+        yield 'html_encode with an unknown charset' => [$invalid, new HtmlEncodeRule(), ['encoding' => 'UTF-7'], 'must be a charset htmlspecialchars() supports.'];
         yield 'html_encode double_encode not a boolean' => [$invalid, new HtmlEncodeRule(), ['double_encode' => 1], 'must be a boolean, int given.'];
         yield 'html_encode flags not an integer' => [$invalid, new HtmlEncodeRule(), ['flags' => 'ENT_QUOTES'], 'must be an integer, string given.'];
-        yield 'html_decode with an unknown charset' => [$invalid, new HtmlDecodeRule(), ['encoding' => 'latin9'], "must be a charset htmlspecialchars() supports, 'latin9' given."];
+        yield 'html_decode with an unknown charset' => [$invalid, new HtmlDecodeRule(), ['encoding' => 'latin9'], 'must be a charset htmlspecialchars() supports.'];
         yield 'html_purify with allowed tags' => [$invalid, new HtmlPurifyRule(), ['allowed' => '<b>'], 'must be absent: html_purify keeps no tag; use strip_tags to keep some.'];
         yield 'url_encode raw not a boolean' => [$invalid, new UrlEncodeRule(), ['raw' => 'yes'], 'must be a boolean, string given.'];
     }

@@ -41,18 +41,17 @@ final readonly class StripTagsRule implements SanitizationRule, DeclaresParamete
     #[\Override]
     public function sanitize(mixed $value, SanitizationContext $context): mixed
     {
-        /** @var mixed $allowed */
         $allowed = $context->parameter('allowed');
 
         if ($allowed !== null && !is_string($allowed) && !(is_array($allowed) && array_is_list($allowed) && array_all($allowed, static fn(mixed $tag): bool => is_string($tag)))) {
-            throw InvalidRuleException::invalidParameter(field: $context->field, parameter: 'allowed', expected: 'a string or a list of tag names', given: get_debug_type($allowed));
+            throw InvalidRuleException::allowedTagsInvalid(field: $context->field, givenType: get_debug_type($allowed));
         }
 
         if (!is_string($value)) {
             return $value;
         }
 
-        /** @var list<string>|string|null $allowed */
+        /** @var list<string>|string|null $allowed the analysers do not narrow a list from array_all() over its items (E-077) */
         return strip_tags(preg_replace(pattern: '#<(script|style)\b[^>]*>.*?</\1\s*>#is', replacement: '', subject: $value) ?? '', $allowed);
     }
 

@@ -46,7 +46,7 @@ final readonly class RoundRule implements SanitizationRule, DeclaresParameters
             'round' => RoundingMode::HalfAwayFromZero,
             'ceil' => RoundingMode::PositiveInfinity,
             'floor' => RoundingMode::NegativeInfinity,
-            default => throw InvalidRuleException::invalidParameter(field: $context->field, parameter: 'mode', expected: 'round, ceil or floor'),
+            default => throw InvalidRuleException::roundModeInvalid($context->field),
         };
         $number = NumericValue::of($value);
 

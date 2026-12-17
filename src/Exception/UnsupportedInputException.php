@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Sanitizer\Exception;
 
+use KaririCode\Exception\ErrorCode;
 use KaririCode\Exception\ValidationException as ValidationBase;
 
 // ── Exception: UnsupportedInputException ─────────────────────────────
@@ -31,8 +32,22 @@ use KaririCode\Exception\ValidationException as ValidationBase;
  */
 final class UnsupportedInputException extends ValidationBase implements SanitizerException
 {
+    /** The debug type of the input the processor cannot take. */
+    public private(set) string $givenType = '';
+
+    /**
+     * @deprecated 3.1.0 Private in 4.0.0: build it through its named constructors (Specification 4.8.1 §8.4; ADR-010).
+     */
+    public function __construct(ErrorCode $errorCode, string $message, ?\Throwable $previous = null)
+    {
+        parent::__construct(errorCode: $errorCode, message: $message, previous: $previous);
+    }
+
     public static function notAnArray(string $type): self
     {
-        return new self(SanitizerCode::UnsupportedInput, "The sanitization processor expects an array of fields, {$type} given.");
+        $unsupported = new self(SanitizerCode::UnsupportedInput, "The sanitization processor expects an array of fields, {$type} given.");
+        $unsupported->givenType = $type;
+
+        return $unsupported;
     }
 }

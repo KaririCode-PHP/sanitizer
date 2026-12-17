@@ -244,7 +244,7 @@ final class ValueRulesTest extends RuleTestCase
         yield 'normalize_date from not a string' => [$invalid, new NormalizeDateRule(), ['from' => ['d/m/Y']], 'must be a string, array given.'];
         yield 'normalize_date to not a string' => [$invalid, new NormalizeDateRule(), ['to' => false], 'must be a string, bool given.'];
         yield 'timestamp_to_date with an empty time zone' => [$invalid, new TimestampToDateRule(), ['timezone' => ''], 'must be a time zone identifier.'];
-        yield 'timestamp_to_date with an unknown time zone' => [$invalid, new TimestampToDateRule(), ['timezone' => 'Mars/Olympus'], "must be a time zone identifier, 'Mars/Olympus' given."];
+        yield 'timestamp_to_date with an unknown time zone' => [$invalid, new TimestampToDateRule(), ['timezone' => 'Mars/Olympus'], 'must be a time zone identifier.'];
         yield 'timestamp_to_date format not a string' => [$invalid, new TimestampToDateRule(), ['format' => 1], 'must be a string, int given.'];
     }
 

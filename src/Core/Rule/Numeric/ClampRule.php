@@ -71,7 +71,7 @@ final readonly class ClampRule implements SanitizationRule, DeclaresParameters
         }
 
         if ($min !== null && $max !== null && $min > $max) {
-            throw InvalidRuleException::invalidParameter(field: $context->field, parameter: 'min', expected: 'at most "max"');
+            throw InvalidRuleException::minAboveMax($context->field);
         }
 
         return [$min, $max];

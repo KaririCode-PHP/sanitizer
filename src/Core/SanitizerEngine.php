@@ -80,7 +80,7 @@ final readonly class SanitizerEngine
         $sanitized = $data;
         $modifications = [];
 
-        /** @var mixed $rules */
+        /** @var mixed $rules Psalm reports MixedAssignment for any mixed value, even one narrowed next (E-077) */
         foreach ($fieldRules as $field => $rules) {
             $field = (string) $field;
             $definitions = $this->definitions($field, $rules);
@@ -107,14 +107,14 @@ final readonly class SanitizerEngine
      */
     private function sanitizeField(RuleContext $context, array $definitions): array
     {
-        /** @var mixed $value */
+        /** @var mixed $value Psalm reports MixedAssignment for any mixed value, even one narrowed next (E-077) */
         $value = $context->fieldValue($context->field);
         $changes = [];
 
         foreach ($definitions as [$rule, $parameters]) {
-            /** @var mixed $before */
+            /** @var mixed $before Psalm reports MixedAssignment for any mixed value, even one narrowed next (E-077) */
             $before = $value;
-            /** @var mixed $value */
+            /** @var mixed $value Psalm reports MixedAssignment for any mixed value, even one narrowed next (E-077) */
             $value = $rule->sanitize($value, $context->withParameters($parameters));
 
             if ($this->configuration->trackModifications && $before !== $value) {
@@ -131,7 +131,7 @@ final readonly class SanitizerEngine
     private function definitions(string $field, mixed $rules): array
     {
         if (!is_array($rules) || !array_is_list($rules)) {
-            throw InvalidRuleException::invalidDefinition(field: $field, reason: 'the rules of a field are a list');
+            throw InvalidRuleException::rulesNotAList($field);
         }
 
         return array_map(fn(mixed $definition): array => $this->definition($field, $definition), $rules);
@@ -151,7 +151,7 @@ final readonly class SanitizerEngine
         }
 
         if (!is_array($definition) || !array_is_list($definition) || count($definition) > 2) {
-            throw InvalidRuleException::invalidDefinition(field: $field, reason: 'a rule is an alias, a SanitizationRule, or [alias or rule, parameters]');
+            throw InvalidRuleException::ruleMalformed($field);
         }
 
         $rule = $this->rule($field, $definition[0] ?? null);
@@ -167,7 +167,7 @@ final readonly class SanitizerEngine
             return $this->registry->resolve($rule);
         }
 
-        return $rule instanceof SanitizationRule ? $rule : throw InvalidRuleException::invalidDefinition(field: $field, reason: 'the first item names the rule, by alias or as a SanitizationRule');
+        return $rule instanceof SanitizationRule ? $rule : throw InvalidRuleException::ruleNameMissing($field);
     }
 
     /**
@@ -176,10 +176,10 @@ final readonly class SanitizerEngine
     private function parameters(string $field, mixed $parameters): array
     {
         if (!is_array($parameters) || array_filter(array_keys($parameters), is_int(...)) !== []) {
-            throw InvalidRuleException::invalidDefinition(field: $field, reason: 'the parameters of a rule are a map of names to values');
+            throw InvalidRuleException::ruleParametersNotAMap($field);
         }
 
-        /** @var array<string, mixed> $parameters */
+        /** @var array<string, mixed> $parameters the analysers do not narrow the keys of an array from a filter of its keys (E-077) */
         return $parameters;
     }
 
@@ -196,7 +196,7 @@ final readonly class SanitizerEngine
 
         foreach (array_keys($parameters) as $name) {
             if (!in_array(needle: $name, haystack: $known, strict: true)) {
-                throw InvalidRuleException::unknownParameter(field: $field, rule: $rule->name(), parameter: $name, known: $known);
+                throw InvalidRuleException::parameterNotTaken(field: $field, ruleName: $rule->name(), known: $known);
             }
         }
     }

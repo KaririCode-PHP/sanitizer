@@ -42,7 +42,7 @@ final class HtmlCharset
         $encoding = $context->stringParameter('encoding', 'UTF-8');
 
         if (!in_array(needle: strtoupper($encoding), haystack: self::CHARSETS, strict: true)) {
-            throw InvalidRuleException::invalidParameter(field: $context->field, parameter: 'encoding', expected: 'a charset htmlspecialchars() supports', given: var_export($encoding, true));
+            throw InvalidRuleException::encodingUnsupported($context->field);
         }
 
         return $encoding;

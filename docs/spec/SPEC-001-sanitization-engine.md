@@ -105,16 +105,21 @@ even for a field the input lacks (ADR-009).
 |---|---|---|---|---|
 | 3301 | InvalidRuleException | Configuration | duplicateAlias | an alias is registered twice |
 | 3302 | InvalidRuleException | Configuration | unknownAlias | a definition names no registered rule |
-| 3303 | InvalidRuleException | Configuration | invalidDefinition, emptyAlias | a malformed definition or an empty alias |
+| 3303 | InvalidRuleException | Configuration | rulesNotAList, ruleMalformed, ruleNameMissing, ruleParametersNotAMap, emptyAlias | a malformed definition or an empty alias |
 | 3304 | InvalidRuleException | Configuration | missingParameter, missingBounds | a required parameter is absent |
-| 3305 | InvalidRuleException | Configuration | invalidParameter | a parameter has the wrong type or value |
+| 3305 | InvalidRuleException | Configuration | parameterNotAnInteger, parameterNotANumber, parameterNotAString, parameterNotABoolean, parameterNotAnArray, allowedTagsInvalid, encodingUnsupported, searchEmpty, padSideInvalid, padEmpty, roundModeInvalid, timezoneInvalid, patternInvalid, maxBelowSuffix, purifyKeepsNoTag, minAboveMax | a parameter has the wrong type or value |
 | 3306 | InvalidRuleException | Configuration | namedArguments | `#[Sanitize]` received named arguments |
-| 3307 | InvalidRuleException | Configuration | unknownParameter | a definition passes a parameter name the rule does not declare |
+| 3307 | InvalidRuleException | Configuration | parameterNotTaken | a definition passes a parameter name the rule does not declare |
 | 3320 | ConfigurationException | Configuration | invalidBinding | a container binding has the wrong type |
 | 3340 | UnsupportedInputException | Validation | notAnArray | the processor received something other than an array |
 
 Messages carry `[SAN_NNNN]`, quote identifiers through
-kariricode/exception and name types, never values.
+kariricode/exception and name types, never values. Each named constructor
+states one rule; `invalidDefinition()`, `invalidParameter()` and
+`unknownParameter()`, which take a text or repeat the name given, are
+deprecated until 4.0.0. A handler reads the typed properties: `$field`,
+`$parameter`, `$givenType`, `$alias`, `$ruleName`, `$known`, `$attribute`,
+`$names`, `$serviceId`, `$resolvedType` (ADR-010).
 
 ## 6. Results and Modifications
 

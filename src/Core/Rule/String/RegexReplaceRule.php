@@ -44,7 +44,7 @@ final readonly class RegexReplaceRule implements SanitizationRule, DeclaresParam
         $replacement = $context->stringParameter('replacement', '');
 
         if ($pattern === '' || @preg_match($pattern, '') === false) {
-            throw InvalidRuleException::invalidParameter(field: $context->field, parameter: 'pattern', expected: 'a regular expression that compiles');
+            throw InvalidRuleException::patternInvalid($context->field);
         }
 
         if (!is_string($value)) {
