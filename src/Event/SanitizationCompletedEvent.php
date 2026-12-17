@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace KaririCode\Sanitizer\Event;
 
-use KaririCode\Sanitizer\Result\SanitizationResult;
+use KaririCode\Sanitizer\Core\Result\SanitizationResult;
 
 // ── Event: SanitizationCompletedEvent ────────────────────────────────
 // Reports a finished sanitization and how long it took.

@@ -21,13 +21,13 @@ src/
 ├── Configuration/  SanitizerConfiguration
 ├── Contract/       SanitizationRule, DeclaresParameters, SanitizationContext, RuleRegistry
 ├── Core/           SanitizerEngine, RuleContext, InMemoryRuleRegistry, AttributeSanitizer, AttributeRules;
-│                   DataPath, NumericValue, DateValue, HtmlCharset (shared by rules)
+│   │               DataPath, NumericValue, DateValue, HtmlCharset (shared by rules)
+│   ├── Result/     SanitizationResult, FieldModification, SanitizedObject
+│   └── Rule/       33 rules in Brazilian, Date, Filter, Html, Numeric, String, Type
 ├── Event/          SanitizationStartedEvent, SanitizationCompletedEvent
 ├── Exception/      SanitizerCode, the marker SanitizerException and three final exceptions
 ├── Integration/    SanitizationProcessor (kariricode/contract Processor and Sanitizer)
-├── Provider/       SanitizerServiceProvider (kariricode/contract ServiceProvider)
-├── Result/         SanitizationResult, FieldModification, SanitizedObject
-└── Rule/           33 rules in Brazilian, Date, Filter, Html, Numeric, String, Type
+└── Provider/       SanitizerServiceProvider (kariricode/contract ServiceProvider)
 ```
 
 ```
@@ -121,7 +121,7 @@ kariricode/exception and name types, never values.
 | Type | Content |
 |---|---|
 | `FieldModification` | `field`, `ruleName`, `before`, `after` |
-| `SanitizationResult` | `original`, `sanitized`, `modifications`; `get()`, `wasModified()`, `isFieldModified()`, `modifiedFields()`, `modificationsFor()`, `modificationCount()`; implements kariricode/contract `Result\SanitizationResult` |
+| `SanitizationResult` | `original`, `sanitized`, `modifications`; `get()`, `wasModified()`, `isFieldModified()`, `modifiedFields()`, `modificationsFor()`, `modificationCount()`; implements kariricode/contract `Core\Result\SanitizationResult` |
 
 Invariants:
 
@@ -189,8 +189,8 @@ original instance is returned and the applier is not called.
 | src/Exception | 5 |
 | src/Integration | 1 |
 | src/Provider | 1 |
-| src/Result | 3 |
-| src/Rule | 33 |
+| src/Core/Result | 3 |
+| src/Core/Rule | 33 |
 | tests/Unit | 9 |
 | tests/Integration | 1 |
 | tests/Conformance | 2 |

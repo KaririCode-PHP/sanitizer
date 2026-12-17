@@ -12,8 +12,8 @@ use KaririCode\Sanitizer\Contract\SanitizationRule;
 use KaririCode\Sanitizer\Event\SanitizationCompletedEvent;
 use KaririCode\Sanitizer\Event\SanitizationStartedEvent;
 use KaririCode\Sanitizer\Exception\InvalidRuleException;
-use KaririCode\Sanitizer\Result\FieldModification;
-use KaririCode\Sanitizer\Result\SanitizationResult;
+use KaririCode\Sanitizer\Core\Result\FieldModification;
+use KaririCode\Sanitizer\Core\Result\SanitizationResult;
 
 // ── Core: SanitizerEngine ────────────────────────────────────────────
 // Runs the rules of each field in order and keeps a record of what changed.

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace KaririCode\Sanitizer\Tests\Support;
 
 use KaririCode\Sanitizer\Attribute\Sanitize;
-use KaririCode\Sanitizer\Rule\Html\HtmlPurifyRule;
+use KaririCode\Sanitizer\Core\Rule\Html\HtmlPurifyRule;
 
 // ── Support: Profile ─────────────────────────────────────────────────
 // A readonly DTO with #[Sanitize], as an application writes one.
