@@ -94,7 +94,10 @@
                 "level": 2
             },
             "spec": "4.8.1",
-            "error-code-range": "SAN 3300–3399"
+            "error-code-range": "SAN 3300–3399",
+            "providers": [
+                "KaririCode\\Sanitizer\\Provider\\SanitizerServiceProvider"
+            ]
         },
         "branch-alias": {
             "dev-main": "3.x-dev"

@@ -304,6 +304,13 @@ receives a `SanitizationStartedEvent` (field paths) and a
 `SanitizationCompletedEvent` (result, duration in ms); the result holds
 the input, so redact it before logging.
 
+kariricode/framework 6.1 boots `SanitizerServiceProvider` without being told: the
+package declares it under `extra.kariricode.providers` of its
+composer.json, and `PackageManifest` reads it from the installed
+packages. An application that needs another configuration passes its own
+instance to `PackageManifest::providers()`, which takes the place of the
+declared one.
+
 ## Limits
 
 - `html_purify` turns HTML into text: it keeps no tag, so it is not a rich-text allow-list sanitizer; output meant to stay HTML needs one ([ADR-005](docs/adr/ADR-005-html-rules-and-xss.md)).
