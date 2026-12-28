@@ -68,17 +68,17 @@ final readonly class ToIntRule implements SanitizationRule, DeclaresParameters
      */
     private static function integerIn(string $text): ?int
     {
-        [$mantissa, $exponent] = explode('e', strtolower(trim($text, self::WHITESPACE))) + [1 => '0'];
-        [$whole, $fraction] = explode('.', ltrim($mantissa, '+-')) + [1 => ''];
-        $digits = ltrim($whole . $fraction, '0');
+        $scientific = explode('e', strtolower(trim($text, self::WHITESPACE)));
+        $decimal = explode('.', ltrim($scientific[0], '+-'));
+        $digits = ltrim(implode('', $decimal), '0');
 
         if ($digits === '') {
             return 0;
         }
 
         $significant = rtrim($digits, '0');
-        $zeros = (int) $exponent - strlen($fraction) + strlen($digits) - strlen($significant);
-        $sign = str_starts_with($mantissa, '-') ? '-' : '';
+        $zeros = (int) ($scientific[1] ?? '0') - strlen($decimal[1] ?? '') + strlen($digits) - strlen($significant);
+        $sign = str_starts_with($scientific[0], '-') ? '-' : '';
 
         return $zeros < 0
             ? null
