@@ -6,6 +6,8 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [3.2.2] - 2026-12-28
+
 ### Security
 
 - The time that `strip_tags` and `html_purify` take now grows with the size of the
@@ -34,9 +36,12 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   upgrade guide first.
 - The tests that check a refusal form the group `fail-closed`, which
   `composer security` now runs.
-- Adopt signed KaririCode DevKit 1.14.0 and its first-party cognitive complexity rule
+- Adopt signed KaririCode DevKit 1.15.0 and its first-party cognitive complexity rule
   (Specification 4.10.1, §13, E-099), replacing the abandoned dependency without
   changing the remaining locked tools or existing quality thresholds.
+- The package declares KaririCode Specification 4.11.0 (`extra.kariricode.spec`), and its quality
+  record is [QD-V4110-COMPLIANCE](docs/quality/QD-V4110-COMPLIANCE.md). CI runs the gates with
+  KaririCode DevKit 1.15.0, pinned by version and SHA-256.
 
 ### Documentation
 

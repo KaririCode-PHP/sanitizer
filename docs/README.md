@@ -35,6 +35,7 @@ kariricode/contract container ─► SanitizerServiceProvider: registry, engine,
 | [ADR-011](adr/ADR-011-script-and-style-by-a-forward-scan.md) | Script and style elements are removed by a forward scan, in time that grows with the size of the text |
 | [SPEC-001](spec/SPEC-001-sanitization-engine.md) | The engine: rules, context, definitions, results, attributes, configuration |
 | [SPEC-002](spec/SPEC-002-rule-reference.md) | The 33 rules |
+| [QD-V4110-COMPLIANCE](quality/QD-V4110-COMPLIANCE.md) | Gate results of 3.2.2 against Specification 4.11.0 |
 | [QD-V480-COMPLIANCE](quality/QD-V480-COMPLIANCE.md) | Measured gate results of 3.1.0 against Specification 4.8.1 |
 | [QD-V460-COMPLIANCE](quality/QD-V460-COMPLIANCE.md) | Measured gate results of 3.0.0 against Specification 4.6 |
 | [QD-V433-COMPLIANCE](quality/QD-V433-COMPLIANCE.md) | Quality record against Spec V4.3.3 |

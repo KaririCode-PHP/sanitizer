@@ -95,7 +95,7 @@
                 "version": "5.0",
                 "level": 2
             },
-            "spec": "4.8.1",
+            "spec": "4.11.0",
             "error-code-range": "SAN 3300–3399",
             "providers": [
                 "KaririCode\\Sanitizer\\Provider\\SanitizerServiceProvider"
