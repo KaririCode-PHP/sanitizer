@@ -377,11 +377,9 @@ declared one.
 
 ## Errors
 
-Input does not make a built-in rule throw, with one known exception:
-`normalize_date` lets PHP's `ValueError` through when the text holds a NUL byte
-(`\u0000` in JSON), so put `strip_non_printable` before it on untrusted input. The
-package's own exceptions are for mistakes in the rules and for the processor's input
-type; each implements `SanitizerException` and carries a code from SAN 3300–3399:
+Input does not make a built-in rule throw. The package's exceptions are for mistakes
+in the rules and for the processor's input type; each implements `SanitizerException`
+and carries a code from SAN 3300–3399:
 
 | Code | Exception | Family | Meaning |
 |---|---|---|---|

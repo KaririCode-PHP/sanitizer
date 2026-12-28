@@ -26,6 +26,7 @@ use KaririCode\Sanitizer\Core\Rule\Type\ToStringRule;
 use KaririCode\Sanitizer\Tests\Support\RuleTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 
 // ── Unit: ValueRulesTest ─────────────────────────────────────────────
@@ -245,6 +246,7 @@ final class ValueRulesTest extends RuleTestCase
         yield 'normalize_date to not a string' => [$invalid, new NormalizeDateRule(), ['to' => false], 'must be a string, bool given.'];
         yield 'timestamp_to_date with an empty time zone' => [$invalid, new TimestampToDateRule(), ['timezone' => ''], 'must be a time zone identifier.'];
         yield 'timestamp_to_date with an unknown time zone' => [$invalid, new TimestampToDateRule(), ['timezone' => 'Mars/Olympus'], 'must be a time zone identifier.'];
+        yield 'timestamp_to_date with a NUL byte in the time zone' => [$invalid, new TimestampToDateRule(), ['timezone' => "UTC\0"], 'must be a time zone identifier.'];
         yield 'timestamp_to_date format not a string' => [$invalid, new TimestampToDateRule(), ['format' => 1], 'must be a string, int given.'];
     }
 
@@ -261,5 +263,14 @@ final class ValueRulesTest extends RuleTestCase
         $this->expectException(InvalidRuleException::class);
         $this->expectExceptionMessageMatches('/' . preg_quote($ending, '/') . '\z/');
         $rule->sanitize(null, self::context($parameters));
+    }
+
+    #[Test]
+    #[Group('fail-closed')]
+    public function aDateWithANulByteIsLeftAsItIs(): void
+    {
+        foreach (["\0", "28/11/2026\0", "28/11/2026\0 25:00", "\x0028/11/2026"] as $hostile) {
+            self::assertSanitizes($hostile, new NormalizeDateRule(), $hostile);
+        }
     }
 }

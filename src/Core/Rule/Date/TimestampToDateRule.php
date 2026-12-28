@@ -12,6 +12,7 @@ use KaririCode\Sanitizer\Contract\SanitizationContext;
 use KaririCode\Sanitizer\Contract\SanitizationRule;
 use KaririCode\Sanitizer\Core\NumericValue;
 use KaririCode\Sanitizer\Exception\InvalidRuleException;
+use ValueError;
 
 // ── Rule: TimestampToDateRule ────────────────────────────────────────
 // Writes a Unix timestamp as a date.
@@ -74,8 +75,8 @@ final readonly class TimestampToDateRule implements SanitizationRule, DeclaresPa
             if ($timezone !== '') {
                 return new DateTimeZone($timezone);
             }
-        } catch (Exception) {
-            // A name DateTimeZone does not know fails like an empty one, below.
+        } catch (Exception|ValueError) {
+            // A name DateTimeZone does not know, or cannot read, fails like an empty one, below.
         }
 
         throw InvalidRuleException::timezoneInvalid($context->field);

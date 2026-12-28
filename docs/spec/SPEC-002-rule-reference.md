@@ -68,7 +68,7 @@ floats); booleans, INF, NAN and other strings are not numbers.
 
 | Alias | Name | Parameters | Result |
 |---|---|---|---|
-| normalize_date | date.normalize | `from` (default `d/m/Y`), `to` (default `Y-m-d`), DateTime formats | parsed strictly with `!` (unnamed fields zero) and written in `to`; impossible dates (31/02), trailing data and other strings unchanged |
+| normalize_date | date.normalize | `from` (default `d/m/Y`), `to` (default `Y-m-d`), DateTime formats | parsed strictly with `!` (unnamed fields zero) and written in `to`; impossible dates (31/02), trailing data, text with a NUL byte and other strings unchanged |
 | timestamp_to_date | date.timestamp_to_date | `format` (default `Y-m-d H:i:s`), `timezone` (identifier, default UTC) | numbers and numeric strings as seconds since the epoch, a fraction kept as microseconds; outside the years 1 to 9999 unchanged |
 
 ## 6. Filter
