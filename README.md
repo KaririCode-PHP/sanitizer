@@ -427,7 +427,7 @@ kcode init         # the toolchain pinned in devkit.php, into .kcode/
 composer check     # every gate: style, static analysis, complexity, tests, mutation
 composer test      # the test suites
 composer mutation  # mutation testing
-composer security  # Composer audit and the secret scan
+composer security  # Composer audit, the secret scan and the fail-closed tests
 composer perf-cachegrind  # the instructions of a sanitization, where Valgrind is installed (ADR-010)
 composer sbom      # CycloneDX SBOM
 ```

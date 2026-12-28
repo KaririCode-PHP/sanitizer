@@ -16,32 +16,32 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - A NUL byte in the `timezone` of `timestamp_to_date` throws `InvalidRuleException`
   (SAN_3305), as any other unknown time zone does.
 
-### Changed
-
-- The tests that check a refusal form the group `fail-closed`, which
-  `composer security` now runs.
-- Accept kariricode/exception 3.x alongside 2.x, with both dependency
-  resolutions verified against the same test and performance gates.
-
-- Adopt signed KaririCode DevKit 1.14.0 and its first-party cognitive complexity rule
-  (Specification 4.10.1, §13, E-099), replacing the abandoned dependency without
-  changing the remaining locked tools or existing quality thresholds. No runtime
-  or performance baseline changes.
-
-### Documentation
-
-- The README now opens with what the library is for, its use cases and its
-  feature families (Specification 4.11.0 §17.2, E-101).
-
 ### Fixed
 
 - `to_float` leaves a whole number that a float cannot hold, such as
-  `9007199254740993`, unchanged. It used to become another number.
+  `9007199254740993`, unchanged, as the integer or the text it came as. It used
+  to become another number.
 - `to_int` keeps every digit of text with a point or an exponent:
   `9007199254740993.0` gives 9007199254740993, not 9007199254740992. A fraction
   that a float drops, such as `9007199254740993.5`, leaves the text unchanged.
 - Composer requires `ext-mbstring`: the string rules call it, so an installation without
   it failed at run time.
+
+### Changed
+
+- Accept kariricode/exception 3.x alongside 2.x. Composer may now install 3.x:
+  code of yours that builds the concrete exceptions of that package needs its
+  upgrade guide first.
+- The tests that check a refusal form the group `fail-closed`, which
+  `composer security` now runs.
+- Adopt signed KaririCode DevKit 1.14.0 and its first-party cognitive complexity rule
+  (Specification 4.10.1, §13, E-099), replacing the abandoned dependency without
+  changing the remaining locked tools or existing quality thresholds.
+
+### Documentation
+
+- The README now opens with what the library is for, its use cases and its
+  feature families (Specification 4.11.0 §17.2, E-101).
 
 ## [3.2.1] - 2026-12-20
 
