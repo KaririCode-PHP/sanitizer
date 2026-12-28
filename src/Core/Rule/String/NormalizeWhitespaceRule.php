@@ -8,6 +8,11 @@ use KaririCode\Sanitizer\Contract\DeclaresParameters;
 use KaririCode\Sanitizer\Contract\SanitizationContext;
 use KaririCode\Sanitizer\Contract\SanitizationRule;
 
+use function is_string;
+use function mb_scrub;
+use function preg_replace;
+use function trim;
+
 // ── Rule: NormalizeWhitespaceRule ────────────────────────────────────
 // Collapses whitespace to single spaces and trims.
 // ─────────────────────────────────────────────────────────────────────

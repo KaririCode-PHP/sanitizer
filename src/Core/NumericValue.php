@@ -4,6 +4,13 @@ declare(strict_types=1);
 
 namespace KaririCode\Sanitizer\Core;
 
+use function filter_var;
+use function is_finite;
+use function is_float;
+use function is_int;
+use function is_numeric;
+use function is_string;
+
 // ── Core: NumericValue ───────────────────────────────────────────────
 // The number a value stands for, or null.
 // ─────────────────────────────────────────────────────────────────────
