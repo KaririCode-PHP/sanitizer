@@ -16,6 +16,13 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   changing the remaining locked tools or existing quality thresholds. No runtime
   or performance baseline changes.
 
+## [3.2.1] - 2026-12-20
+
+### Documentation
+
+- Route private vulnerability reports to security@kariricode.org and clarify the
+  support boundaries in `SECURITY.md`. No runtime changes.
+
 ## [3.2.0] - 2026-12-18
 
 ### Added
