@@ -15,6 +15,8 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- The tests that check a refusal form the group `fail-closed`, which
+  `composer security` now runs.
 - Accept kariricode/exception 3.x alongside 2.x, with both dependency
   resolutions verified against the same test and performance gates.
 

@@ -256,6 +256,7 @@ final class ValueRulesTest extends RuleTestCase
      */
     #[Test]
     #[DataProvider('misconfigurations')]
+    #[Group('fail-closed')]
     public function misconfiguredRulesThrow(SanitizerCode $code, SanitizationRule $rule, array $parameters, string $ending): void
     {
         self::assertRefused($code, $rule, $parameters);
@@ -271,6 +272,23 @@ final class ValueRulesTest extends RuleTestCase
     {
         foreach (["\0", "28/11/2026\0", "28/11/2026\0 25:00", "\x0028/11/2026"] as $hostile) {
             self::assertSanitizes($hostile, new NormalizeDateRule(), $hostile);
+        }
+    }
+
+    #[Test]
+    #[Group('fail-closed')]
+    public function valuesThatWouldLoseMeaningAreLeftAsTheyAre(): void
+    {
+        foreach ([
+            [new ToIntRule(), '12abc'],
+            [new ToIntRule(), '42.5'],
+            [new ToIntRule(), '9223372036854775808'],
+            [new ToBoolRule(), 'maybe'],
+            [new NormalizeDateRule(), '31/02/2026'],
+            [new TimestampToDateRule(), 253402300800],
+            [new FormatCpfRule(), '1234567890'],
+        ] as [$rule, $value]) {
+            self::assertSanitizes($value, $rule, $value);
         }
     }
 }

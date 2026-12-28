@@ -68,15 +68,18 @@ Level 2 is the target. The controls above map to these tests:
 | Control | Test |
 |---|---|
 | Decode once, before stripping | `TextRulesTest` (`html_purify:` cases, the encoded script among them) |
-| Script and style content removed | `TextRulesTest` (`strip_tags: everything`, `html_purify: tags and scripts`) |
+| Script and style content removed | `TextRulesTest` (`strip_tags: everything`, `html_purify: tags and scripts`), `aScriptNeverComesOutHoweverItIsWritten` |
 | Invisible and direction characters removed | `TextRulesTest` (`strip_non_printable:` cases) |
-| Lossless conversions, strict dates | `ValueRulesTest` (`to_int:`, `clamp:`, `normalize_date:`, `timestamp_to_date:` cases) |
+| Lossless conversions, strict dates | `ValueRulesTest` (`to_int:`, `clamp:`, `normalize_date:`, `timestamp_to_date:` cases, `aDateWithANulByteIsLeftAsItIs`) |
 | Misconfiguration throws | `misconfiguredRulesThrow` in both rule suites (with a value of another type too), `SanitizerEngineTest::malformedDefinitionsAreRefused`, `definitionsAreCheckedEvenForFieldsTheDataLacks`, `RuleContextTest` |
-| Pathological input fails closed | `TextRulesTest` (`regex_replace: input PCRE cannot read`) |
+| Pathological input fails closed | `TextRulesTest::inputPcreGivesUpOnBecomesTheEmptyString` |
 | Messages without values | `ExceptionsTest` |
 | Originals never modified | `AttributeSanitizerTest`, `ContactFormFlowTest::aDtoIsCleanedIntoACopyThatNeedsNoMoreCleaning` |
 | No static state | the conformance rule on static properties and variables |
 | No secrets committed | `kcode secret:scan` and its self-test |
+
+The tests that inject a fault or hostile input and expect a refusal form the
+group `fail-closed`: run them with `kcode test --group=fail-closed`.
 
 ## Supply Chain
 
@@ -87,7 +90,8 @@ Level 2 is the target. The controls above map to these tests:
   Composer home, with no path repository.
 - `composer security` validates the manifest and the lock, audits the
   runtime lock and the toolchain lock (`.kcode/composer.lock`) for
-  advisories, and scans the tree for secrets.
+  advisories, scans the tree for secrets and runs the
+  fail-closed tests.
 - `composer sbom` writes a CycloneDX 1.5 document; CI keeps it as a build
   artifact.
 - The toolchain is pinned in `devkit.php`; CI installs kcode with a

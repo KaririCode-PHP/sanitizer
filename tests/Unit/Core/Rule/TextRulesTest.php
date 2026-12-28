@@ -28,6 +28,7 @@ use KaririCode\Sanitizer\Core\Rule\String\UpperCaseRule;
 use KaririCode\Sanitizer\Tests\Support\RuleTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 
 // ── Unit: TextRulesTest ──────────────────────────────────────────────
@@ -217,6 +218,7 @@ final class TextRulesTest extends RuleTestCase
      */
     #[Test]
     #[DataProvider('misconfigurations')]
+    #[Group('fail-closed')]
     public function misconfiguredRulesThrow(SanitizerCode $code, SanitizationRule $rule, array $parameters, string $ending): void
     {
         self::assertRefused($code, $rule, $parameters);
@@ -224,5 +226,39 @@ final class TextRulesTest extends RuleTestCase
         $this->expectException(InvalidRuleException::class);
         $this->expectExceptionMessageMatches('/' . preg_quote($ending, '/') . '\z/');
         $rule->sanitize(12, self::context($parameters));
+    }
+
+    #[Test]
+    #[Group('fail-closed')]
+    public function aScriptNeverComesOutHoweverItIsWritten(): void
+    {
+        foreach (['<script>alert(1)</script>', '<SCRIPT type="x">alert(1)</SCRIPT >', "<script\n>alert(1)</script>", '<style>p{}</style>'] as $hostile) {
+            self::assertSanitizes('', new StripTagsRule(), $hostile);
+            self::assertSanitizes('', new HtmlPurifyRule(), $hostile);
+            self::assertSanitizes('', new HtmlPurifyRule(), htmlspecialchars($hostile));
+        }
+    }
+
+    #[Test]
+    #[Group('fail-closed')]
+    public function charactersThatHideOrReorderTextAreRemoved(): void
+    {
+        foreach (["\x00", "\x1B", "\x7F", "\u{0085}", "\u{200B}", "\u{202E}", "\u{2066}", "\u{FEFF}"] as $hidden) {
+            self::assertSanitizes('ab', new StripNonPrintableRule(), 'a' . $hidden . 'b');
+        }
+    }
+
+    /** Past the limits of PCRE the input is dropped, never passed on. */
+    #[Test]
+    #[Group('fail-closed')]
+    public function inputPcreGivesUpOnBecomesTheEmptyString(): void
+    {
+        $long = '<script>' . str_repeat('a', 2_000_000) . '</script>x';
+        $context = self::context();
+
+        self::assertSame('', (new StripTagsRule())->sanitize($long, $context));
+        self::assertSame('', (new HtmlPurifyRule())->sanitize($long, $context));
+        self::assertSanitizes('', new RegexReplaceRule(), str_repeat('a', 50) . 'b', ['pattern' => '/(a+)+$/']);
+        self::assertSanitizes('', new RegexReplaceRule(), "\xffab", ['pattern' => '/a/u']);
     }
 }

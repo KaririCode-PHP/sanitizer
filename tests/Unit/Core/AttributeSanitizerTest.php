@@ -16,6 +16,7 @@ use KaririCode\Sanitizer\Tests\Support\Profile;
 use KaririCode\Sanitizer\Tests\Support\ReflectionApplier;
 use KaririCode\Sanitizer\Tests\Support\ReflectionInspector;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use stdClass;
@@ -110,6 +111,7 @@ final class AttributeSanitizerTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function aMisspelledParameterInAnAttributeIsRefused(): void
     {
         $post = new class {
