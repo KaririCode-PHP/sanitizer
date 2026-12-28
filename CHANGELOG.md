@@ -21,6 +21,11 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The README now opens with what the library is for, its use cases and its
   feature families (Specification 4.11.0 §17.2, E-101).
 
+### Fixed
+
+- Composer requires `ext-mbstring`: the string rules call it, so an installation without
+  it failed at run time.
+
 ## [3.2.1] - 2026-12-20
 
 ### Documentation
