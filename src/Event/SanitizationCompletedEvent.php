@@ -24,11 +24,22 @@ use KaririCode\Sanitizer\Core\Result\SanitizationResult;
  *
  * Example:
  *
- *     $observer = static function (object $event) use ($metrics): void {
- *         if ($event instanceof SanitizationCompletedEvent) {
- *             $metrics->observe('sanitization_ms', $event->durationMs);
- *         }
- *     };
+ * ```php
+ * use KaririCode\Sanitizer\Core\SanitizerEngine;
+ * use KaririCode\Sanitizer\Event\SanitizationCompletedEvent;
+ *
+ * $changed = [];
+ * $observer = static function (object $event) use (&$changed): void {
+ *     if ($event instanceof SanitizationCompletedEvent) {
+ *         // names only: the result also holds the values
+ *         $changed = $event->result->modifiedFields();
+ *     }
+ * };
+ *
+ * new SanitizerEngine(observer: $observer)->sanitize(['name' => ' Ana '], ['name' => ['trim']]);
+ *
+ * assert($changed === ['name']);
+ * ```
  *
  * References: ADR-006; ARFA 1.3 P5.
  *

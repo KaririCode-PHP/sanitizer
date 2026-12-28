@@ -31,7 +31,16 @@ use KaririCode\Sanitizer\Exception\InvalidRuleException;
  *
  * Example:
  *
- *     ['bio' => ['html_purify']]; // '<p>Hi &lt;b&gt;you&lt;/b&gt;</p>' → 'Hi you'
+ * ```php
+ * use KaririCode\Sanitizer\Core\SanitizerEngine;
+ *
+ * $result = new SanitizerEngine()->sanitize(
+ *     ['bio' => '<p>Hi &lt;b&gt;you&lt;/b&gt;</p><script>steal()</script>'],
+ *     ['bio' => ['html_purify']],
+ * );
+ *
+ * assert($result->get('bio') === 'Hi you');
+ * ```
  *
  * References: OWASP XSS Prevention Cheat Sheet; ADR-005; SPEC-002 §2.
  *

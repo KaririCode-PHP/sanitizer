@@ -26,7 +26,14 @@ use DateTimeImmutable;
  *
  * Example:
  *
- *     DateValue::parse('31/02/2026', 'd/m/Y'); // null
+ * ```php
+ * use KaririCode\Sanitizer\Core\DateValue;
+ *
+ * $due = DateValue::parse('05/03/2026', 'd/m/Y');
+ *
+ * assert($due?->format('Y-m-d H:i') === '2026-03-05 00:00');
+ * assert(DateValue::parse('31/02/2026', 'd/m/Y') === null);
+ * ```
  *
  * References: PHP manual, DateTimeImmutable::createFromFormat(); ADR-008; SPEC-002 §5.
  *

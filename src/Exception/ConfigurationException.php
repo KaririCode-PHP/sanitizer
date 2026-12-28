@@ -24,7 +24,47 @@ use KaririCode\Exception\ErrorCode;
  *
  * Example:
  *
- *     throw ConfigurationException::invalidBinding(PropertyInspector::class, 'array');
+ * ```php
+ * use KaririCode\Contract\DI\BindableContainer;
+ * use KaririCode\Sanitizer\Contract\RuleRegistry;
+ * use KaririCode\Sanitizer\Core\SanitizerEngine;
+ * use KaririCode\Sanitizer\Exception\ConfigurationException;
+ * use KaririCode\Sanitizer\Provider\SanitizerServiceProvider;
+ *
+ * // a container that answers every id with an array
+ * $container = new class implements BindableContainer {
+ *     private array $factories = [];
+ *
+ *     public function bind(
+ *         string $abstract,
+ *         callable|string|null $concrete,
+ *         bool $singleton = false,
+ *     ): void {
+ *         $this->factories[$abstract] = Closure::fromCallable($concrete);
+ *     }
+ *
+ *     public function instance(string $abstract, mixed $value): void {}
+ *
+ *     public function has(string $id): bool
+ *     {
+ *         return isset($this->factories[$id]);
+ *     }
+ *
+ *     public function get(string $id): mixed
+ *     {
+ *         return $id === SanitizerEngine::class ? $this->factories[$id]() : [];
+ *     }
+ * };
+ * new SanitizerServiceProvider()->register($container);
+ *
+ * try {
+ *     $container->get(SanitizerEngine::class);
+ * } catch (ConfigurationException $refused) {
+ *     assert($refused->serviceId === RuleRegistry::class && $refused->resolvedType === 'array');
+ * }
+ *
+ * assert(isset($refused));
+ * ```
  *
  * References: ADR-004; ADR-006.
  *

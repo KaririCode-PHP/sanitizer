@@ -31,8 +31,55 @@ use KaririCode\Sanitizer\Core\Result\SanitizedObject;
  *
  * Example:
  *
- *     $sanitizer = new AttributeSanitizer(new SanitizerEngine(), new ReflectionPropertyInspector(), new ReflectionChangeApplier());
- *     $clean = $sanitizer->sanitize($signUp)->object;
+ * ```php
+ * use KaririCode\Contract\Inspection\PropertyAttributeHandler;
+ * use KaririCode\Contract\Inspection\PropertyChangeApplier;
+ * use KaririCode\Contract\Inspection\PropertyInspector;
+ * use KaririCode\Sanitizer\Attribute\Sanitize;
+ * use KaririCode\Sanitizer\Core\AttributeSanitizer;
+ * use KaririCode\Sanitizer\Core\SanitizerEngine;
+ *
+ * $signUp = new class {
+ *     #[Sanitize('trim', 'lower_case')]
+ *     public string $email = ' Ana@Example.com ';
+ * };
+ *
+ * // kariricode/property-inspector ships both ports; these two are the shortest ones that work
+ * $inspector = new class implements PropertyInspector {
+ *     public function inspect(
+ *         object $object,
+ *         string $attributeClass,
+ *         PropertyAttributeHandler $handler,
+ *     ): void {
+ *         foreach (new ReflectionObject($object)->getProperties() as $property) {
+ *             foreach ($property->getAttributes($attributeClass) as $attribute) {
+ *                 $handler->handleAttribute(
+ *                     $property->getName(),
+ *                     $attribute->newInstance(),
+ *                     $property->getValue($object),
+ *                 );
+ *             }
+ *         }
+ *     }
+ * };
+ * $applier = new class implements PropertyChangeApplier {
+ *     public function applyChanges(object $object, array $changes): object
+ *     {
+ *         $copy = clone $object;
+ *         foreach ($changes as $property => $value) {
+ *             $copy->{$property} = $value;
+ *         }
+ *
+ *         return $copy;
+ *     }
+ * };
+ *
+ * $sanitizer = new AttributeSanitizer(new SanitizerEngine(), $inspector, $applier);
+ * $clean = $sanitizer->sanitize($signUp)->object;
+ *
+ * assert($clean->email === 'ana@example.com');
+ * assert($signUp->email === ' Ana@Example.com ');
+ * ```
  *
  * References: kariricode/property-inspector ADR-006, ADR-008 and ADR-009; ADR-003.
  *

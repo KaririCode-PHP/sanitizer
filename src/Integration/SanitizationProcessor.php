@@ -27,7 +27,15 @@ use KaririCode\Sanitizer\Exception\UnsupportedInputException;
  *
  * Example:
  *
- *     $pipeline->addProcessor(new SanitizationProcessor($engine, ['email' => ['trim', 'lower_case']]));
+ * ```php
+ * use KaririCode\Sanitizer\Core\SanitizerEngine;
+ * use KaririCode\Sanitizer\Integration\SanitizationProcessor;
+ *
+ * $processor = new SanitizationProcessor(new SanitizerEngine(), ['email' => ['trim', 'lower_case']]);
+ * $signUp = $processor->process(['id' => 7, 'email' => ' Ana@Example.com ']);
+ *
+ * assert($signUp === ['id' => 7, 'email' => 'ana@example.com']);
+ * ```
  *
  * References: kariricode/contract Processor and Sanitizer; ADR-006.
  *

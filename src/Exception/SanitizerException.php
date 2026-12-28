@@ -24,11 +24,20 @@ use Throwable;
  *
  * Example:
  *
- *     try {
- *         $engine->sanitize($data, $rules);
- *     } catch (SanitizerException $e) {
- *         $code = $e->errorCode; // a SanitizerCode case
- *     }
+ * ```php
+ * use KaririCode\Sanitizer\Core\SanitizerEngine;
+ * use KaririCode\Sanitizer\Exception\SanitizerCode;
+ * use KaririCode\Sanitizer\Exception\SanitizerException;
+ *
+ * try {
+ *     new SanitizerEngine()->sanitize(['name' => ' Ana '], ['name' => 'trim']);
+ * } catch (SanitizerException $refused) {
+ *     // the rules of a field are a list, even when there is only one
+ *     assert($refused->errorCode === SanitizerCode::InvalidRuleDefinition);
+ * }
+ *
+ * assert(isset($refused));
+ * ```
  *
  * References: ADR-004.
  *

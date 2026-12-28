@@ -26,8 +26,17 @@ use KaririCode\Sanitizer\Exception\InvalidRuleException;
  *
  * Example:
  *
- *     $context = (new RuleContext(data: ['bio' => 'x']))->withField('bio')->withParameters(['max' => 160]);
- *     $context->intParameter('max'); // 160
+ * ```php
+ * use KaririCode\Sanitizer\Core\RuleContext;
+ *
+ * $context = new RuleContext(data: ['order' => ['id' => 'A-1']])
+ *     ->withField('order.id')
+ *     ->withParameters(['max' => 160]);
+ *
+ * assert($context->intParameter('max') === 160);
+ * assert($context->stringParameter('suffix', '...') === '...');
+ * assert($context->fieldValue($context->field) === 'A-1');
+ * ```
  *
  * References: ADR-001; SPEC-001 §4.
  *

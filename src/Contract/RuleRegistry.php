@@ -21,8 +21,21 @@ namespace KaririCode\Sanitizer\Contract;
  *
  * Example:
  *
- *     $registry->register('collapse_dashes', new CollapseDashesRule());
- *     $rule = $registry->resolve('collapse_dashes');
+ * ```php
+ * use KaririCode\Sanitizer\Core\InMemoryRuleRegistry;
+ * use KaririCode\Sanitizer\Core\SanitizerEngine;
+ *
+ * $registry = InMemoryRuleRegistry::withDefaults();
+ * $registry->register('coupon', $registry->resolve('upper_case'));
+ *
+ * $result = new SanitizerEngine($registry)->sanitize(
+ *     ['coupon' => 'welcome10'],
+ *     ['coupon' => ['coupon']],
+ * );
+ *
+ * assert($registry->has('coupon'));
+ * assert($result->get('coupon') === 'WELCOME10');
+ * ```
  *
  * References: ADR-001; SPEC-002.
  *

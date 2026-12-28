@@ -40,11 +40,17 @@ use KaririCode\Sanitizer\Core\Result\SanitizationResult;
  *
  * Example:
  *
- *     $result = (new SanitizerEngine())->sanitize(
- *         ['email' => ' Ana@Example.com ', 'bio' => '<b>Hi</b>'],
- *         ['email' => ['trim', 'lower_case'], 'bio' => ['html_purify']],
- *     );
- *     $result->sanitized; // ['email' => 'ana@example.com', 'bio' => 'Hi']
+ * ```php
+ * use KaririCode\Sanitizer\Core\SanitizerEngine;
+ *
+ * $result = new SanitizerEngine()->sanitize(
+ *     ['email' => ' Ana@Example.com ', 'bio' => '<b>Hi</b>'],
+ *     ['email' => ['trim', 'lower_case'], 'bio' => ['html_purify'], 'phone' => ['digits_only']],
+ * );
+ *
+ * // phone is not in the input, so the output has no such key
+ * assert($result->sanitized === ['email' => 'ana@example.com', 'bio' => 'Hi']);
+ * ```
  *
  * References: ADR-001; ADR-002; ADR-006; ADR-009; SPEC-001.
  *

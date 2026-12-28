@@ -36,8 +36,40 @@ use KaririCode\Sanitizer\Exception\ConfigurationException;
  *
  * Example:
  *
- *     (new SanitizerServiceProvider())->register($container);
- *     $engine = $container->get(SanitizerEngine::class);
+ * ```php
+ * use KaririCode\Contract\DI\BindableContainer;
+ * use KaririCode\Sanitizer\Core\SanitizerEngine;
+ * use KaririCode\Sanitizer\Provider\SanitizerServiceProvider;
+ *
+ * $container = new class implements BindableContainer {
+ *     private array $factories = [];
+ *
+ *     public function bind(
+ *         string $abstract,
+ *         callable|string|null $concrete,
+ *         bool $singleton = false,
+ *     ): void {
+ *         $this->factories[$abstract] = Closure::fromCallable($concrete);
+ *     }
+ *
+ *     public function instance(string $abstract, mixed $value): void {}
+ *
+ *     public function has(string $id): bool
+ *     {
+ *         return isset($this->factories[$id]);
+ *     }
+ *
+ *     public function get(string $id): mixed
+ *     {
+ *         return $this->factories[$id]();
+ *     }
+ * };
+ *
+ * new SanitizerServiceProvider()->register($container);
+ * $engine = $container->get(SanitizerEngine::class);
+ *
+ * assert($engine->registry->has('trim'));
+ * ```
  *
  * References: kariricode/contract DI\ServiceProvider; ADR-006.
  *

@@ -29,7 +29,15 @@ use KaririCode\Exception\ErrorCode;
  *
  * Example:
  *
- *     $error->errorCode === SanitizerCode::UnknownRuleAlias; // [SAN_3302]
+ * ```php
+ * use KaririCode\Sanitizer\Exception\SanitizerCode;
+ *
+ * $code = SanitizerCode::UnknownRuleAlias;
+ *
+ * assert($code->value === 3302);
+ * assert(SanitizerCode::prefix() === 'SAN');
+ * assert(SanitizerCode::tryFrom(3340) === SanitizerCode::UnsupportedInput);
+ * ```
  *
  * References: ADR-004; kariricode/exception CODE-BLOCKS.md.
  *

@@ -26,15 +26,22 @@ namespace KaririCode\Sanitizer\Contract;
  *
  * Example:
  *
- *     final readonly class CollapseDashesRule implements SanitizationRule, DeclaresParameters
- *     {
- *         // sanitize() reads $context->stringParameter('separator', '-')
+ * ```php
+ * use KaririCode\Sanitizer\Core\SanitizerEngine;
+ * use KaririCode\Sanitizer\Exception\InvalidRuleException;
+ * use KaririCode\Sanitizer\Exception\SanitizerCode;
  *
- *         public function parameterNames(): array
- *         {
- *             return ['separator'];
- *         }
- *     }
+ * $engine = new SanitizerEngine();
+ *
+ * try {
+ *     $engine->sanitize(['bio' => 'Ana'], ['bio' => [['truncate', ['maxLength' => 10]]]]);
+ * } catch (InvalidRuleException $refused) {
+ *     assert($refused->errorCode === SanitizerCode::UnknownRuleParameter);
+ *     assert(in_array('max', $refused->known, true));
+ * }
+ *
+ * assert(isset($refused));
+ * ```
  *
  * References: ADR-009; SPEC-001 §3, §5.
  *

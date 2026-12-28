@@ -22,8 +22,14 @@ namespace KaririCode\Sanitizer\Core;
  *
  * Example:
  *
- *     NumericValue::of('42');  // 42
- *     NumericValue::of(true);  // null
+ * ```php
+ * use KaririCode\Sanitizer\Core\NumericValue;
+ *
+ * assert(NumericValue::of('42') === 42);
+ * assert(NumericValue::of('-1.5') === -1.5);
+ * assert(NumericValue::of(true) === null);
+ * assert(NumericValue::of('42 units') === null);
+ * ```
  *
  * References: PHP manual, numeric strings; ADR-008; SPEC-002 §3.
  *

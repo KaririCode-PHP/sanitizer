@@ -26,9 +26,19 @@ use KaririCode\Sanitizer\Core\DataPath;
  *
  * Example:
  *
- *     $result = $engine->sanitize(['email' => ' Ana@Example.com '], ['email' => ['trim', 'lower_case']]);
- *     $result->get('email');           // 'ana@example.com'
- *     $result->modificationsFor('email'); // trim, then lower_case
+ * ```php
+ * use KaririCode\Sanitizer\Core\SanitizerEngine;
+ *
+ * $result = new SanitizerEngine()->sanitize(
+ *     ['email' => ' Ana@Example.com ', 'city' => 'Crato'],
+ *     ['email' => ['trim', 'lower_case']],
+ * );
+ *
+ * assert($result->get('email') === 'ana@example.com');
+ * assert($result->modifiedFields() === ['email']);
+ * assert($result->modificationCount() === 2);
+ * assert(!$result->isFieldModified('city'));
+ * ```
  *
  * References: ADR-002; SPEC-001 §6; kariricode/contract ADR-010 (it is
  * the contract's SanitizationResult, read through `$sanitized`).

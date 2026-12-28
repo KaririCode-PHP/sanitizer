@@ -26,7 +26,21 @@ use KaririCode\Sanitizer\Exception\InvalidRuleException;
  *
  * Example:
  *
- *     HtmlCharset::of($context); // 'UTF-8', or the 'encoding' given
+ * ```php
+ * use KaririCode\Sanitizer\Core\HtmlCharset;
+ * use KaririCode\Sanitizer\Core\RuleContext;
+ * use KaririCode\Sanitizer\Exception\InvalidRuleException;
+ *
+ * assert(HtmlCharset::of(new RuleContext()) === 'UTF-8');
+ *
+ * try {
+ *     HtmlCharset::of(new RuleContext(field: 'bio', parameters: ['encoding' => 'UFT-8']));
+ * } catch (InvalidRuleException $refused) {
+ *     assert($refused->field === 'bio');
+ * }
+ *
+ * assert(isset($refused));
+ * ```
  *
  * References: PHP htmlspecialchars(), supported charsets; ADR-005; SPEC-002 §2.
  *
