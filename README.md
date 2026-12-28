@@ -113,9 +113,8 @@ another system, use kariricode/transformer.
 
 ## Requirements
 
-PHP ^8.4 with `ext-mbstring`, which the string rules call. Composer installs kariricode/contract ^2.13 and kariricode/exception
-^2.0.3 or ^3.0; the tests ran with both lines of kariricode/exception, as the
-[compatibility record](docs/quality/QD-EXCEPTION-3-COMPATIBILITY.md) shows.
+PHP ^8.4 with `ext-mbstring`, which the string rules call. Composer installs
+kariricode/contract ^2.13 and kariricode/exception ^3.0.
 
 ## Installation
 
@@ -437,7 +436,7 @@ composer sbom      # CycloneDX SBOM
 - [SPEC-001: The engine](docs/spec/SPEC-001-sanitization-engine.md)
 - [SPEC-002: Rule reference](docs/spec/SPEC-002-rule-reference.md)
 - [Architecture decision records](docs/adr) (11)
-- [QD-V4110-COMPLIANCE: kariricode/sanitizer 3.2.2](docs/quality/QD-V4110-COMPLIANCE.md)
+- [QD-V4110-COMPLIANCE: kariricode/sanitizer 3.3.0](docs/quality/QD-V4110-COMPLIANCE.md)
 - [QD-V480-COMPLIANCE: kariricode/sanitizer](docs/quality/QD-V480-COMPLIANCE.md)
 - [QD-V460-COMPLIANCE: kariricode/sanitizer](docs/quality/QD-V460-COMPLIANCE.md)
 - [QD-V433-COMPLIANCE: kariricode/sanitizer 2.1.0](docs/quality/QD-V433-COMPLIANCE.md)

@@ -6,7 +6,7 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-## [3.2.2] - 2026-12-28
+## [3.3.0] - 2026-12-28
 
 ### Security
 
@@ -31,9 +31,10 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
-- Accept kariricode/exception 3.x alongside 2.x. Composer may now install 3.x:
-  code of yours that builds the concrete exceptions of that package needs its
-  upgrade guide first.
+- **`kariricode/exception` ^3.0 is required.** 2.x is no longer accepted, because its support ends. The
+  exceptions of this package keep their classes, families, codes and messages. Only code that builds
+  one of the seven concrete exceptions of `kariricode/exception` itself has to change: see its
+  [upgrade guide](https://github.com/KaririCode-PHP/exception/blob/main/UPGRADE.md#upgrading-from-2x-to-30).
 - The tests that check a refusal form the group `fail-closed`, which
   `composer security` now runs.
 - Adopt signed KaririCode DevKit 1.15.0 and its first-party cognitive complexity rule
