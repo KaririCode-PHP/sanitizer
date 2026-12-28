@@ -364,7 +364,7 @@ declared one.
 
 - Sanitized is not valid: a value that a rule cannot use stays as it came, so run a validator after the sanitizer ([ADR-004](docs/adr/ADR-004-error-codes-and-misconfiguration.md)).
 - `email_filter` removes characters and can turn one address into another: `josé@x.com` becomes `jos@x.com`. Do not send mail to, or look an account up by, an address that it changed without asking the person ([SPEC-002](docs/spec/SPEC-002-rule-reference.md)).
-- `round` returns a float, and `to_int` reads text such as `9007199254740993.0` through one, so a number past 2^53 can lose digits: keep long identifiers as strings. `to_float` leaves a whole number that a float cannot hold as it came, and gives a fraction the nearest float.
+- `round` returns a float, and `clamp` reads text with a fraction or an exponent, such as `9007199254740993.0`, through one, so a number past 2^53 can lose digits: keep long identifiers as strings. `to_float` leaves a whole number that a float cannot hold as it came, and gives a fraction the nearest float.
 - `strip_tags` leaves the attributes of the tags you allow, `onclick` included: it does not make HTML safe to show ([ADR-005](docs/adr/ADR-005-html-rules-and-xss.md)).
 - `html_purify` and `strip_tags` remove the content of a `<script>` or `<style>` only when the element is closed: `<script>alert(1)` becomes the text `alert(1)`. They also cut plain text from a `<` that touches a letter: `a <b and c` keeps only the `a`.
 - When a pattern given to `regex_replace` reaches PCRE's limit on an input, the rule returns the empty string, not the input ([ADR-004](docs/adr/ADR-004-error-codes-and-misconfiguration.md)).

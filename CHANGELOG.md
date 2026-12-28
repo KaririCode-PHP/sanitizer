@@ -37,6 +37,9 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - `to_float` leaves a whole number that a float cannot hold, such as
   `9007199254740993`, unchanged. It used to become another number.
+- `to_int` keeps every digit of text with a point or an exponent:
+  `9007199254740993.0` gives 9007199254740993, not 9007199254740992. A fraction
+  that a float drops, such as `9007199254740993.5`, leaves the text unchanged.
 - Composer requires `ext-mbstring`: the string rules call it, so an installation without
   it failed at run time.
 

@@ -14,10 +14,11 @@ use KaririCode\Sanitizer\Core\NumericValue;
 // ─────────────────────────────────────────────────────────────────────
 
 /**
- * Converts integral numbers ("42", 42.0, "1e3") to int. Fractions
- * ("12.5"), values beyond the integer range and non-numbers are returned
- * unchanged, so a validation rule can still reject them instead of the
- * sanitizer rounding them silently.
+ * Converts integral numbers ("42", 42.0, "1e3") to int; text keeps every
+ * digit, past 2^53 too ("9007199254740993.0"). Fractions ("12.5"), values
+ * beyond the integer range and non-numbers are returned unchanged, so a
+ * validation rule can still reject them instead of the sanitizer rounding
+ * them silently.
  *
  * Preconditions: none.
  *
@@ -35,13 +36,15 @@ use KaririCode\Sanitizer\Core\NumericValue;
  */
 final readonly class ToIntRule implements SanitizationRule, DeclaresParameters
 {
+    private const string WHITESPACE = " \t\n\v\f\r";
+
     #[\Override]
     public function sanitize(mixed $value, SanitizationContext $context): mixed
     {
         $number = NumericValue::of($value);
 
         if (is_float($number) && fmod($number, 1.0) === 0.0 && $number >= -9.2233720368547758E18 && $number < 9.2233720368547758E18) {
-            return (int) $number;
+            return is_string($value) ? self::integerIn($value) ?? $value : (int) $number;
         }
 
         return is_int($number) ? $number : $value;
@@ -57,5 +60,28 @@ final readonly class ToIntRule implements SanitizationRule, DeclaresParameters
     public function parameterNames(): array
     {
         return [];
+    }
+
+    /**
+     * The integer that text with a point or an exponent names, or null when it
+     * names none. It reads the digits, because a float rounds past 2^53.
+     */
+    private static function integerIn(string $text): ?int
+    {
+        [$mantissa, $exponent] = explode('e', strtolower(trim($text, self::WHITESPACE))) + [1 => '0'];
+        [$whole, $fraction] = explode('.', ltrim($mantissa, '+-')) + [1 => ''];
+        $digits = ltrim($whole . $fraction, '0');
+
+        if ($digits === '') {
+            return 0;
+        }
+
+        $significant = rtrim($digits, '0');
+        $zeros = (int) $exponent - strlen($fraction) + strlen($digits) - strlen($significant);
+        $sign = str_starts_with($mantissa, '-') ? '-' : '';
+
+        return $zeros < 0
+            ? null
+            : filter_var(value: $sign . $significant . str_repeat('0', $zeros), filter: FILTER_VALIDATE_INT, options: FILTER_NULL_ON_FAILURE);
     }
 }
