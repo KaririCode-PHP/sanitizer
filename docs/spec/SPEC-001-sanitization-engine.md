@@ -1,6 +1,6 @@
-# SPEC-001: KaririCode\Sanitizer 2.1 — The Engine
+# SPEC-001: KaririCode\Sanitizer 3.x — The Engine
 
-- **Version:** 2.1.0
+- **Version:** 3.x
 - **Standards:** KaririCode Specification V4.3.3; ARFA 1.3 level 1 (Structural); OWASP ASVS 5.0 level 2
 - **Error code block:** SAN 3300–3399 (ADR-004)
 
@@ -198,5 +198,5 @@ original instance is returned and the applier is not called.
 | src/Core/Rule | 33 |
 | tests/Unit | 9 |
 | tests/Integration | 1 |
-| tests/Conformance | 2 |
+| tests/Conformance | 6 |
 | tests/Support | 6 |
