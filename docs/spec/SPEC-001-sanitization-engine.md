@@ -21,7 +21,7 @@ src/
 ├── Configuration/  SanitizerConfiguration
 ├── Contract/       SanitizationRule, DeclaresParameters, SanitizationContext, RuleRegistry
 ├── Core/           SanitizerEngine, RuleContext, InMemoryRuleRegistry, AttributeSanitizer, AttributeRules;
-│   │               DataPath, NumericValue, DateValue, HtmlCharset (shared by rules)
+│   │               DataPath, NumericValue, DateValue, HtmlCharset, ScriptAndStyle (shared by rules)
 │   ├── Result/     SanitizationResult, FieldModification, SanitizedObject
 │   └── Rule/       33 rules in Brazilian, Date, Filter, Html, Numeric, String, Type
 ├── Event/          SanitizationStartedEvent, SanitizationCompletedEvent

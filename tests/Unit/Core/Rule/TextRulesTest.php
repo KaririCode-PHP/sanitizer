@@ -253,12 +253,28 @@ final class TextRulesTest extends RuleTestCase
     #[Group('fail-closed')]
     public function inputPcreGivesUpOnBecomesTheEmptyString(): void
     {
-        $long = '<script>' . str_repeat('a', 2_000_000) . '</script>x';
-        $context = self::context();
-
-        self::assertSame('', (new StripTagsRule())->sanitize($long, $context));
-        self::assertSame('', (new HtmlPurifyRule())->sanitize($long, $context));
         self::assertSanitizes('', new RegexReplaceRule(), str_repeat('a', 50) . 'b', ['pattern' => '/(a+)+$/']);
         self::assertSanitizes('', new RegexReplaceRule(), "\xffab", ['pattern' => '/a/u']);
+    }
+
+    /**
+     * Texts that a pattern with backtracking gives up on: the rules read
+     * them to the end, and keep the text around the elements.
+     *
+     * @return iterable<string, array{string, string}>
+     */
+    public static function longTexts(): iterable
+    {
+        yield 'a long script' => ['ab', 'a<script>' . str_repeat('x', 2_000_000) . '</script>b'];
+        yield 'many scripts never closed' => ['ab', 'a' . str_repeat('<script>', 150_000) . 'b'];
+    }
+
+    #[Test]
+    #[DataProvider('longTexts')]
+    #[Group('fail-closed')]
+    public function theWorkOnScriptAndStyleGrowsWithTheSizeOfTheText(string $expected, string $html): void
+    {
+        self::assertSame($expected, (new StripTagsRule())->sanitize($html, self::context()));
+        self::assertSame($expected, (new HtmlPurifyRule())->sanitize($html, self::context()));
     }
 }

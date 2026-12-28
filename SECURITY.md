@@ -56,7 +56,7 @@ client ─► data ─► SanitizerEngine ─► rules (pure functions of value 
 | Text that reads differently from what it holds | `strip_non_printable` removes C0/C1 controls, zero-width spaces, BOM and the bidirectional marks, embeddings, overrides and isolates (CVE-2021-42574) | Homoglyphs and confusable characters are not handled | V1.3.3 |
 | Values whose meaning changes | Conversions only without loss (`to_int`, dates read strictly, `clamp` keeps its bounds); a value a rule cannot use passes untouched | A value left untouched is not validated: run the validator after the sanitizer | V2.2.1 |
 | A rule that stops cleaning because of a typo | Missing or mistyped parameters, unknown aliases and charsets, patterns that do not compile and malformed definitions throw with a SAN code, whatever the input; every definition is checked before the data is read | A rule left out of the map is not detected | V2.2.1 |
-| Unbounded work | Built-in patterns are linear; when PCRE hits its backtracking limit, `strip_tags`, `html_purify` and `regex_replace` return the empty string instead of the input | A pattern the application gives `regex_replace` can still be slow up to that limit; bound input size at the transport | V1.3.12 |
+| Unbounded work | Built-in patterns are linear, and `strip_tags` and `html_purify` remove `script` and `style` elements with one forward scan (`ScriptAndStyleTest::repeatedElementsDoNotRepeatTheWork`, ADR-011); when PCRE hits its backtracking limit, `regex_replace` returns the empty string instead of the input | A pattern the application gives `regex_replace` can still be slow up to that limit; bound input size at the transport | V1.3.12 |
 | Long input reaching storage or other systems | `truncate` (characters, not bytes), `digits_only`, `alpha_only`, `alphanumeric_only`, `email_filter` | Limits are the application's choice | V1.3.3 |
 | Values leaking through logs | Exception messages name fields, aliases and types, never values, quoted through kariricode/exception (control characters neutralized); `SanitizationStartedEvent` carries field paths only | `SanitizationCompletedEvent` and `FieldModification` hold values by design: redact before logging | V16.2.5 |
 | Shared state between requests | Rules, contexts, results and the engine are immutable; objects are sanitized into copies; no static state | A registry is mutable until shared: register at boot | V15.4 |
@@ -68,11 +68,11 @@ Level 2 is the target. The controls above map to these tests:
 | Control | Test |
 |---|---|
 | Decode once, before stripping | `TextRulesTest` (`html_purify:` cases, the encoded script among them) |
-| Script and style content removed | `TextRulesTest` (`strip_tags: everything`, `html_purify: tags and scripts`), `aScriptNeverComesOutHoweverItIsWritten` |
+| Script and style content removed | `ScriptAndStyleTest`, `TextRulesTest` (`strip_tags: everything`, `html_purify: tags and scripts`), `aScriptNeverComesOutHoweverItIsWritten` |
 | Invisible and direction characters removed | `TextRulesTest` (`strip_non_printable:` cases) |
 | Lossless conversions, strict dates | `ValueRulesTest` (`to_int:`, `clamp:`, `normalize_date:`, `timestamp_to_date:` cases, `aDateWithANulByteIsLeftAsItIs`) |
 | Misconfiguration throws | `misconfiguredRulesThrow` in both rule suites (with a value of another type too), `SanitizerEngineTest::malformedDefinitionsAreRefused`, `definitionsAreCheckedEvenForFieldsTheDataLacks`, `RuleContextTest` |
-| Pathological input fails closed | `TextRulesTest::inputPcreGivesUpOnBecomesTheEmptyString` |
+| Hostile input: bounded work, or the empty string | `ScriptAndStyleTest::repeatedElementsDoNotRepeatTheWork`, `TextRulesTest::theWorkOnScriptAndStyleGrowsWithTheSizeOfTheText`, `inputPcreGivesUpOnBecomesTheEmptyString` |
 | Messages without values | `ExceptionsTest` |
 | Originals never modified | `AttributeSanitizerTest`, `ContactFormFlowTest::aDtoIsCleanedIntoACopyThatNeedsNoMoreCleaning` |
 | No static state | the conformance rule on static properties and variables |

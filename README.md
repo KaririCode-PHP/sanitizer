@@ -367,7 +367,7 @@ declared one.
 - `to_float` and `round` return a float, and `to_int` reads text such as `9007199254740993.0` through one, so a number past 2^53 can lose digits: keep long identifiers as strings.
 - `strip_tags` leaves the attributes of the tags you allow, `onclick` included: it does not make HTML safe to show ([ADR-005](docs/adr/ADR-005-html-rules-and-xss.md)).
 - `html_purify` and `strip_tags` remove the content of a `<script>` or `<style>` only when the element is closed: `<script>alert(1)` becomes the text `alert(1)`. They also cut plain text from a `<` that touches a letter: `a <b and c` keeps only the `a`.
-- When a pattern reaches PCRE's limit on an input, `regex_replace`, `strip_tags` and `html_purify` return the empty string, not the input ([ADR-005](docs/adr/ADR-005-html-rules-and-xss.md)).
+- When a pattern given to `regex_replace` reaches PCRE's limit on an input, the rule returns the empty string, not the input ([ADR-004](docs/adr/ADR-004-error-codes-and-misconfiguration.md)).
 - A path names one value: there is no wildcard for every item of a list. Attributes clean the properties of the object they are on, not those of an object inside it.
 - The record of changes holds the values before and after each rule, personal data included: do not log it as it is, or turn it off.
 - `html_purify` turns HTML into text: it keeps no tag, so it is not a rich-text allow-list sanitizer; output meant to stay HTML needs one ([ADR-005](docs/adr/ADR-005-html-rules-and-xss.md)).
@@ -411,7 +411,7 @@ tests. Design decisions are in [docs/adr](docs/adr), the specification in
 
 ## Compatibility
 
-The 29 public types tagged `@api` are covered: within 3.x, a release does not remove or rename a type, a public method, a public property, a constant or an enum case, and does not change a signature in a way that breaks a caller (KaririCode Specification 4.8.1 §32.3). The 31 types tagged `@internal` are implementation: other packages do not use them, and they may change in any release. Message texts, performance and cache or serialized formats are not part of the promise.
+The 29 public types tagged `@api` are covered: within 3.x, a release does not remove or rename a type, a public method, a public property, a constant or an enum case, and does not change a signature in a way that breaks a caller (KaririCode Specification 4.8.1 §32.3). The 32 types tagged `@internal` are implementation: other packages do not use them, and they may change in any release. Message texts, performance and cache or serialized formats are not part of the promise.
 
 ## Development
 
@@ -436,7 +436,7 @@ composer sbom      # CycloneDX SBOM
 
 - [SPEC-001: The engine](docs/spec/SPEC-001-sanitization-engine.md)
 - [SPEC-002: Rule reference](docs/spec/SPEC-002-rule-reference.md)
-- [Architecture decision records](docs/adr) (10)
+- [Architecture decision records](docs/adr) (11)
 - [QD-V480-COMPLIANCE: kariricode/sanitizer](docs/quality/QD-V480-COMPLIANCE.md)
 - [QD-V460-COMPLIANCE: kariricode/sanitizer](docs/quality/QD-V460-COMPLIANCE.md)
 - [QD-V433-COMPLIANCE: kariricode/sanitizer 2.1.0](docs/quality/QD-V433-COMPLIANCE.md)

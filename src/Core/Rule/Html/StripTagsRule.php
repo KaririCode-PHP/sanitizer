@@ -7,7 +7,11 @@ namespace KaririCode\Sanitizer\Core\Rule\Html;
 use KaririCode\Sanitizer\Contract\DeclaresParameters;
 use KaririCode\Sanitizer\Contract\SanitizationContext;
 use KaririCode\Sanitizer\Contract\SanitizationRule;
+use KaririCode\Sanitizer\Core\ScriptAndStyle;
 use KaririCode\Sanitizer\Exception\InvalidRuleException;
+
+use function is_string;
+use function strip_tags;
 
 // ── Rule: StripTagsRule ──────────────────────────────────────────────
 // Removes HTML tags, and script and style elements with their content.
@@ -18,9 +22,8 @@ use KaririCode\Sanitizer\Exception\InvalidRuleException;
  * tag (and comment) strip_tags() recognizes, except the 'allowed' ones.
  * Allowed tags keep their attributes, so onclick and javascript: URLs
  * survive with them: for untrusted HTML that must keep markup, use an
- * HTML sanitizer; for text, use html_purify. When PCRE gives up on
- * hostile input (the backtracking limit), the result is the empty
- * string, never the input.
+ * HTML sanitizer; for text, use html_purify. The time grows with the
+ * size of the text, whatever it holds.
  *
  * Preconditions: 'allowed', when given, is a string ('<b><i>') or a list of tag names.
  *
@@ -32,7 +35,7 @@ use KaririCode\Sanitizer\Exception\InvalidRuleException;
  *
  *     ['title' => ['strip_tags'], 'note' => [['strip_tags', ['allowed' => ['b', 'i']]]]]
  *
- * References: PHP strip_tags(); OWASP XSS Prevention Cheat Sheet; ADR-005; SPEC-002 §2.
+ * References: PHP strip_tags(); OWASP XSS Prevention Cheat Sheet; ADR-005; ADR-011; SPEC-002 §2.
  *
  * @internal
  */
@@ -52,7 +55,7 @@ final readonly class StripTagsRule implements SanitizationRule, DeclaresParamete
         }
 
         /** @var list<string>|string|null $allowed the analysers do not narrow a list from array_all() over its items (E-077) */
-        return strip_tags(preg_replace(pattern: '#<(script|style)\b[^>]*>.*?</\1\s*>#is', replacement: '', subject: $value) ?? '', $allowed);
+        return strip_tags(ScriptAndStyle::removedFrom($value), $allowed);
     }
 
     #[\Override]

@@ -40,8 +40,9 @@ Text rules count UTF-8 characters, not bytes.
 | html_purify | html.purify | none; `allowed` is refused | decodes entities (ENT_QUOTES \| ENT_SUBSTITUTE \| ENT_HTML5, UTF-8), removes `script` and `style` elements with their content, removes every tag, trims; nothing is decoded afterwards; the result is text and still needs encoding for HTML output |
 | url_encode | html.url_encode | `raw` (bool, default false) | urlencode() (spaces as `+`), or rawurlencode() (RFC 3986, `%20`) with `raw` true |
 
-The empty string comes back when PCRE gives up on hostile input in
-`strip_tags` and `html_purify` (ADR-005).
+An element runs from its start tag to the first end tag of the same name;
+one that is never closed loses its tag only. The time of `strip_tags` and
+`html_purify` grows with the size of the text, whatever it holds (ADR-011).
 
 ## 3. Numeric
 

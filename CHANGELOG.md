@@ -8,6 +8,9 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Security
 
+- The time that `strip_tags` and `html_purify` take now grows with the size of the
+  text, whatever it holds. A long text comes back cleaned; it used to come back as
+  the empty string when PCRE gave up on it (ADR-011).
 - `normalize_date` leaves text with a NUL byte (`\u0000` in JSON) unchanged. PHP's
   `ValueError` used to reach the caller and end the request.
 - A NUL byte in the `timezone` of `timestamp_to_date` throws `InvalidRuleException`
