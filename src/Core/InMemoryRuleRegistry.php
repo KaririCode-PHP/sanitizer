@@ -58,8 +58,17 @@ use KaririCode\Sanitizer\Core\Rule\Type\ToStringRule;
  *
  * Example:
  *
- *     $registry = InMemoryRuleRegistry::withDefaults();
- *     $registry->register('collapse_dashes', new CollapseDashesRule());
+ * ```php
+ * use KaririCode\Sanitizer\Core\InMemoryRuleRegistry;
+ * use KaririCode\Sanitizer\Core\Rule\String\TruncateRule;
+ *
+ * $registry = InMemoryRuleRegistry::withDefaults();
+ * $registry->register('headline', new TruncateRule());
+ *
+ * assert($registry->has('headline'));
+ * assert($registry->resolve('trim')->name() === 'string.trim');
+ * assert(count($registry->aliases()) === 34);
+ * ```
  *
  * References: ADR-001; SPEC-002.
  *

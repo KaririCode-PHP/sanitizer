@@ -22,6 +22,7 @@ use KaririCode\Sanitizer\Core\Rule\String\TrimRule;
 use KaririCode\Sanitizer\Core\Rule\String\UpperCaseRule;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
@@ -93,6 +94,7 @@ final class SanitizerEngineTest extends TestCase
 
     #[Test]
     #[DataProvider('invalidDefinitions')]
+    #[Group('fail-closed')]
     public function malformedDefinitionsAreRefused(mixed $rules, string $reason): void
     {
         try {
@@ -105,6 +107,7 @@ final class SanitizerEngineTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function definitionsAreCheckedEvenForFieldsTheDataLacks(): void
     {
         $engine = new SanitizerEngine();
@@ -177,6 +180,7 @@ final class SanitizerEngineTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function aMisconfiguredRuleNamesTheField(): void
     {
         $this->expectExceptionObject(InvalidRuleException::missingParameter(field: 'code', parameter: 'length'));
@@ -185,6 +189,7 @@ final class SanitizerEngineTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function aParameterTheRuleDoesNotReadIsRefusedBeforeTheDataIsRead(): void
     {
         $engine = new SanitizerEngine();
@@ -334,5 +339,18 @@ final class SanitizerEngineTest extends TestCase
         self::assertSame('html.purify', $registry->resolve('html_purify')->name());
         self::assertSame('filter.email', $registry->resolve('email_filter')->name());
         self::assertCount(count($aliases), array_unique(array_map(static fn(string $alias): string => $registry->resolve($alias)->name(), $aliases)));
+    }
+
+    #[Test]
+    #[Group('fail-closed')]
+    public function aRefusalNeverRepeatsTheValue(): void
+    {
+        try {
+            (new SanitizerEngine())->sanitize(['password' => 's3cr3t'], ['password' => ['pad']]);
+            self::fail('The misconfiguration was accepted.');
+        } catch (InvalidRuleException $exception) {
+            self::assertStringContainsString('password', $exception->getMessage());
+            self::assertStringNotContainsString('s3cr3t', $exception->getMessage());
+        }
     }
 }

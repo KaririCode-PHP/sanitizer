@@ -8,6 +8,9 @@ use KaririCode\Sanitizer\Contract\DeclaresParameters;
 use KaririCode\Sanitizer\Contract\SanitizationContext;
 use KaririCode\Sanitizer\Contract\SanitizationRule;
 
+use function is_string;
+use function preg_replace;
+
 // ── Rule: DigitsOnlyRule ─────────────────────────────────────────────
 // Keeps only the ASCII digits of a string.
 // ─────────────────────────────────────────────────────────────────────

@@ -20,7 +20,8 @@ use KaririCode\Sanitizer\Core\Result\SanitizationResult;
 // ─────────────────────────────────────────────────────────────────────
 
 /**
- * Sanitizes an array of fields against a rule map: for each field present
+ * Brings the fields of a form, a request or an import to one clean form
+ * before they are validated and stored. For each field of the rule map present
  * in the input, it reads the value by its dotted path, passes it through
  * the field's rules in order (each rule receives the previous one's
  * output) and writes the result back at the same path of a copy. Fields
@@ -36,15 +37,23 @@ use KaririCode\Sanitizer\Core\Result\SanitizationResult;
  *
  * Thread-safety: immutable; the registry is read, never written.
  *
- * Side effects: the observer is called twice per sanitization.
+ * Side effects: none without an observer. With one, it is called when a
+ * sanitization starts and again when it completes; a refused rule map
+ * sends only the first event.
  *
  * Example:
  *
- *     $result = (new SanitizerEngine())->sanitize(
- *         ['email' => ' Ana@Example.com ', 'bio' => '<b>Hi</b>'],
- *         ['email' => ['trim', 'lower_case'], 'bio' => ['html_purify']],
- *     );
- *     $result->sanitized; // ['email' => 'ana@example.com', 'bio' => 'Hi']
+ * ```php
+ * use KaririCode\Sanitizer\Core\SanitizerEngine;
+ *
+ * $result = new SanitizerEngine()->sanitize(
+ *     ['email' => ' Ana@Example.com ', 'bio' => '<b>Hi</b>'],
+ *     ['email' => ['trim', 'lower_case'], 'bio' => ['html_purify'], 'phone' => ['digits_only']],
+ * );
+ *
+ * // phone is not in the input, so the output has no such key
+ * assert($result->sanitized === ['email' => 'ana@example.com', 'bio' => 'Hi']);
+ * ```
  *
  * References: ADR-001; ADR-002; ADR-006; ADR-009; SPEC-001.
  *

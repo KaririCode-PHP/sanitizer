@@ -22,9 +22,15 @@ namespace KaririCode\Sanitizer\Core\Result;
  *
  * Example:
  *
- *     $change->field;    // 'email'
- *     $change->ruleName; // 'string.trim'
- *     $change->before;   // ' ana@example.com '
+ * ```php
+ * use KaririCode\Sanitizer\Core\SanitizerEngine;
+ *
+ * $result = new SanitizerEngine()->sanitize(['email' => ' ana@example.com '], ['email' => ['trim']]);
+ * $change = $result->modificationsFor('email')[0];
+ *
+ * assert($change->field === 'email' && $change->ruleName === 'string.trim');
+ * assert($change->before === ' ana@example.com ' && $change->after === 'ana@example.com');
+ * ```
  *
  * References: ADR-002; SPEC-001 §6.
  *

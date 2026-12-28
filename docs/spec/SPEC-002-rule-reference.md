@@ -1,6 +1,6 @@
-# SPEC-002: KaririCode\Sanitizer 2.1 — Rule Reference
+# SPEC-002: KaririCode\Sanitizer 3.x — Rule Reference
 
-- **Version:** 2.1.0
+- **Version:** 3.x
 - **Rules:** 33, all registered by alias in `InMemoryRuleRegistry::withDefaults()`
 
 Every rule returns values of types it does not handle unchanged, and
@@ -40,8 +40,9 @@ Text rules count UTF-8 characters, not bytes.
 | html_purify | html.purify | none; `allowed` is refused | decodes entities (ENT_QUOTES \| ENT_SUBSTITUTE \| ENT_HTML5, UTF-8), removes `script` and `style` elements with their content, removes every tag, trims; nothing is decoded afterwards; the result is text and still needs encoding for HTML output |
 | url_encode | html.url_encode | `raw` (bool, default false) | urlencode() (spaces as `+`), or rawurlencode() (RFC 3986, `%20`) with `raw` true |
 
-The empty string comes back when PCRE gives up on hostile input in
-`strip_tags` and `html_purify` (ADR-005).
+An element runs from its start tag to the first end tag of the same name;
+one that is never closed loses its tag only. The time of `strip_tags` and
+`html_purify` grows with the size of the text, whatever it holds (ADR-011).
 
 ## 3. Numeric
 
@@ -51,9 +52,9 @@ floats); booleans, INF, NAN and other strings are not numbers.
 
 | Alias | Name | Parameters | Result for numbers |
 |---|---|---|---|
-| to_int | numeric.to_int | — | int when integral and within the int range ("42", 42.0, "1e3" → 1000); fractions and values beyond the range unchanged |
-| to_float | numeric.to_float | — | float |
-| clamp | numeric.clamp | `min`, `max` (finite numbers, at least one, `min` ≤ `max`) | `min` below it, `max` above it (the bound as given), else the number; numeric strings become numbers |
+| to_int | numeric.to_int | — | int when integral and within the int range ("42", 42.0, "1e3" → 1000), with every digit of the text ("9007199254740993.0" → 9007199254740993); fractions and values beyond the range unchanged |
+| to_float | numeric.to_float | — | float; a whole number that no float holds, such as 9007199254740993 (2^53 + 1), unchanged; text with a fraction or an exponent takes the nearest float |
+| clamp | numeric.clamp | `min`, `max` (finite numbers, at least one, `min` ≤ `max`) | `min` below it, `max` above it (the bound as given), else the number; numeric strings become numbers, those with a fraction, an exponent or a leading zero, or beyond the int range, the nearest float |
 | round | numeric.round | `precision` (int, default 2; negative for tens, hundreds), `mode` (`round` half away from zero, `ceil`, `floor`) | a float, with PHP 8.4's RoundingMode (`round(1.1, 2)` with `ceil` stays 1.1) |
 
 ## 4. Type
@@ -68,7 +69,7 @@ floats); booleans, INF, NAN and other strings are not numbers.
 
 | Alias | Name | Parameters | Result |
 |---|---|---|---|
-| normalize_date | date.normalize | `from` (default `d/m/Y`), `to` (default `Y-m-d`), DateTime formats | parsed strictly with `!` (unnamed fields zero) and written in `to`; impossible dates (31/02), trailing data and other strings unchanged |
+| normalize_date | date.normalize | `from` (default `d/m/Y`), `to` (default `Y-m-d`), DateTime formats | parsed strictly with `!` (unnamed fields zero) and written in `to`; impossible dates (31/02), trailing data, text with a NUL byte and other strings unchanged |
 | timestamp_to_date | date.timestamp_to_date | `format` (default `Y-m-d H:i:s`), `timezone` (identifier, default UTC) | numbers and numeric strings as seconds since the epoch, a fraction kept as microseconds; outside the years 1 to 9999 unchanged |
 
 ## 6. Filter

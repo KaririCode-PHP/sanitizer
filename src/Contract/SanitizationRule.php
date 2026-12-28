@@ -23,18 +23,30 @@ namespace KaririCode\Sanitizer\Contract;
  *
  * Example:
  *
- *     final readonly class CollapseDashesRule implements SanitizationRule
- *     {
- *         public function sanitize(mixed $value, SanitizationContext $context): mixed
- *         {
- *             return is_string($value) ? preg_replace(pattern: '/-{2,}/', replacement: '-', subject: $value) ?? '' : $value;
- *         }
+ * ```php
+ * use KaririCode\Sanitizer\Contract\SanitizationContext;
+ * use KaririCode\Sanitizer\Contract\SanitizationRule;
+ * use KaririCode\Sanitizer\Core\SanitizerEngine;
  *
- *         public function name(): string
- *         {
- *             return 'custom.collapse_dashes';
- *         }
+ * $collapseDashes = new class implements SanitizationRule {
+ *     public function sanitize(mixed $value, SanitizationContext $context): mixed
+ *     {
+ *         return is_string($value) ? preg_replace('/-{2,}/', '-', $value) ?? $value : $value;
  *     }
+ *
+ *     public function name(): string
+ *     {
+ *         return 'custom.collapse_dashes';
+ *     }
+ * };
+ *
+ * $result = new SanitizerEngine()->sanitize(
+ *     ['slug' => 'blue--ceramic---mug'],
+ *     ['slug' => [$collapseDashes]],
+ * );
+ *
+ * assert($result->get('slug') === 'blue-ceramic-mug');
+ * ```
  *
  * References: ADR-001; SPEC-001 §3.
  *

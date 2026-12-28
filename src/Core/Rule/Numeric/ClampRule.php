@@ -27,7 +27,19 @@ use KaririCode\Sanitizer\Exception\InvalidRuleException;
  *
  * Example:
  *
- *     ['quantity' => [['clamp', ['min' => 1, 'max' => 99]]]]
+ * ```php
+ * use KaririCode\Sanitizer\Core\SanitizerEngine;
+ *
+ * $result = new SanitizerEngine()->sanitize(
+ *     ['quantity' => '250', 'discount' => -5],
+ *     [
+ *         'quantity' => [['clamp', ['min' => 1, 'max' => 99]]],
+ *         'discount' => [['clamp', ['min' => 0]]],
+ *     ],
+ * );
+ *
+ * assert($result->sanitized === ['quantity' => 99, 'discount' => 0]);
+ * ```
  *
  * References: ADR-008; SPEC-002 §3.
  *

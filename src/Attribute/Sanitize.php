@@ -28,11 +28,23 @@ use KaririCode\Sanitizer\Exception\InvalidRuleException;
  *
  * Example:
  *
- *     #[Sanitize('trim', 'lower_case')]
- *     public string $email;
+ * ```php
+ * use KaririCode\Sanitizer\Attribute\Sanitize;
+ * use KaririCode\Sanitizer\Core\SanitizerEngine;
  *
- *     #[Sanitize(['truncate', ['max' => 160]])]
- *     public string $bio;
+ * $signUp = new class {
+ *     #[Sanitize('trim', 'lower_case')]
+ *     public string $email = ' Ana@Example.com ';
+ * };
+ *
+ * $attribute = new ReflectionProperty($signUp, 'email')->getAttributes(Sanitize::class)[0];
+ * $result = new SanitizerEngine()->sanitize(
+ *     ['email' => $signUp->email],
+ *     ['email' => $attribute->newInstance()->rules],
+ * );
+ *
+ * assert($result->get('email') === 'ana@example.com');
+ * ```
  *
  * References: ADR-003; SPEC-001 §7.
  *

@@ -3,11 +3,11 @@
     "php_version": "8.4.28",
     "lanes": {
         "sanitizer-sanitize/jit": {
-            "instructions": 150899424,
+            "instructions": 151705413,
             "ratio": null
         },
         "sanitizer-sanitize/opcache": {
-            "instructions": 181465092,
+            "instructions": 183881092,
             "ratio": null
         }
     }

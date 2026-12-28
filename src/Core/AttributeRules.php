@@ -25,9 +25,19 @@ use KaririCode\Sanitizer\Attribute\Sanitize;
  *
  * Example:
  *
- *     $rules = new AttributeRules();
- *     $inspector->inspect(object: $dto, attributeClass: Sanitize::class, handler: $rules);
- *     $engine->sanitize($rules->values(), $rules->fieldRules());
+ * ```php
+ * use KaririCode\Sanitizer\Attribute\Sanitize;
+ * use KaririCode\Sanitizer\Core\AttributeRules;
+ * use KaririCode\Sanitizer\Core\SanitizerEngine;
+ *
+ * $rules = new AttributeRules();
+ * // a PropertyInspector makes this call for each #[Sanitize] it finds
+ * $rules->handleAttribute('email', new Sanitize('trim'), ' ana@example.com ');
+ *
+ * $result = new SanitizerEngine()->sanitize($rules->values(), $rules->fieldRules());
+ *
+ * assert($result->get('email') === 'ana@example.com');
+ * ```
  *
  * References: kariricode/contract ADR-007 (Inspection); ADR-003.
  *

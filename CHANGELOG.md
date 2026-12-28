@@ -6,6 +6,58 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [3.3.0] - 2026-12-28
+
+### Security
+
+- The time that `strip_tags` and `html_purify` take now grows with the size of the
+  text, whatever it holds. A long text comes back cleaned; it used to come back as
+  the empty string when PCRE gave up on it (ADR-011).
+- `normalize_date` leaves text that PHP's date parser refuses with a `ValueError`
+  unchanged. The error used to reach the caller.
+- A NUL byte in the `timezone` of `timestamp_to_date` throws `InvalidRuleException`
+  (SAN_3305), as any other unknown time zone does.
+
+### Fixed
+
+- `to_float` leaves a whole number that a float cannot hold, such as
+  `9007199254740993`, unchanged, as the integer or the text it came as. It used
+  to become another number.
+- `to_int` keeps every digit of text with a point or an exponent:
+  `9007199254740993.0` gives 9007199254740993, not 9007199254740992. A fraction
+  that a float drops, such as `9007199254740993.5`, leaves the text unchanged.
+- Composer requires `ext-mbstring`: the string rules call it, so an installation without
+  it failed at run time.
+
+### Changed
+
+- **`kariricode/exception` ^3.0 is required.** 2.x is no longer accepted, because its support ends.
+  Exception 3.0 changes no class, family, code or message of the exceptions of this package. Only code that
+  uses `InvalidCodeBlockException`, `InvalidErrorCodeTableException` or `InvalidFailureException` of
+  `kariricode/exception` may have to change: 3.0 replaces the last two by six classes, and every one is
+  built by a named constructor. See its
+  [upgrade guide](https://github.com/KaririCode-PHP/exception/blob/main/UPGRADE.md#upgrading-from-2x-to-30).
+- The tests that check a refusal form the group `fail-closed`, which
+  `composer security` now runs.
+- Adopt signed KaririCode DevKit 1.15.0 and its first-party cognitive complexity rule
+  (Specification 4.10.1, §13, E-099), replacing the abandoned dependency without
+  changing the remaining locked tools or existing quality thresholds.
+- The package declares KaririCode Specification 4.11.0 (`extra.kariricode.spec`), and its quality
+  record is [QD-V4110-COMPLIANCE](docs/quality/QD-V4110-COMPLIANCE.md). CI runs the gates with
+  KaririCode DevKit 1.15.0, pinned by version and SHA-256.
+
+### Documentation
+
+- The README now opens with what the library is for, its use cases and its
+  feature families (Specification 4.11.0 §17.2, E-101).
+
+## [3.2.1] - 2026-12-20
+
+### Documentation
+
+- Route private vulnerability reports to security@kariricode.org and clarify the
+  support boundaries in `SECURITY.md`. No runtime changes.
+
 ## [3.2.0] - 2026-12-18
 
 ### Added

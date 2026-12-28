@@ -21,6 +21,7 @@ use KaririCode\Sanitizer\Tests\Support\Profile;
 use KaririCode\Sanitizer\Tests\Support\ReflectionApplier;
 use KaririCode\Sanitizer\Tests\Support\ReflectionInspector;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use stdClass;
@@ -44,6 +45,7 @@ final class IntegrationTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function theProcessorSanitizesArraysOnly(): void
     {
         $processor = new SanitizationProcessor(new SanitizerEngine(), ['email' => ['trim']]);
@@ -89,6 +91,7 @@ final class IntegrationTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function aBindingOfTheWrongTypeIsReported(): void
     {
         $container = new MemoryContainer();
@@ -102,6 +105,7 @@ final class IntegrationTest extends TestCase
     }
 
     #[Test]
+    #[Group('fail-closed')]
     public function theAttributeSanitizerNeedsBothInspectionServices(): void
     {
         $container = new MemoryContainer();

@@ -28,7 +28,20 @@ use KaririCode\Exception\ErrorCode;
  *
  * Example:
  *
- *     throw InvalidRuleException::unknownAlias('trimm');
+ * ```php
+ * use KaririCode\Sanitizer\Core\SanitizerEngine;
+ * use KaririCode\Sanitizer\Exception\InvalidRuleException;
+ * use KaririCode\Sanitizer\Exception\SanitizerCode;
+ *
+ * try {
+ *     new SanitizerEngine()->sanitize(['name' => ' Ana '], ['name' => ['trimm']]);
+ * } catch (InvalidRuleException $refused) {
+ *     assert($refused->errorCode === SanitizerCode::UnknownRuleAlias);
+ *     assert($refused->alias === 'trimm');
+ * }
+ *
+ * assert(isset($refused));
+ * ```
  *
  * References: ADR-004; SPEC-001 §5.
  *

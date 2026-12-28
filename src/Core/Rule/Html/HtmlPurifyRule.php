@@ -7,21 +7,27 @@ namespace KaririCode\Sanitizer\Core\Rule\Html;
 use KaririCode\Sanitizer\Contract\DeclaresParameters;
 use KaririCode\Sanitizer\Contract\SanitizationContext;
 use KaririCode\Sanitizer\Contract\SanitizationRule;
+use KaririCode\Sanitizer\Core\ScriptAndStyle;
 use KaririCode\Sanitizer\Exception\InvalidRuleException;
+
+use function html_entity_decode;
+use function is_string;
+use function strip_tags;
+use function trim;
 
 // ── Rule: HtmlPurifyRule ─────────────────────────────────────────────
 // Turns HTML into plain text.
 // ─────────────────────────────────────────────────────────────────────
 
 /**
- * Decodes entities first, so markup written as entities is recognized,
- * then removes script and style elements with their content, removes
- * every tag, and trims. The result is text that holds no tag a browser
+ * Turns HTML into plain text. It decodes entities first, so markup written
+ * as entities is recognized, then removes script and style elements with
+ * their content (an element that is never closed loses only its tag),
+ * removes every tag, and trims. The result is text that holds no tag a browser
  * would run, but it is text: encode it where you output it. Nothing is
  * decoded after the tags are removed, so "&lt;script&gt;" cannot come
- * back as markup. No tag is kept; use strip_tags to keep some. When PCRE
- * gives up on hostile input (the backtracking limit), the result is the
- * empty string, never the input.
+ * back as markup. No tag is kept; use strip_tags to keep some. The time
+ * grows with the size of the text, whatever it holds.
  *
  * Preconditions: no parameters; 'allowed' is refused, because no tag is kept.
  *
@@ -31,9 +37,18 @@ use KaririCode\Sanitizer\Exception\InvalidRuleException;
  *
  * Example:
  *
- *     ['bio' => ['html_purify']]; // '<p>Hi &lt;b&gt;you&lt;/b&gt;</p>' → 'Hi you'
+ * ```php
+ * use KaririCode\Sanitizer\Core\SanitizerEngine;
  *
- * References: OWASP XSS Prevention Cheat Sheet; ADR-005; SPEC-002 §2.
+ * $result = new SanitizerEngine()->sanitize(
+ *     ['bio' => '<p>Hi &lt;b&gt;you&lt;/b&gt;</p><script>steal()</script>'],
+ *     ['bio' => ['html_purify']],
+ * );
+ *
+ * assert($result->get('bio') === 'Hi you');
+ * ```
+ *
+ * References: OWASP XSS Prevention Cheat Sheet; ADR-005; ADR-011; SPEC-002 §2.
  *
  * @api
  */
@@ -52,7 +67,7 @@ final readonly class HtmlPurifyRule implements SanitizationRule, DeclaresParamet
 
         $decoded = html_entity_decode(string: $value, flags: ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, encoding: 'UTF-8');
 
-        return trim(strip_tags(preg_replace(pattern: '#<(script|style)\b[^>]*>.*?</\1\s*>#is', replacement: '', subject: $decoded) ?? ''));
+        return trim(strip_tags(ScriptAndStyle::removedFrom($decoded)));
     }
 
     #[\Override]

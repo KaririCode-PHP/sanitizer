@@ -22,7 +22,18 @@ namespace KaririCode\Sanitizer\Configuration;
  *
  * Example:
  *
- *     new SanitizerEngine(configuration: new SanitizerConfiguration(trackModifications: false));
+ * ```php
+ * use KaririCode\Sanitizer\Configuration\SanitizerConfiguration;
+ * use KaririCode\Sanitizer\Core\SanitizerEngine;
+ *
+ * $engine = new SanitizerEngine(
+ *     configuration: new SanitizerConfiguration(trackModifications: false),
+ * );
+ * $result = $engine->sanitize(['name' => ' Ana '], ['name' => ['trim']]);
+ *
+ * assert($result->get('name') === 'Ana');
+ * assert($result->modificationCount() === 0);
+ * ```
  *
  * References: ADR-002; SPEC-001 §8.
  *

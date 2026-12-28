@@ -8,6 +8,9 @@ use KaririCode\Sanitizer\Contract\DeclaresParameters;
 use KaririCode\Sanitizer\Contract\SanitizationContext;
 use KaririCode\Sanitizer\Contract\SanitizationRule;
 
+use function is_string;
+use function mb_convert_case;
+
 // ── Rule: CapitalizeRule ─────────────────────────────────────────────
 // Capitalizes every word of a string.
 // ─────────────────────────────────────────────────────────────────────

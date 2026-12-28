@@ -22,9 +22,22 @@ namespace KaririCode\Sanitizer\Core\Result;
  *
  * Example:
  *
- *     $sanitized = $sanitizer->sanitize($signUp);
- *     $signUp = $sanitized->object;
- *     $sanitized->result->modifiedFields(); // ['email', 'name']
+ * ```php
+ * use KaririCode\Sanitizer\Core\Result\SanitizedObject;
+ * use KaririCode\Sanitizer\Core\SanitizerEngine;
+ *
+ * $customer = new stdClass();
+ * $customer->name = '  Ana ';
+ *
+ * $result = new SanitizerEngine()->sanitize(['name' => $customer->name], ['name' => ['trim']]);
+ * $clean = clone $customer;
+ * $clean->name = $result->get('name');
+ *
+ * $sanitized = new SanitizedObject($clean, $result);
+ *
+ * assert($sanitized->object->name === 'Ana');
+ * assert($sanitized->result->modifiedFields() === ['name']);
+ * ```
  *
  * References: ADR-003.
  *

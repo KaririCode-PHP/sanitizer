@@ -26,6 +26,7 @@ use KaririCode\Sanitizer\Core\Rule\Type\ToStringRule;
 use KaririCode\Sanitizer\Tests\Support\RuleTestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 
 // ── Unit: ValueRulesTest ─────────────────────────────────────────────
@@ -72,11 +73,45 @@ final class ValueRulesTest extends RuleTestCase
         yield 'to_int: not numeric' => ['12abc', new ToIntRule(), '12abc'];
         yield 'to_int: boolean' => [true, new ToIntRule(), true];
         yield 'to_int: infinity' => [INF, new ToIntRule(), INF];
+        yield 'to_int: zeros after the point, 2^53 + 1' => [9007199254740993, new ToIntRule(), '9007199254740993.0'];
+        yield 'to_int: zeros after the point, -(2^53) - 1' => [-9007199254740993, new ToIntRule(), " -009007199254740993.00\n"];
+        yield 'to_int: exponent, 2^53 + 1' => [9007199254740993, new ToIntRule(), '9.007199254740993E+15'];
+        yield 'to_int: exponent past the digits' => [1230000000000000000, new ToIntRule(), '1.23e18'];
+        yield 'to_int: negative exponent' => [12, new ToIntRule(), '1200e-2'];
+        yield 'to_int: point first' => [5, new ToIntRule(), '+.5e1'];
+        yield 'to_int: zero with a point' => [0, new ToIntRule(), '-0.0'];
+        yield 'to_int: zero with a large exponent' => [0, new ToIntRule(), '0e999999999999999999999'];
+        yield 'to_int: a fraction past 2^53 kept' => ['9007199254740993.5', new ToIntRule(), '9007199254740993.5'];
+        yield 'to_int: a fraction that a float drops kept' => ['1.00000000000000000001', new ToIntRule(), '1.00000000000000000001'];
+        yield 'to_int: a fraction too small for a float kept' => ['1e-400', new ToIntRule(), '1e-400'];
+        yield 'to_int: smallest integer with a point' => [PHP_INT_MIN, new ToIntRule(), '-9223372036854775808.0'];
+        yield 'to_int: one below the smallest integer kept' => ['-9223372036854775809.0', new ToIntRule(), '-9223372036854775809.0'];
+        yield 'to_int: whole float past 2^53' => [9007199254740994, new ToIntRule(), 9007199254740994.0];
         yield 'to_float: numeric string' => [3.14, new ToFloatRule(), '3.14'];
         yield 'to_float: integer string' => [10.0, new ToFloatRule(), '10'];
         yield 'to_float: integer' => [7.0, new ToFloatRule(), 7];
         yield 'to_float: not numeric' => ['x', new ToFloatRule(), 'x'];
         yield 'to_float: null' => [null, new ToFloatRule(), null];
+        yield 'to_float: last whole number before the gaps' => [9007199254740991.0, new ToFloatRule(), '9007199254740991'];
+        yield 'to_float: 2^53' => [9007199254740992.0, new ToFloatRule(), '9007199254740992'];
+        yield 'to_float: 2^53 + 1 kept' => ['9007199254740993', new ToFloatRule(), '9007199254740993'];
+        yield 'to_float: 2^53 + 2' => [9007199254740994.0, new ToFloatRule(), '9007199254740994'];
+        yield 'to_float: -(2^53)' => [-9007199254740992.0, new ToFloatRule(), '-9007199254740992'];
+        yield 'to_float: -(2^53) - 1 kept' => ['-9007199254740993', new ToFloatRule(), '-9007199254740993'];
+        yield 'to_float: integer 2^53' => [9007199254740992.0, new ToFloatRule(), 9007199254740992];
+        yield 'to_float: integer 2^53 + 1 kept' => [9007199254740993, new ToFloatRule(), 9007199254740993];
+        yield 'to_float: largest integer kept' => [PHP_INT_MAX, new ToFloatRule(), PHP_INT_MAX];
+        yield 'to_float: smallest integer' => [-9223372036854775808.0, new ToFloatRule(), PHP_INT_MIN];
+        yield 'to_float: whole text beyond the integers' => [9223372036854775808.0, new ToFloatRule(), '9223372036854775808'];
+        yield 'to_float: whole text beyond the integers kept' => ['9223372036854775809', new ToFloatRule(), '9223372036854775809'];
+        yield 'to_float: spaces, sign and leading zeros' => [9007199254740992.0, new ToFloatRule(), " +009007199254740992\n"];
+        yield 'to_float: spaces, sign and leading zeros kept' => [" +009007199254740993\n", new ToFloatRule(), " +009007199254740993\n"];
+        yield 'to_float: zeros after the point' => [9007199254740992.0, new ToFloatRule(), '9007199254740992.00'];
+        yield 'to_float: zeros after the point kept' => ['9007199254740993.00 ', new ToFloatRule(), '9007199254740993.00 '];
+        yield 'to_float: a fraction takes the nearest float' => [0.1, new ToFloatRule(), '0.1000000000000000000001'];
+        yield 'to_float: a fraction past 2^53 takes the nearest float' => [9007199254740994.0, new ToFloatRule(), '9007199254740993.5'];
+        yield 'to_float: an exponent takes the nearest float' => [1e23, new ToFloatRule(), '1e23'];
+        yield 'to_float: a float past 2^53' => [1e300, new ToFloatRule(), 1e300];
 
         yield 'clamp: above max' => [10, new ClampRule(), 15, ['min' => 0, 'max' => 10]];
         yield 'clamp: below min' => [0, new ClampRule(), -5, ['min' => 0, 'max' => 10]];
@@ -245,6 +280,7 @@ final class ValueRulesTest extends RuleTestCase
         yield 'normalize_date to not a string' => [$invalid, new NormalizeDateRule(), ['to' => false], 'must be a string, bool given.'];
         yield 'timestamp_to_date with an empty time zone' => [$invalid, new TimestampToDateRule(), ['timezone' => ''], 'must be a time zone identifier.'];
         yield 'timestamp_to_date with an unknown time zone' => [$invalid, new TimestampToDateRule(), ['timezone' => 'Mars/Olympus'], 'must be a time zone identifier.'];
+        yield 'timestamp_to_date with a NUL byte in the time zone' => [$invalid, new TimestampToDateRule(), ['timezone' => "UTC\0"], 'must be a time zone identifier.'];
         yield 'timestamp_to_date format not a string' => [$invalid, new TimestampToDateRule(), ['format' => 1], 'must be a string, int given.'];
     }
 
@@ -254,6 +290,7 @@ final class ValueRulesTest extends RuleTestCase
      */
     #[Test]
     #[DataProvider('misconfigurations')]
+    #[Group('fail-closed')]
     public function misconfiguredRulesThrow(SanitizerCode $code, SanitizationRule $rule, array $parameters, string $ending): void
     {
         self::assertRefused($code, $rule, $parameters);
@@ -261,5 +298,33 @@ final class ValueRulesTest extends RuleTestCase
         $this->expectException(InvalidRuleException::class);
         $this->expectExceptionMessageMatches('/' . preg_quote($ending, '/') . '\z/');
         $rule->sanitize(null, self::context($parameters));
+    }
+
+    #[Test]
+    #[Group('fail-closed')]
+    public function aDateWithANulByteIsLeftAsItIs(): void
+    {
+        foreach (["\0", "28/11/2026\0", "28/11/2026\0 25:00", "\x0028/11/2026"] as $hostile) {
+            self::assertSanitizes($hostile, new NormalizeDateRule(), $hostile);
+        }
+    }
+
+    #[Test]
+    #[Group('fail-closed')]
+    public function valuesThatWouldLoseMeaningAreLeftAsTheyAre(): void
+    {
+        foreach ([
+            [new ToIntRule(), '12abc'],
+            [new ToIntRule(), '42.5'],
+            [new ToIntRule(), '9223372036854775808'],
+            // PHP reads this text as 0.0, because it caps the exponent; as written it has more digits than memory can hold.
+            [new ToIntRule(), '0.' . str_repeat('0', 25_000) . '1e9223372036854775807'],
+            [new ToBoolRule(), 'maybe'],
+            [new NormalizeDateRule(), '31/02/2026'],
+            [new TimestampToDateRule(), 253402300800],
+            [new FormatCpfRule(), '1234567890'],
+        ] as [$rule, $value]) {
+            self::assertSanitizes($value, $rule, $value);
+        }
     }
 }

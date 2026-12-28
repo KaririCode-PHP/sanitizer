@@ -4,6 +4,13 @@ declare(strict_types=1);
 
 namespace KaririCode\Sanitizer\Core;
 
+use function filter_var;
+use function is_finite;
+use function is_float;
+use function is_int;
+use function is_numeric;
+use function is_string;
+
 // ── Core: NumericValue ───────────────────────────────────────────────
 // The number a value stands for, or null.
 // ─────────────────────────────────────────────────────────────────────
@@ -22,8 +29,14 @@ namespace KaririCode\Sanitizer\Core;
  *
  * Example:
  *
- *     NumericValue::of('42');  // 42
- *     NumericValue::of(true);  // null
+ * ```php
+ * use KaririCode\Sanitizer\Core\NumericValue;
+ *
+ * assert(NumericValue::of('42') === 42);
+ * assert(NumericValue::of('-1.5') === -1.5);
+ * assert(NumericValue::of(true) === null);
+ * assert(NumericValue::of('42 units') === null);
+ * ```
  *
  * References: PHP manual, numeric strings; ADR-008; SPEC-002 §3.
  *

@@ -21,7 +21,21 @@ namespace KaririCode\Sanitizer\Event;
  *
  * Example:
  *
- *     $engine = new SanitizerEngine(observer: static fn (object $event) => $dispatcher->dispatch($event));
+ * ```php
+ * use KaririCode\Sanitizer\Core\SanitizerEngine;
+ * use KaririCode\Sanitizer\Event\SanitizationStartedEvent;
+ *
+ * $fields = [];
+ * $observer = static function (object $event) use (&$fields): void {
+ *     if ($event instanceof SanitizationStartedEvent) {
+ *         $fields = $event->fields;
+ *     }
+ * };
+ *
+ * new SanitizerEngine(observer: $observer)->sanitize(['name' => ' Ana '], ['name' => ['trim']]);
+ *
+ * assert($fields === ['name']);
+ * ```
  *
  * References: ADR-006; ARFA 1.3 P5.
  *

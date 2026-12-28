@@ -24,7 +24,21 @@ use KaririCode\Exception\ValidationException as ValidationBase;
  *
  * Example:
  *
- *     throw UnsupportedInputException::notAnArray(get_debug_type($input));
+ * ```php
+ * use KaririCode\Sanitizer\Core\SanitizerEngine;
+ * use KaririCode\Sanitizer\Exception\UnsupportedInputException;
+ * use KaririCode\Sanitizer\Integration\SanitizationProcessor;
+ *
+ * $processor = new SanitizationProcessor(new SanitizerEngine(), ['email' => ['trim']]);
+ *
+ * try {
+ *     $processor->process('ana@example.com');
+ * } catch (UnsupportedInputException $refused) {
+ *     assert($refused->givenType === 'string');
+ * }
+ *
+ * assert(isset($refused));
+ * ```
  *
  * References: ADR-004; kariricode/contract Processor.
  *

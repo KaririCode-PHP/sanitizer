@@ -8,6 +8,12 @@ use KaririCode\Sanitizer\Contract\DeclaresParameters;
 use KaririCode\Sanitizer\Contract\SanitizationContext;
 use KaririCode\Sanitizer\Contract\SanitizationRule;
 
+use function is_string;
+use function preg_replace;
+use function str_split;
+use function strlen;
+use function vsprintf;
+
 // ── Rule: FormatCepRule ──────────────────────────────────────────────
 // Writes 8 digits as a formatted CEP.
 // ─────────────────────────────────────────────────────────────────────

@@ -13,6 +13,7 @@ use KaririCode\Sanitizer\Exception\InvalidRuleException;
 use KaririCode\Sanitizer\Exception\SanitizerCode;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
@@ -91,6 +92,7 @@ final class RuleContextTest extends TestCase
      */
     #[Test]
     #[DataProvider('refusals')]
+    #[Group('fail-closed')]
     public function wrongParametersAreTheApplicationsMistake(Closure $read, SanitizerCode $code, string $ending): void
     {
         $context = new RuleContext(field: 'age', parameters: ['int' => 3, 'float' => 1.5, 'text' => 'x', 'null' => null, 'nan' => NAN]);
@@ -170,5 +172,14 @@ final class RuleContextTest extends TestCase
         self::assertNull(DateValue::parse('28/11/2026 10:00', 'd/m/Y'));
         self::assertNull(DateValue::parse('2026-11-28', 'd/m/Y'));
         self::assertNull(DateValue::parse('28/11/2026 25:00', 'd/m/Y H:i'));
+    }
+
+    #[Test]
+    #[Group('fail-closed')]
+    public function textWithANulByteIsNotADate(): void
+    {
+        self::assertNull(DateValue::parse("\0", 'd/m/Y'));
+        self::assertNull(DateValue::parse("28/11/2026\0", 'd/m/Y'));
+        self::assertNull(DateValue::parse("28/11/2026\0", 'd/m/Y+'));
     }
 }

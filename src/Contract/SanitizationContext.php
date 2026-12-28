@@ -24,8 +24,29 @@ namespace KaririCode\Sanitizer\Contract;
  *
  * Example:
  *
- *     $max = $context->intParameter('max', 255);
- *     $raw = $context->boolParameter('raw', false);
+ * ```php
+ * use KaririCode\Sanitizer\Contract\SanitizationContext;
+ * use KaririCode\Sanitizer\Contract\SanitizationRule;
+ * use KaririCode\Sanitizer\Core\RuleContext;
+ *
+ * $initials = new class implements SanitizationRule {
+ *     public function sanitize(mixed $value, SanitizationContext $context): mixed
+ *     {
+ *         $max = $context->intParameter('max', 2);
+ *
+ *         return is_string($value) ? mb_substr($value, 0, $max) : $value;
+ *     }
+ *
+ *     public function name(): string
+ *     {
+ *         return 'custom.initials';
+ *     }
+ * };
+ *
+ * $context = new RuleContext(parameters: ['max' => 3]);
+ *
+ * assert($initials->sanitize('Ceará', $context) === 'Cea');
+ * ```
  *
  * References: ADR-001; SPEC-001 §4.
  *
