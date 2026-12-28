@@ -71,7 +71,7 @@ another system, use kariricode/transformer.
 [SPEC-002](docs/spec/SPEC-002-rule-reference.md))
 
 - **Strings** — trim, case, slug, truncation and padding by characters, whitespace
-  and line endings, replacement by text or pattern, and removal of invisible and
+  and line endings, replacement by text or pattern, and removal of control and
   direction-changing characters.
 - **HTML and URL** — `html_purify` keeps no tag, `strip_tags` keeps those you name,
   and encoding and decoding are separate rules
@@ -364,8 +364,9 @@ declared one.
 
 - Sanitized is not valid: a value that a rule cannot use stays as it came, so run a validator after the sanitizer ([ADR-004](docs/adr/ADR-004-error-codes-and-misconfiguration.md)).
 - `email_filter` removes characters and can turn one address into another: `josé@x.com` becomes `jos@x.com`. Do not send mail to, or look an account up by, an address that it changed without asking the person ([SPEC-002](docs/spec/SPEC-002-rule-reference.md)).
-- `to_float` rounds an integer that a float cannot hold, from 9007199254740993 on: keep long identifiers as strings.
+- `to_float` and `round` return a float, and `to_int` reads text such as `9007199254740993.0` through one, so a number past 2^53 can lose digits: keep long identifiers as strings.
 - `strip_tags` leaves the attributes of the tags you allow, `onclick` included: it does not make HTML safe to show ([ADR-005](docs/adr/ADR-005-html-rules-and-xss.md)).
+- `html_purify` and `strip_tags` remove the content of a `<script>` or `<style>` only when the element is closed: `<script>alert(1)` becomes the text `alert(1)`. They also cut plain text from a `<` that touches a letter: `a <b and c` keeps only the `a`.
 - When a pattern reaches PCRE's limit on an input, `regex_replace`, `strip_tags` and `html_purify` return the empty string, not the input ([ADR-005](docs/adr/ADR-005-html-rules-and-xss.md)).
 - A path names one value: there is no wildcard for every item of a list. Attributes clean the properties of the object they are on, not those of an object inside it.
 - The record of changes holds the values before and after each rule, personal data included: do not log it as it is, or turn it off.
@@ -376,9 +377,11 @@ declared one.
 
 ## Errors
 
-Input never makes a built-in rule throw. Exceptions are for mistakes in the
-rules and for the processor's input type; every exception implements
-`SanitizerException` and carries a code from SAN 3300–3399:
+Input does not make a built-in rule throw, with one known exception:
+`normalize_date` lets PHP's `ValueError` through when the text holds a NUL byte
+(`\u0000` in JSON), so put `strip_non_printable` before it on untrusted input. The
+package's own exceptions are for mistakes in the rules and for the processor's input
+type; each implements `SanitizerException` and carries a code from SAN 3300–3399:
 
 | Code | Exception | Family | Meaning |
 |---|---|---|---|

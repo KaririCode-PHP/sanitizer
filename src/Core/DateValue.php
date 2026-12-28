@@ -17,7 +17,7 @@ use DateTimeImmutable;
  * it as it was instead of rewriting it as another day.
  *
  * Preconditions: the format uses DateTimeImmutable::createFromFormat()
- * letters.
+ * letters; the value holds no NUL byte, or PHP throws ValueError.
  *
  * Thread-safety: stateless; it reads the last parse errors right after
  * its own call.

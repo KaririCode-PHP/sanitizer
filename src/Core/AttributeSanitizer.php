@@ -14,11 +14,12 @@ use KaririCode\Sanitizer\Core\Result\SanitizedObject;
 // ─────────────────────────────────────────────────────────────────────
 
 /**
- * Reads an object's #[Sanitize] attributes through a kariricode/contract
+ * Cleans a DTO by the rules written on its own properties. It reads the
+ * object's #[Sanitize] attributes through a kariricode/contract
  * PropertyInspector, sanitizes the property values with the engine, and
  * writes the changed values to a copy through a PropertyChangeApplier,
- * so readonly DTOs work (kariricode/property-inspector 3 implements
- * both). The object passed in is never modified.
+ * so readonly DTOs work (kariricode/property-inspector ^4.0
+ * implements both). The object passed in is never modified.
  *
  * Preconditions: the inspector decides what an unreadable property means;
  * kariricode/property-inspector's ReflectionPropertyInspector throws for

@@ -14,9 +14,10 @@ use KaririCode\Sanitizer\Exception\InvalidRuleException;
 // ─────────────────────────────────────────────────────────────────────
 
 /**
- * Decodes entities first, so markup written as entities is recognized,
- * then removes script and style elements with their content, removes
- * every tag, and trims. The result is text that holds no tag a browser
+ * Turns HTML into plain text. It decodes entities first, so markup written
+ * as entities is recognized, then removes script and style elements with
+ * their content (an element that is never closed loses only its tag),
+ * removes every tag, and trims. The result is text that holds no tag a browser
  * would run, but it is text: encode it where you output it. Nothing is
  * decoded after the tags are removed, so "&lt;script&gt;" cannot come
  * back as markup. No tag is kept; use strip_tags to keep some. When PCRE
