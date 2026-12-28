@@ -317,6 +317,8 @@ final class ValueRulesTest extends RuleTestCase
             [new ToIntRule(), '12abc'],
             [new ToIntRule(), '42.5'],
             [new ToIntRule(), '9223372036854775808'],
+            // PHP reads this text as 0.0, because it caps the exponent; as written it has more digits than memory can hold.
+            [new ToIntRule(), '0.' . str_repeat('0', 25_000) . '1e9223372036854775807'],
             [new ToBoolRule(), 'maybe'],
             [new NormalizeDateRule(), '31/02/2026'],
             [new TimestampToDateRule(), 253402300800],

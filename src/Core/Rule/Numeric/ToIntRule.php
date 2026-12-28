@@ -80,7 +80,9 @@ final readonly class ToIntRule implements SanitizationRule, DeclaresParameters
         $zeros = (int) ($scientific[1] ?? '0') - strlen($decimal[1] ?? '') + strlen($digits) - strlen($significant);
         $sign = str_starts_with($scientific[0], '-') ? '-' : '';
 
-        return $zeros < 0
+        // More than 18 zeros after a digit never fit in an int, and the exponent is
+        // the caller's: without the bound it says how much memory to ask for.
+        return $zeros < 0 || $zeros > 18
             ? null
             : filter_var(value: $sign . $significant . str_repeat('0', $zeros), filter: FILTER_VALIDATE_INT, options: FILTER_NULL_ON_FAILURE);
     }
