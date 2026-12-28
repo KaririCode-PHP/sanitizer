@@ -53,7 +53,7 @@ floats); booleans, INF, NAN and other strings are not numbers.
 | Alias | Name | Parameters | Result for numbers |
 |---|---|---|---|
 | to_int | numeric.to_int | — | int when integral and within the int range ("42", 42.0, "1e3" → 1000); fractions and values beyond the range unchanged |
-| to_float | numeric.to_float | — | float |
+| to_float | numeric.to_float | — | float; a whole number that no float holds, such as 9007199254740993 (2^53 + 1), unchanged; text with a fraction or an exponent takes the nearest float |
 | clamp | numeric.clamp | `min`, `max` (finite numbers, at least one, `min` ≤ `max`) | `min` below it, `max` above it (the bound as given), else the number; numeric strings become numbers |
 | round | numeric.round | `precision` (int, default 2; negative for tens, hundreds), `mode` (`round` half away from zero, `ceil`, `floor`) | a float, with PHP 8.4's RoundingMode (`round(1.1, 2)` with `ceil` stays 1.1) |
 

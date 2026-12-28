@@ -35,6 +35,8 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- `to_float` leaves a whole number that a float cannot hold, such as
+  `9007199254740993`, unchanged. It used to become another number.
 - Composer requires `ext-mbstring`: the string rules call it, so an installation without
   it failed at run time.
 

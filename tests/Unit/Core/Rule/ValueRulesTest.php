@@ -78,6 +78,26 @@ final class ValueRulesTest extends RuleTestCase
         yield 'to_float: integer' => [7.0, new ToFloatRule(), 7];
         yield 'to_float: not numeric' => ['x', new ToFloatRule(), 'x'];
         yield 'to_float: null' => [null, new ToFloatRule(), null];
+        yield 'to_float: last whole number before the gaps' => [9007199254740991.0, new ToFloatRule(), '9007199254740991'];
+        yield 'to_float: 2^53' => [9007199254740992.0, new ToFloatRule(), '9007199254740992'];
+        yield 'to_float: 2^53 + 1 kept' => ['9007199254740993', new ToFloatRule(), '9007199254740993'];
+        yield 'to_float: 2^53 + 2' => [9007199254740994.0, new ToFloatRule(), '9007199254740994'];
+        yield 'to_float: -(2^53)' => [-9007199254740992.0, new ToFloatRule(), '-9007199254740992'];
+        yield 'to_float: -(2^53) - 1 kept' => ['-9007199254740993', new ToFloatRule(), '-9007199254740993'];
+        yield 'to_float: integer 2^53' => [9007199254740992.0, new ToFloatRule(), 9007199254740992];
+        yield 'to_float: integer 2^53 + 1 kept' => [9007199254740993, new ToFloatRule(), 9007199254740993];
+        yield 'to_float: largest integer kept' => [PHP_INT_MAX, new ToFloatRule(), PHP_INT_MAX];
+        yield 'to_float: smallest integer' => [-9223372036854775808.0, new ToFloatRule(), PHP_INT_MIN];
+        yield 'to_float: whole text beyond the integers' => [9223372036854775808.0, new ToFloatRule(), '9223372036854775808'];
+        yield 'to_float: whole text beyond the integers kept' => ['9223372036854775809', new ToFloatRule(), '9223372036854775809'];
+        yield 'to_float: spaces, sign and leading zeros' => [9007199254740992.0, new ToFloatRule(), " +009007199254740992\n"];
+        yield 'to_float: spaces, sign and leading zeros kept' => [" +009007199254740993\n", new ToFloatRule(), " +009007199254740993\n"];
+        yield 'to_float: zeros after the point' => [9007199254740992.0, new ToFloatRule(), '9007199254740992.00'];
+        yield 'to_float: zeros after the point kept' => ['9007199254740993.00 ', new ToFloatRule(), '9007199254740993.00 '];
+        yield 'to_float: a fraction takes the nearest float' => [0.1, new ToFloatRule(), '0.1000000000000000000001'];
+        yield 'to_float: a fraction past 2^53 takes the nearest float' => [9007199254740994.0, new ToFloatRule(), '9007199254740993.5'];
+        yield 'to_float: an exponent takes the nearest float' => [1e23, new ToFloatRule(), '1e23'];
+        yield 'to_float: a float past 2^53' => [1e300, new ToFloatRule(), 1e300];
 
         yield 'clamp: above max' => [10, new ClampRule(), 15, ['min' => 0, 'max' => 10]];
         yield 'clamp: below min' => [0, new ClampRule(), -5, ['min' => 0, 'max' => 10]];
