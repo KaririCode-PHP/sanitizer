@@ -11,11 +11,10 @@ Accepted — the release after V3.2.1; amends ADR-004 (decision 5) and ADR-005 (
 ## Context
 
 `strip_tags` and `html_purify` removed `script` and `style` elements with
-one regular expression. For an element that is never closed, the
-expression read the text to its end and began again at the next element,
-so its work grew with the square of the size of the text. On a long text
-it reached PCRE's backtracking limit, and the rule returned the empty
-string even when the text around the elements was harmless.
+one regular expression. It could read parts of a text more than once, so
+its work could grow faster than the size of the text. On a long text it
+reached PCRE's backtracking limit, and the rule returned the empty string
+even when the text around the elements was harmless.
 
 ## Decision
 
@@ -49,8 +48,8 @@ string even when the text around the elements was harmless.
 - **A lower size limit for the input:** the rule would refuse text that it can
   clean, and the application already bounds the size of a request.
 - **Drop the content of an element that is never closed, as a browser hides
-  it:** it would lose text that the rules keep today, which a patch release
-  does not do.
+  it:** it would lose text that the rules keep today, which is a change for a
+  major release.
 
 ## References
 

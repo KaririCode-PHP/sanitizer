@@ -13,8 +13,8 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The time that `strip_tags` and `html_purify` take now grows with the size of the
   text, whatever it holds. A long text comes back cleaned; it used to come back as
   the empty string when PCRE gave up on it (ADR-011).
-- `normalize_date` leaves text with a NUL byte (`\u0000` in JSON) unchanged. PHP's
-  `ValueError` used to reach the caller and end the request.
+- `normalize_date` leaves text that PHP's date parser refuses with a `ValueError`
+  unchanged. The error used to reach the caller.
 - A NUL byte in the `timezone` of `timestamp_to_date` throws `InvalidRuleException`
   (SAN_3305), as any other unknown time zone does.
 
@@ -31,9 +31,11 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
-- **`kariricode/exception` ^3.0 is required.** 2.x is no longer accepted, because its support ends. The
-  exceptions of this package keep their classes, families, codes and messages. Only code that builds
-  one of the seven concrete exceptions of `kariricode/exception` itself has to change: see its
+- **`kariricode/exception` ^3.0 is required.** 2.x is no longer accepted, because its support ends.
+  Exception 3.0 changes no class, family, code or message of the exceptions of this package. Only code that
+  uses `InvalidCodeBlockException`, `InvalidErrorCodeTableException` or `InvalidFailureException` of
+  `kariricode/exception` may have to change: 3.0 replaces the last two by six classes, and every one is
+  built by a named constructor. See its
   [upgrade guide](https://github.com/KaririCode-PHP/exception/blob/main/UPGRADE.md#upgrading-from-2x-to-30).
 - The tests that check a refusal form the group `fail-closed`, which
   `composer security` now runs.
