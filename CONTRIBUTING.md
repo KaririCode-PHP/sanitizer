@@ -8,8 +8,8 @@ when `composer check` passes.
 
 - PHP 8.4+ and Composer 2
 - [KaririCode Devkit](https://github.com/KaririCode-PHP/devkit) (`kcode`)
-  1.3.1, checked against its published SHA-256; pcov or Xdebug for mutation
-  testing
+  in the release that [`ci.yml`](.github/workflows/ci.yml) pins by version and
+  SHA-256, installed once; pcov or Xdebug for mutation testing
 
 ```bash
 git clone https://github.com/KaririCode-PHP/sanitizer.git
@@ -35,7 +35,7 @@ composer security    # validate, audit of both locks, secret scan
 | SBOM | `composer sbom` (`kcode sbom`) | CycloneDX 1.5 written to `sbom.cdx.json` |
 
 A surviving mutant is either killed with a test or documented as equivalent
-in the QD-V433 record.
+in the quality record of the release.
 
 ## Code Standards
 

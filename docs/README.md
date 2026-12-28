@@ -1,8 +1,10 @@
 # KaririCode\Sanitizer — Documentation
 
+The index of the decisions, specifications and quality records behind the package.
+
 ## Architecture
 
-```
+```text
 array data + rule map ────────────────► SanitizerEngine::sanitize(data, fieldRules)
                                            │  SanitizationStartedEvent ─► observer
 object + #[Sanitize] ─► AttributeSanitizer │  every definition resolved: RuleRegistry ─► SanitizationRule

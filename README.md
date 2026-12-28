@@ -10,16 +10,19 @@
 
 Sanitizes data with 33 rules, Brazilian documents included, per field or through attributes, recording every change.
 
-Rule-based data sanitization for PHP 8.4: 33 built-in rules — strings,
-HTML, numbers, types, dates, filters and Brazilian document formats,
-the alphanumeric CNPJ included — applied to arrays by a rule map or to
-readonly DTOs by `#[Sanitize]` attributes. Rules run in order, every
-change is recorded, nested fields stay nested, and a value a rule cannot
-use passes untouched for the validator to judge; a rule written down
-wrongly is the application's mistake and throws a coded exception.
+People type spaces, tabs, capital letters and pasted HTML into forms, and every
+imported file writes dates and documents its own way. This library brings such
+data to one form before you validate and store it: you list the rules of each
+field, and you get the clean data back with a record of what changed.
+
+Use it to clean a sign-up form, bring an imported customer list to one format,
+turn pasted HTML into plain text, or format a CPF, a CNPJ and a CEP. It works on
+arrays and on readonly DTOs, in any PHP 8.4 application: no framework and no
+running service.
 
 ## Contents
 
+- [Overview](#overview)
 - [Features](#features)
 - [Requirements](#requirements)
 - [Installation](#installation)
@@ -40,43 +43,79 @@ wrongly is the application's mistake and throws a coded exception.
 - [Changelog](#changelog)
 - [License](#license)
 
+## Overview
+
+A rule map names, for each field, the rules to apply in order; each rule receives
+what the one before it returned. A value that a rule cannot use passes unchanged,
+so the validator can judge it. A mistake in the map itself, such as a misspelled
+rule, throws at once, whatever the input.
+
+| You want to … | Use | See |
+|---|---|---|
+| Clean the fields of a form or an API request | a rule map | [Usage](#usage) |
+| Bring names, dates and numbers of an import to one form | `normalize_whitespace`, `capitalize`, `normalize_date`, `to_int` | [The rules](#the-rules) |
+| Turn HTML into plain text | `html_purify` | [The rules](#the-rules) |
+| Write CPF, CNPJ and CEP with their punctuation | `format_cpf`, `format_cnpj`, `format_cep` | [The rules](#the-rules) |
+| Keep the rules on the DTO | `#[Sanitize]` attributes | [Attributes](#attributes) |
+| Show or audit what was changed | the record of modifications | [Results](#results) |
+| Clean and then validate in one pass | the pipeline processor | [Integrations](#integrations) |
+
+Sanitizing is not validating, and it is not output encoding. The library does not
+reject bad data: kariricode/validator does. Neither does it make text safe for
+every place: encode it where you write it. To mask, reshape or convert data for
+another system, use kariricode/transformer.
+
 ## Features
 
-- **33 rules** in seven groups: string, HTML, numeric, type, date,
-  filter, Brazilian (SPEC-002).
-- **Chained rules, recorded changes** — each rule receives the previous
-  one's output; every change is a `FieldModification` (field, rule,
-  before, after) in an immutable result (ADR-002).
-- **Rule maps** — an alias (`'trim'`), a rule instance, or
-  `[alias or rule, parameters]`; fields by dotted path
-  (`'address.city'`), written back where they were read; absent fields
-  are not created.
-- **Attributes** — `#[Sanitize]` on a DTO, read through the
-  kariricode/contract `PropertyInspector` and written into a **copy**
-  through the `PropertyChangeApplier`, so readonly DTOs work and the
-  original is never modified; kariricode/property-inspector 3
-  implements both (ADR-003).
-- **Safe by construction** — `html_purify` decodes before it strips, so
-  encoded markup cannot come back as markup; `strip_tags` removes script
-  and style content; conversions never lose information; Unicode
-  direction overrides are removed (ADR-005, ADR-008).
-- **Strict parameters** — a missing length, a misspelled parameter
-  name or charset, a pattern that does not compile throw
-  `InvalidRuleException` with a SAN code, whatever the input (ADR-004,
-  ADR-009).
-- **Integrations** — a kariricode/contract `Processor` and `Sanitizer`
-  for pipelines, a `ServiceProvider` for containers, an observer that
-  receives start and completion events (ADR-006).
-- **No dependencies** beyond kariricode/contract and
-  kariricode/exception.
+**33 rules in seven groups** ([The rules](#the-rules), with every parameter in
+[SPEC-002](docs/spec/SPEC-002-rule-reference.md))
+
+- **Strings** — trim, case, slug, truncation and padding by characters, whitespace
+  and line endings, replacement by text or pattern, and removal of invisible and
+  direction-changing characters.
+- **HTML and URL** — `html_purify` keeps no tag, `strip_tags` keeps those you name,
+  and encoding and decoding are separate rules
+  ([ADR-005](docs/adr/ADR-005-html-rules-and-xss.md)).
+- **Numbers and types** — to int, float, bool, string or array, rounding, and
+  limits. A value without a clear conversion stays as it was
+  ([ADR-008](docs/adr/ADR-008-lossless-conversions-and-formats.md)).
+- **Dates** — from one written format to another, read strictly, and from a
+  timestamp with a time zone.
+- **Character filters** — digits, letters of any script, letters and digits, and the
+  characters of an e-mail address.
+- **Brazilian documents** — CPF, CEP and CNPJ, the alphanumeric CNPJ included.
+
+**Ways to apply them**
+
+- **Rule maps** — an alias, a rule object, or either with parameters; nested fields
+  by dotted path. A field that the input lacks is not created
+  ([Rule maps](#rule-maps)).
+- **Attributes** — `#[Sanitize]` on the properties of a DTO. The clean values go into
+  a copy, so readonly classes work. This needs an implementation of the Inspection
+  ports: kariricode/property-inspector, an optional package
+  ([Attributes](#attributes)).
+- **Your own rules** — a class with two methods, registered under an alias. It reads
+  its parameters with type checks and can use the readers of numbers, strict dates
+  and charsets that the built-in rules use ([Rule maps](#rule-maps)).
+- **Checked configuration** — a missing length, a misspelled parameter or a pattern
+  that does not compile throws with a code and typed data
+  ([ADR-009](docs/adr/ADR-009-declared-parameter-names.md), [Errors](#errors)).
+
+**What you get back**
+
+- **Results** — the original, the clean data and one record per change: field, rule,
+  before and after. Turn the record off for large imports ([Results](#results)).
+- **Events** — an observer receives an event when a call starts and one when it
+  completes, with the duration ([Integrations](#integrations)).
+- **Integrations** — a processor for kariricode/processor-pipeline, a contract
+  `Sanitizer`, and a service provider for a kariricode/contract container, which
+  kariricode/framework finds by itself ([Integrations](#integrations)).
 
 ## Requirements
 
-PHP 8.4 or later.
-The package accepts kariricode/contract ^2.13 and kariricode/exception
-^2.0.3 or ^3.0. The compatibility candidate has been tested with the
-locked 2.x resolution and the released Exception 3.0.0 / Contract 2.17.3
-resolution; see the [compatibility record](docs/quality/QD-EXCEPTION-3-COMPATIBILITY.md).
+PHP ^8.4 with `ext-mbstring`, which the string rules call. Composer installs kariricode/contract ^2.13 and kariricode/exception
+^2.0.3 or ^3.0; the tests ran with both lines of kariricode/exception, as the
+[compatibility record](docs/quality/QD-EXCEPTION-3-COMPATIBILITY.md) shows.
 
 ## Installation
 
@@ -119,7 +158,13 @@ $result = $engine->sanitize(
 );
 
 echo json_encode($result->sanitized, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), PHP_EOL;
+
+assert($result->sanitized['cnpj'] === '12.ABC.345/01DE-35');
+assert(!array_key_exists('phone', $result->sanitized));
+assert(count($result->modifiedFields()) === 6);
 ```
+
+It prints:
 
 ```json
 {
@@ -284,7 +329,7 @@ Without tracking, values are sanitized the same and no
 use KaririCode\ProcessorPipeline\Core\Pipeline\Pipeline;
 use KaririCode\Validator\Integration\ValidationProcessor;
 
-// kariricode/processor-pipeline 2, or anything that takes a contract Processor:
+// kariricode/processor-pipeline, or anything that takes a contract Processor:
 // clean first, then validate the clean value
 $pipeline = new Pipeline([
     new SanitizationProcessor($engine, ['email' => ['trim', 'lower_case']]),
@@ -308,8 +353,8 @@ receives a `SanitizationStartedEvent` (field paths) and a
 `SanitizationCompletedEvent` (result, duration in ms); the result holds
 the input, so redact it before logging.
 
-kariricode/framework 6.1 boots `SanitizerServiceProvider` without being told: the
-package declares it under `extra.kariricode.providers` of its
+kariricode/framework 6.1 and later boot `SanitizerServiceProvider` without
+being told: the package declares it under `extra.kariricode.providers` of its
 composer.json, and `PackageManifest` reads it from the installed
 packages. An application that needs another configuration passes its own
 instance to `PackageManifest::providers()`, which takes the place of the
@@ -317,6 +362,13 @@ declared one.
 
 ## Limits
 
+- Sanitized is not valid: a value that a rule cannot use stays as it came, so run a validator after the sanitizer ([ADR-004](docs/adr/ADR-004-error-codes-and-misconfiguration.md)).
+- `email_filter` removes characters and can turn one address into another: `josé@x.com` becomes `jos@x.com`. Do not send mail to, or look an account up by, an address that it changed without asking the person ([SPEC-002](docs/spec/SPEC-002-rule-reference.md)).
+- `to_float` rounds an integer that a float cannot hold, from 9007199254740993 on: keep long identifiers as strings.
+- `strip_tags` leaves the attributes of the tags you allow, `onclick` included: it does not make HTML safe to show ([ADR-005](docs/adr/ADR-005-html-rules-and-xss.md)).
+- When a pattern reaches PCRE's limit on an input, `regex_replace`, `strip_tags` and `html_purify` return the empty string, not the input ([ADR-005](docs/adr/ADR-005-html-rules-and-xss.md)).
+- A path names one value: there is no wildcard for every item of a list. Attributes clean the properties of the object they are on, not those of an object inside it.
+- The record of changes holds the values before and after each rule, personal data included: do not log it as it is, or turn it off.
 - `html_purify` turns HTML into text: it keeps no tag, so it is not a rich-text allow-list sanitizer; output meant to stay HTML needs one ([ADR-005](docs/adr/ADR-005-html-rules-and-xss.md)).
 - Rule definitions are resolved on every call; there is no compiled plan, so the cost grows with the number of rules ([ADR-001](docs/adr/ADR-001-rules-registry-and-definitions.md)).
 - A typo in the rules of a field that is rarely present breaks every call, not only the calls that carry the field ([ADR-001](docs/adr/ADR-001-rules-registry-and-definitions.md)).
@@ -324,7 +376,7 @@ declared one.
 
 ## Errors
 
-Input never makes a rule throw. Exceptions are for mistakes in the
+Input never makes a built-in rule throw. Exceptions are for mistakes in the
 rules and for the processor's input type; every exception implements
 `SanitizerException` and carries a code from SAN 3300–3399:
 
@@ -337,11 +389,12 @@ rules and for the processor's input type; every exception implements
 Messages name fields, rules, parameters and types, never values. Each
 named constructor states one rule and sets typed data that a handler
 reads instead of the message: `$field`, `$parameter`, `$givenType`,
-`$ruleName`, `$known`, `$alias`, `$serviceId`… (ADR-010).
+`$ruleName`, `$known`, `$alias`, `$serviceId`…
+([ADR-010](docs/adr/ADR-010-specification-4.8.1-failures-and-a-sanitize-lane.md)).
 
 ## Conformance
 
-This revision declares KaririCode Specification 4.8.1, ARFA 1.3 level 1 and ASVS 5.0 level 2 (`composer.json`, `extra.kariricode`). Its quality record, measured on the CI run of the revision, is [QD-V480-COMPLIANCE](docs/quality/QD-V480-COMPLIANCE.md); the records of earlier versions stay in [docs/quality](docs/quality).
+This revision declares KaririCode Specification 4.8.1, ARFA 1.3 level 1 and ASVS 5.0 level 2 (`composer.json`, `extra.kariricode`). Its quality record is [QD-V480-COMPLIANCE](docs/quality/QD-V480-COMPLIANCE.md).
 
 | Standard | Declared in `composer.json` |
 |---|---|
@@ -350,19 +403,10 @@ This revision declares KaririCode Specification 4.8.1, ARFA 1.3 level 1 and ASVS
 | OWASP ASVS | 5.0, level 2 |
 | Error codes | SAN 3300–3399 |
 
-### Quality gates
-
-| Gate | Result |
-|---|---|
-| Tests | unit, integration and conformance suites; 100 % of lines covered |
-| Static analysis | PHPStan level max (strict and PHPUnit rules), Psalm error level 1 |
-| Mutation testing | MSI recorded in [QD-V480](docs/quality/QD-V480-COMPLIANCE.md) |
-| Instruction counts | the sanitization lane within 1% of its baseline (§13.4) |
-| Complexity | cyclomatic ≤ 10, nesting ≤ 3, parameters ≤ 4, cognitive ≤ 15 |
-
-The gates run through KaririCode Devkit (`kcode`); see
-[CONTRIBUTING.md](CONTRIBUTING.md). Design decisions are in
-[docs/adr](docs/adr), the specification in [docs/spec](docs/spec).
+[SECURITY.md](SECURITY.md) maps the ASVS requirements to the controls and their
+tests. Design decisions are in [docs/adr](docs/adr), the specification in
+[docs/spec](docs/spec), the records of earlier versions in
+[docs/quality](docs/quality).
 
 ## Compatibility
 
@@ -372,7 +416,9 @@ The 29 public types tagged `@api` are covered: within 3.x, a release does not re
 
 The tools come from
 [KaririCode Devkit](https://github.com/KaririCode-PHP/devkit) (`kcode`); nothing
-is in `require-dev`.
+is in `require-dev`. Install once the release that
+[`ci.yml`](.github/workflows/ci.yml) pins by version and SHA-256, then, from
+the repository root:
 
 ```bash
 composer install   # the runtime dependencies
@@ -387,13 +433,13 @@ composer sbom      # CycloneDX SBOM
 
 ## Documentation
 
-- [SPEC-001: KaririCode\Sanitizer 2.1 — The Engine](docs/spec/SPEC-001-sanitization-engine.md)
-- [SPEC-002: KaririCode\Sanitizer 2.1 — Rule Reference](docs/spec/SPEC-002-rule-reference.md)
+- [SPEC-001: The engine](docs/spec/SPEC-001-sanitization-engine.md)
+- [SPEC-002: Rule reference](docs/spec/SPEC-002-rule-reference.md)
 - [Architecture decision records](docs/adr) (10)
 - [QD-V480-COMPLIANCE: kariricode/sanitizer](docs/quality/QD-V480-COMPLIANCE.md)
 - [QD-V460-COMPLIANCE: kariricode/sanitizer](docs/quality/QD-V460-COMPLIANCE.md)
 - [QD-V433-COMPLIANCE: kariricode/sanitizer 2.1.0](docs/quality/QD-V433-COMPLIANCE.md)
-- [KaririCode\Sanitizer — Documentation](docs/README.md)
+- [Documentation index](docs/README.md)
 
 ## Security
 
