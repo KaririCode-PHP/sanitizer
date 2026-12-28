@@ -35,3 +35,4 @@ kariricode/contract container ─► SanitizerServiceProvider: registry, engine,
 | [QD-V480-COMPLIANCE](quality/QD-V480-COMPLIANCE.md) | Measured gate results of 3.1.0 against Specification 4.8.1 |
 | [QD-V460-COMPLIANCE](quality/QD-V460-COMPLIANCE.md) | Measured gate results of 3.0.0 against Specification 4.6 |
 | [QD-V433-COMPLIANCE](quality/QD-V433-COMPLIANCE.md) | Quality record against Spec V4.3.3 |
+| [Exception 3 compatibility](quality/QD-EXCEPTION-3-COMPATIBILITY.md) | Verified dependency compatibility and performance evidence |

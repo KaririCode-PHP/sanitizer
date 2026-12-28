@@ -8,6 +8,9 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Accept kariricode/exception 3.x alongside 2.x, with both dependency
+  resolutions verified against the same test and performance gates.
+
 - Adopt signed KaririCode DevKit 1.14.0 and its first-party cognitive complexity rule
   (Specification 4.10.1, §13, E-099), replacing the abandoned dependency without
   changing the remaining locked tools or existing quality thresholds. No runtime

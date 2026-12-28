@@ -73,6 +73,10 @@ wrongly is the application's mistake and throws a coded exception.
 ## Requirements
 
 PHP 8.4 or later.
+The package accepts kariricode/contract ^2.13 and kariricode/exception
+^2.0.3 or ^3.0. The compatibility candidate has been tested with the
+locked 2.x resolution and the released Exception 3.0.0 / Contract 2.17.3
+resolution; see the [compatibility record](docs/quality/QD-EXCEPTION-3-COMPATIBILITY.md).
 
 ## Installation
 
