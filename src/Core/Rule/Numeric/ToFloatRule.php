@@ -7,6 +7,7 @@ namespace KaririCode\Sanitizer\Core\Rule\Numeric;
 use KaririCode\Sanitizer\Contract\DeclaresParameters;
 use KaririCode\Sanitizer\Contract\SanitizationContext;
 use KaririCode\Sanitizer\Contract\SanitizationRule;
+use KaririCode\Sanitizer\Core\NumericText;
 use KaririCode\Sanitizer\Core\NumericValue;
 
 // ── Rule: ToFloatRule ────────────────────────────────────────────────
@@ -36,11 +37,6 @@ use KaririCode\Sanitizer\Core\NumericValue;
  */
 final readonly class ToFloatRule implements SanitizationRule, DeclaresParameters
 {
-    /** 2^53: a float holds every whole number below it, and not every one above. */
-    private const float EXACT_BELOW = 9007199254740992.0;
-
-    private const string WHITESPACE = " \t\n\v\f\r";
-
     #[\Override]
     public function sanitize(mixed $value, SanitizationContext $context): mixed
     {
@@ -52,7 +48,7 @@ final readonly class ToFloatRule implements SanitizationRule, DeclaresParameters
 
         $float = (float) $number;
 
-        return abs($float) < self::EXACT_BELOW || self::holds($float, is_string($value) ? $value : $number) ? $float : $value;
+        return NumericText::isHeldBy($float, is_string($value) ? $value : $number) ? $float : $value;
     }
 
     #[\Override]
@@ -65,21 +61,5 @@ final readonly class ToFloatRule implements SanitizationRule, DeclaresParameters
     public function parameterNames(): array
     {
         return [];
-    }
-
-    /**
-     * Whether the float is the whole number that was given. Text with a
-     * fraction or an exponent names no whole number, so its float stands.
-     */
-    private static function holds(float $float, int|float|string $given): bool
-    {
-        if (is_float($given)) {
-            return true;
-        }
-
-        $text = rtrim(ltrim((string) $given, self::WHITESPACE . '+-0'), self::WHITESPACE);
-        $whole = substr(string: $text, offset: 0, length: strspn($text, '0123456789'));
-
-        return ($text !== $whole && rtrim($text, '0') !== $whole . '.') || sprintf('%.0F', abs($float)) === $whole;
     }
 }

@@ -6,6 +6,16 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- `clamp` keeps every digit of a whole number in text. Past 2^53, text with a point,
+  an exponent or a leading zero becomes the int it names, and stays text when it fits
+  in no int and no float holds it. Before, `'0009007199254740993'` became
+  9007199254740992.0.
+- `to_int` converts the last integers below the maximum when they are written with a
+  point or an exponent, such as `'9223372036854775807.0'`. Before, they came back as
+  text.
+
 ### Documentation
 
 - SPEC-001 calls ARFA level 1 by its name in the standard, Core.

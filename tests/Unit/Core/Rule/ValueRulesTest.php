@@ -85,6 +85,9 @@ final class ValueRulesTest extends RuleTestCase
         yield 'to_int: a fraction that a float drops kept' => ['1.00000000000000000001', new ToIntRule(), '1.00000000000000000001'];
         yield 'to_int: a fraction too small for a float kept' => ['1e-400', new ToIntRule(), '1e-400'];
         yield 'to_int: smallest integer with a point' => [PHP_INT_MIN, new ToIntRule(), '-9223372036854775808.0'];
+        yield 'to_int: largest integer with a point' => [PHP_INT_MAX, new ToIntRule(), '9223372036854775807.0'];
+        yield 'to_int: largest integer with an exponent' => [PHP_INT_MAX, new ToIntRule(), '922337203685477580700e-2'];
+        yield 'to_int: one above the largest integer with a point kept' => ['9223372036854775808.0', new ToIntRule(), '9223372036854775808.0'];
         yield 'to_int: one below the smallest integer kept' => ['-9223372036854775809.0', new ToIntRule(), '-9223372036854775809.0'];
         yield 'to_int: whole float past 2^53' => [9007199254740994, new ToIntRule(), 9007199254740994.0];
         yield 'to_float: numeric string' => [3.14, new ToFloatRule(), '3.14'];
@@ -124,6 +127,17 @@ final class ValueRulesTest extends RuleTestCase
         yield 'clamp: min only' => [5, new ClampRule(), 3, ['min' => 5]];
         yield 'clamp: max only, inside' => [-3, new ClampRule(), -3, ['max' => 5]];
         yield 'clamp: equal bounds' => [4, new ClampRule(), 9, ['min' => 4, 'max' => 4]];
+        yield 'clamp: text with a fraction' => [2.5, new ClampRule(), '2.50', ['max' => 10]];
+        yield 'clamp: text with an exponent' => [1000.0, new ClampRule(), '1e3', ['min' => 0]];
+        yield 'clamp: leading zeros, 2^53 + 1' => [9007199254740993, new ClampRule(), '0009007199254740993', ['min' => 0]];
+        yield 'clamp: a point, -(2^53) - 1' => [-9007199254740993, new ClampRule(), '-9007199254740993.0', ['max' => 0]];
+        yield 'clamp: exponent, 2^53 + 1' => [9007199254740993, new ClampRule(), '9.007199254740993E+15', ['min' => 0]];
+        yield 'clamp: a point, 2^53, which a float holds' => [9007199254740992.0, new ClampRule(), '9007199254740992.0', ['min' => 0]];
+        yield 'clamp: every digit counts against the bound' => [9007199254740992, new ClampRule(), '9007199254740993.0', ['max' => 9007199254740992]];
+        yield 'clamp: a fraction past 2^53 takes the nearest float' => [9007199254740994.0, new ClampRule(), '9007199254740993.5', ['min' => 0]];
+        yield 'clamp: beyond the integers, held by a float' => [9223372036854775808.0, new ClampRule(), '9223372036854775808', ['min' => 0]];
+        yield 'clamp: beyond the integers, held by no number' => ['9223372036854775809', new ClampRule(), '9223372036854775809', ['min' => 0]];
+        yield 'clamp: beyond the integers, above max' => [10, new ClampRule(), '9223372036854775809', ['max' => 10]];
         yield 'clamp: not numeric' => ['abc', new ClampRule(), 'abc', ['min' => 0]];
         yield 'round: two places by default' => [3.14, new RoundRule(), 3.14159];
         yield 'round: half away from zero' => [3.0, new RoundRule(), 2.5, ['precision' => 0]];

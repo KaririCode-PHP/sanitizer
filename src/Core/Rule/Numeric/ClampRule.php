@@ -7,6 +7,7 @@ namespace KaririCode\Sanitizer\Core\Rule\Numeric;
 use KaririCode\Sanitizer\Contract\DeclaresParameters;
 use KaririCode\Sanitizer\Contract\SanitizationContext;
 use KaririCode\Sanitizer\Contract\SanitizationRule;
+use KaririCode\Sanitizer\Core\NumericText;
 use KaririCode\Sanitizer\Core\NumericValue;
 use KaririCode\Sanitizer\Exception\InvalidRuleException;
 
@@ -17,7 +18,9 @@ use KaririCode\Sanitizer\Exception\InvalidRuleException;
 /**
  * Returns 'min' for numbers below it, 'max' for numbers above it, and
  * the number itself in between, as an int or float (numeric strings
- * become numbers). Non-numbers are returned unchanged.
+ * become numbers). A whole number in text keeps every digit: past 2^53 it
+ * becomes an int when the float would change it, and stays text when it
+ * fits in no int either. Non-numbers are returned unchanged.
  *
  * Preconditions: 'min' or 'max', or both, as numbers, with 'min' not above 'max'.
  *
@@ -57,10 +60,13 @@ final readonly class ClampRule implements SanitizationRule, DeclaresParameters
             return $value;
         }
 
+        $exact = is_string($value) && is_float($number) ? NumericText::exact($value, $number) : $number;
+        $compared = $exact ?? $number;
+
         return match (true) {
-            $min !== null && $number < $min => $min,
-            $max !== null && $number > $max => $max,
-            default => $number,
+            $min !== null && $compared < $min => $min,
+            $max !== null && $compared > $max => $max,
+            default => $exact ?? $value,
         };
     }
 
