@@ -114,7 +114,7 @@ another system, use kariricode/transformer.
 ## Requirements
 
 PHP ^8.4 with `ext-mbstring`, which the string rules call. Composer installs
-kariricode/contract ^2.13 and kariricode/exception ^3.0.
+kariricode/contract ^3.0 and kariricode/exception ^3.0.
 
 ## Installation
 
